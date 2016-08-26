@@ -5,8 +5,21 @@ This guide describes how to build and run Admiral from source. See [[Contributin
 # Prerequisites
 
 Admiral is build on top of Xenon, and [Xenon prerequisites](https://github.com/vmware/xenon/wiki/Developer-Guide#prerequisites) for Java and Maven apply here.
+- JDK **1.8**
+- Maven **>3.1.0**
+
+### Java Cryptography Extension
+
+To enable strong cryptography within Admiral (e.g. encryption/decryption of passwords and so on), it's required to have installed JCE in you JDK/JRE. You can download the JCE ZIP file from [Oracle site](http://www.oracle.com/technetwork/java/javase/downloads/index.html) and install it following the Oracle instructions. 
 
 # Building
+
+When executing maven build, it downloads [node](https://nodejs.org) locally, downloads dependencies and executes build tasks. It will build all necessary JS, CSS and HTML and package them in a jar, ready to be server by the Xenon UI service.
+
+_Note: On Windows environment you may need to start `maven` commands as Administrator. Make sure that you have `git` in your `PATH` set:_
+```shell
+set PATH=%PATH%;"C:\Program Files\Git\bin";"C:\Program Files\Git\cmd"
+```
 
 ### Quick build
 
