@@ -75,7 +75,7 @@ services:
       - 80
     environment:
       WORDPRESS_DB_PASSWORD: example
-#   Added for Bellevue
+#   Added for Admiral
     links:
       - mysql
  
@@ -83,7 +83,157 @@ services:
     image: mariadb
     environment:
       MYSQL_ROOT_PASSWORD: example
-#   Added for Bellevue
+#   Added for Admiral
     ports:
       - 3306
 ```
+
+## Example voting application
+This is a simple multi-container application that can be found on [GitHub](https://github.com/docker/example-voting-app). Schematic representation is shown (source: [GitHub page of the project](https://github.com/docker/example-voting-app))
+![voting app architecture](https://github.com/docker/example-voting-app/raw/master/architecture.png)
+
+The developers of this application describe the architecture of the application as follows:
+* A Python webapp which lets you vote between two options
+* A Redis queue which collects new votes
+* A Java worker which consumes votes and stores them in…
+* A Postgres database backed by a Docker volume
+* A Node.js webapp which shows the results of the voting in real time
+
+### Building the images and pushing to registry
+The example voting application features five containers, three of which are build from sources: vote, worker and result. As we explained before, it is not possible to build images in Admiral. Thus, we need to manually build these images and push them to a registry of our choice before doing any modifications to the docker-compose file.
+
+First of all, we need a registry. It is possible to use Docker hub or any other registry. This has been tested with Docker registry deployed in a container on a virtual host.
+
+Then we need to build the three custom images. Clone the project from GitHub and from the project root execute the following (replace 192.168.99.101:5000 with the IP/hostname and port of your registry. If you are using docker hub, you can omit the address but need to specify your username instead of test):
+```shell
+docker build -t 192.168.99.101:5000/test/vote vote/ && docker build -t 192.168.99.101:5000/test/worker worker/ && docker build -t 192.168.99.101:5000/test/result result/
+```
+This will build the images and will also tag them so you can easily push them with the following command (again tweak this according to your registry):
+```shell
+docker push 192.168.99.101:5000/test/vote && docker push 192.168.99.101:5000/test/worker && docker push 192.168.99.101:5000/test/result
+```
+
+### Edit the docker-compose file
+**Original example-voting-app docker-compose.yml**
+```shell
+version: "2"
+ 
+services:
+  vote:
+    build: ./vote
+    command: python app.py
+    volumes:
+     - ./vote:/app
+    ports:
+      - "5000:80"
+ 
+  redis:
+    image: redis:alpine
+    ports: ["6379"]
+ 
+  worker:
+    build: ./worker
+ 
+  db:
+    image: postgres:9.4
+ 
+  result:
+    build: ./result
+    command: nodemon --debug server.js
+    volumes:
+      - ./result:/app
+    ports:
+      - "5001:80"
+      - "5858:5858"
+```
+
+#### Replace build with image key
+Since it is not possible to build images with Admiral, every build declaration must be dropped. Here the images that were previously pushed to some private registry can be used instead. Just do the following:
+```shell
+...
+#    build: ./vote
+    image: 192.168.99.101:5000/test/vote
+...
+#    build: ./worker
+    image: 192.168.99.101:5000/test/worker
+...
+#    build: ./result
+    image: 192.168.99.101:5000/test/result
+...
+```
+
+### Publish ports. Optionally map them to random host ports
+Actually, the original docker-compose.yml file specifies most of the ports that are being in use. It is only needed to publish the default PostgreQSL port (5432). Optionally, you may drop the host ports declarations. This way the application will still be working as expected, but it will be possible to provision more than one instance of this application on a single host.
+
+### Link the services
+Since Docker Compose Networking is currently not supported, the links between the services must be specified. In this specific application, it is possible to quickly determine what the connections between the services are (as there is a picture provided by the developers). However, it is not always that easy and browsing the source code may be involved. Here the links are the following:
+```shell
+...
+  vote:
+    links:
+      - redis
+...
+ worker:
+    links:
+      - db
+      - redis
+...
+  result:
+    links:
+      - db
+...
+```
+### Comment out or tweak volumes (optional)
+The original docker-compose.yml file sets up a volume mapping that allows the developer to actually change the code that is running in the containers without redeploying the application. This implies that the code is being developed on the same host that the docker daemon runs (or least that there is a filesystem mount over the network). If this is not the case, just comment out the volumes declarations and everything will work fine. If you want to have the volume mappings, these should work. Just be sure that ./vote and ./result expand to existing paths on your docker host.
+
+### Modified docker-compose file
+All the discussed modifications (including the optional ones) can be seen in this modified docker-compose.yml file
+**Modified example-voting-app docker-compose.yml**
+```shell
+version: "2"
+services:
+  vote:
+#    build: ./vote
+    image: 192.168.99.101:5000/test/vote
+#   command: python app.py
+    command: ["python", "app.py"]
+#    volumes:
+#     - ./vote:/app
+    ports:
+      - "80"
+#   added for Admiral
+    links:
+      - redis
+  redis:
+    image: redis:alpine
+#   added host port for test purposes
+    ports: ["6379"]
+  worker:
+#    build: ./worker
+    image: 192.168.99.101:5000/test/worker
+#   added for Admiral
+    links:
+      - db
+      - redis
+  db:
+    image: postgres:9.4
+#   added for Admiral
+    ports:
+      - "5432"
+  result:
+#    build: ./result
+    image: 192.168.99.101:5000/test/result
+#   command: nodemon --debug server.js
+    command: ["nodemon", "--debug", "server.js"]
+#    volumes:
+#      - ./result:/app
+    ports:
+      - "80"
+      - "5858"
+#   added for Admiral
+    links:
+      - db
+```
+
+### Provision the example voting application
+These changes should result in a template that will be successfully imported in Admiral and will provision working applications. To test the application, click the link on the vote container and vote for your favorite pet. Check your vote by clicking on the results container link.
