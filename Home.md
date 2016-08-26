@@ -2,11 +2,11 @@
 
 Admiral is Highly scalable and very lightweight Container Management platform deploying and managing container based applications. Admiral is built based on [Xenon](https://vmware.github.io/xenon/) framework and represents a set of services and management UI that can compose, provision and manage the lifecycle of the containers. 
 
-Admiral management layer uses adapters to reach container host ([Docker Host](https://docs.docker.com/engine/understanding-docker/) or [VIC](https://vmware.github.io/vic/)) remote APIs. Beside, remote API calls, Admiral installs a container agent on every managed host in order to gather more statistics from the host and provide SSH access to a particular provisioned container. 
+Admiral management layer uses adapters to reach container hosts ([Docker Host](https://docs.docker.com/engine/understanding-docker/) or [VIC](https://vmware.github.io/vic/)) remote APIs. Beside remote API calls, Admiral installs a container agent on every managed host in order to gather more statistics from the host and provide SSH access to a particular provisioned container.
 
 The main deployment components are: 
 - Java based service hosts in a cluster. The service is written in Java and based on [Xenon framework](https://vmware.github.io/xenon/).
-- [Go Lang](https://golang.org) based agent with the use of [Shell-in-a-box](https://github.com/shellinabox/shellinabox). The Agents are the components installed on each Docker Host managed by the Admiral, that provide the required functionality to manage containers (through Docker API) within that host. An Agent is a small program written in Go and deployed inside the Docker Host itself as yet another container.
+- [Go Lang](https://golang.org) based agent with the use of [Shell-in-a-box](https://github.com/shellinabox/shellinabox) tool. The Agents are the components installed on each Docker Host managed by the Admiral, that provide the required functionality to manage containers (through Docker API) within that host. An Agent is a small program written in Go and deployed inside the Docker Host itself as yet another container.
 - Management UI - Javascript based UI using [Reflux](https://github.com/spoike/refluxjs), [Vue.js](http://vuejs.org), [Bootstrap](http://getbootstrap.com/) and others...
 
 [Development Guide](https://github.com/vmware/admiral/wiki/Developer-guide)
