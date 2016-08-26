@@ -4,9 +4,32 @@ This guide describes how to build and run Admiral from source. See [[Contributin
 
 # Prerequisites
 
-Admiral is build on top of Xenon, [Xenon prerequisites](https://github.com/vmware/xenon/wiki/Developer-Guide#prerequisites) for Java and Maven apply here.
+Admiral is build on top of Xenon, and [Xenon prerequisites](https://github.com/vmware/xenon/wiki/Developer-Guide#prerequisites) for Java and Maven apply here.
 
 # Building
+
+### Quick build
+
+Run maven with skip tests option to compile the code
+
+```shell
+mvn clean install -DskipTests
+```
+
+### Running tests
+
+Build with unit tests
+```shell
+mvn clean install -DskipTests
+```
+
+### Running integration tests
+
+First, file `integration-test.properties` in folder `test-integration/src/test/resources/` should be filled with correct values in order to execute the integration tests.
+
+```shell
+mvn clean install -DskipTests -f pom-integration.xml
+```
 
 # Code Style
 
