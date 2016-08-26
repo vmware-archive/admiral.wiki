@@ -1,13 +1,13 @@
 # Overview
 
-The functionality of Admiral can be understood as the functionalities of 3 different components working together:
-- Xenon service
-- Agents
+Admiral is Highly scalable and very lightweight Container Management platform deploying and managing container based applications. Admiral is built based on [Xenon](https://vmware.github.io/xenon/) framework and represents a set of services and management UI that can compose, provision and manage the lifecycle of the containers. 
 
-## Xenon service
+Admiral management layer uses adapters to reach container host ([Docker Host](https://docs.docker.com/engine/understanding-docker/) or [VIC](https://vmware.github.io/vic/)) remote APIs. Beside, remote API calls, Admiral installs a container agent on every managed host in order to gather more statistics from the host and provide SSH access to a particular provisioned container. 
 
-It's a service written in Java and based on VMware's Xenon framework.
+The main deployment components are: 
+- Java based service hosts in a cluster. The service is written in Java and based on [Xenon framework](https://vmware.github.io/xenon/).
+- [Go Lang](https://golang.org) based agent with the use of [Shell-in-a-box](https://github.com/shellinabox/shellinabox). The Agents are the components installed on each Docker Host managed by the Admiral, that provide the required functionality to manage containers (through Docker API) within that host. An Agent is a small program written in Go and deployed inside the Docker Host itself as yet another container.
+- Management UI - Javascript based UI using [Reflux](https://github.com/spoike/refluxjs), [Vue.js](http://vuejs.org), [Bootstrap](http://getbootstrap.com/) and others...
 
-## Agents
-
-The Agents are the components installed on each Docker Host managed by the Admiral, that provide the required functionality to manage containers (through Docker API) within that host. An Agent is a small program written in Go and deployed inside the Docker Host itself as yet another container.
+[Development Guide](https://github.com/vmware/admiral/wiki/Developer-guide)
+[Usage Guide](https://github.com/vmware/admiral/wiki/Usage-guide)
