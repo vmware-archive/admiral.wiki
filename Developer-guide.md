@@ -44,6 +44,13 @@ First, file `integration-test.properties` in folder `test-integration/src/test/r
 mvn clean install -DskipTests -f pom-integration.xml
 ```
 
+### Run Admiral
+
+```shell
+java -jar host/target/admiral-host-*-jar-with-dependencies.jar --bindAddress=0.0.0.0 --port=8282
+```
+Got to: http://localhost:8282 
+
 # Debugging
 
 Please refer to the [Xenon debugging page](https://github.com/vmware/xenon/wiki/Debugging-and-Troubleshooting) for information on how to effectively debug a decentralized, 100% asynchronous system based on Xenon.
