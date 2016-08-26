@@ -31,6 +31,10 @@ First, file `integration-test.properties` in folder `test-integration/src/test/r
 mvn clean install -DskipTests -f pom-integration.xml
 ```
 
+# Debugging
+
+Please refer to the [Xenon debugging page](https://github.com/vmware/xenon/wiki/Debugging-and-Troubleshooting) for information on how to effectively debug a decentralized, 100% asynchronous system based on Xenon.
+
 # Code Style
 
 Please refer to the [[Code Style page|Code-style]]
