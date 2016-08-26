@@ -6,7 +6,7 @@ This guide describes how to build and run Admiral from source. See [[Contributin
 
 Admiral is build on top of Xenon, and [Xenon prerequisites](https://github.com/vmware/xenon/wiki/Developer-Guide#prerequisites) for Java and Maven apply here.
 - JDK **1.8**
-- Maven **>3.1.0**
+- Maven **> 3.3.9**
 
 ### Java Cryptography Extension
 
