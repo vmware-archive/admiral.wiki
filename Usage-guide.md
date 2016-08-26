@@ -99,7 +99,8 @@ In the template you can specify the different properties of your application (se
 Templates can be provisioned like the single container images with a catalog-like experience. Based on a variety of properties of the template and the whole environment, the containers of the template will be provisioned on one or more hosts. For more info see Policies and Placement . Once a template is provisioned it is shown as an application in which you can drill down on to the single container.
 
 ### Exporting templates
-Templates can be exported to a file in the same 2 formats, that are supported in importing - Docker compose and Container Service's YAML format. You can import a template from one format, modify it the UI and export it in another format. However, have in mind that some of the configuration that are specific to the Container Service, like health config, affinity contstrains, etc. will not be included if you export in docker compose format.
+Templates can be exported to a file in the same 2 formats, that are supported in importing - Docker compose and Container Service's YAML format. You can import a template from one format, modify it the UI and export it in another format. However, have in mind that some of the configuration that are specific to the Container Service, like health config, affinity contstrains, etc. will not be included if you export in docker compose format. More info on [Docker Compose support...](https://github.com/vmware/admiral/wiki/Docker-Compose-Support)
+
 
 # Containers & Applications
 
@@ -135,4 +136,3 @@ Once an application is provisioned, scaling the service in and out will automati
 #### Cluster size and Scale in/out
 Users have the ability to create clusters of containers by setting the cluster size field in the container provisioning form under "Policy". This means that Bellevue will provision as many containers of that type as specified and requests will be load balanced among all containers in the cluster.
 Users, also, are allowed to modify the cluster size on an already provisioned container/application by clicking the + and - icons in the container's grid tile. This will respectively increase and decrease the size of the cluster by 1. When modifying the cluster size at runtime all affinity filters and placement rules are taken into account.
-
