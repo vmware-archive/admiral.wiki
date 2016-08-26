@@ -33,3 +33,27 @@ Since file format version 2, [Docker Compose Networking](https://docs.docker.com
 * all exposed [ports](https://docs.docker.com/compose/compose-file/#/ports) of containers are declared with the ports key (so the system container knows what routing rules to apply)
   * here is a feature in Admiral - consider containers A and B. B listens on container port X and wants to connect to B. In Admiral it is possible to map X to a random host port but have A connect to B on port X. This is accomplished by the system container that listens on port X and relays the communication to the right port on B.
 
+#### Publishing container port X to the same host port X is not supported in Admiral
+Publishing port X of container C to the same host port X is possible, but may lead to unwanted behavior of applications. With the current networking implementation, this action will result in the container C and the system container (cmp_agent_core) trying to listen on the same port X. This is a known issue and will be fixed with the upcomming networking improvements. Until then, please refrain from publishing container port to the host port with the same number. You could chose an arbitary host port that does not coincide with any container port or let Bellevue automatically chose a free host port.
+
+# Docker Compose file modifications in examples
+## Wordpress template
+The current Wordpress docker-compose template can be found on https://hub.docker.com/_/wordpress/:
+
+```shell
+version: '2'
+ 
+services:
+ 
+  wordpress:
+    image: wordpress
+    ports:
+      - 8080:80
+    environment:
+      WORDPRESS_DB_PASSWORD: example
+ 
+  mysql:
+    image: mariadb
+    environment:
+      MYSQL_ROOT_PASSWORD: example
+```
