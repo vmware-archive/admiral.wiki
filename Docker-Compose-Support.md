@@ -34,12 +34,13 @@ Since file format version 2, [Docker Compose Networking](https://docs.docker.com
   * here is a feature in Admiral - consider containers A and B. B listens on container port X and wants to connect to B. In Admiral it is possible to map X to a random host port but have A connect to B on port X. This is accomplished by the system container that listens on port X and relays the communication to the right port on B.
 
 #### Publishing container port X to the same host port X is not supported in Admiral
-Publishing port X of container C to the same host port X is possible, but may lead to unwanted behavior of applications. With the current networking implementation, this action will result in the container C and the system container (cmp_agent_core) trying to listen on the same port X. This is a known issue and will be fixed with the upcomming networking improvements. Until then, please refrain from publishing container port to the host port with the same number. You could chose an arbitary host port that does not coincide with any container port or let Bellevue automatically chose a free host port.
+Publishing port X of container C to the same host port X is possible, but may lead to unwanted behavior of applications. With the current networking implementation, this action will result in the container C and the system container (cmp_agent_core) trying to listen on the same port X. This is a known issue and will be fixed with the upcomming networking improvements. Until then, please refrain from publishing container port to the host port with the same number. You could chose an arbitary host port that does not coincide with any container port or let Admiral automatically chose a free host port.
 
 # Docker Compose file modifications in examples
 ## Wordpress template
 The current Wordpress docker-compose template can be found on https://hub.docker.com/_/wordpress/:
 
+**Original Wordpress docker-compose.yml**
 ```shell
 version: '2'
  
@@ -56,4 +57,33 @@ services:
     image: mariadb
     environment:
       MYSQL_ROOT_PASSWORD: example
+```
+This template can be successfully imported and even provisioned in Admiral. However, this template implies that wordpress and mysql services are in the same Docker network, so wordpress will be able to connect to mariadb using th mysql hostname. Since Admiral currently does not support Docker Compose networking, the deployed wordpress container will not be able to connect to the mysql service, because it will not be aware of its existence. Thus, a links key must be added that links wordpress to mysql. Also, the Dockerfile of wordpress exposes port 80 and the Dockerfile of mariadb exposes port 3306. The latter needs to be specified in the docker-compose file so the system container will know how to connect to this one. Port 80 is already in the docker-compose file, as this is the application's entry point.
+
+Below is shown the modified version of the docker-compose file that can be imported in Admiral and will result in a working provisioned wordpress application. All the mandatory changes are documented with a Added for Admiral comment. Additionally, the container port 80 of wordpress container has been mapped to a random host port (and not 8080) so multiple instances of this application could be provisioned on the same host.
+
+**Modified Wordpress docker-compose.yml**
+```shell
+version: '2'
+ 
+services:
+ 
+  wordpress:
+    image: wordpress
+#   Mapped to random host port instead of 8080 (optional)
+    ports:
+      - 80
+    environment:
+      WORDPRESS_DB_PASSWORD: example
+#   Added for Bellevue
+    links:
+      - mysql
+ 
+  mysql:
+    image: mariadb
+    environment:
+      MYSQL_ROOT_PASSWORD: example
+#   Added for Bellevue
+    ports:
+      - 3306
 ```
