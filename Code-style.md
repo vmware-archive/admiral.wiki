@@ -16,7 +16,7 @@ Each source file must specify the license at the very top of the file:
  * conditions of the subcomponent's license, as noted in the LICENSE file.
  */
 ```
-License header file [contrib/header.txt](contrib/header.txt)
+License header file [contrib/header.txt](../contrib/header.txt)
 
 ## Line length
 
@@ -69,4 +69,4 @@ Checkstyle runs as part of maven validate lifecycle.
 
 You can call it manually like `mvn validate` or `mvn checkstyle:checkstyle`.
 
-Checkstyle file: [checkstyle.xml](tools/build/checkstyle.xml)
+Checkstyle file: [checkstyle.xml](../tools/build/checkstyle.xml)
