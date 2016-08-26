@@ -9,5 +9,6 @@ The main deployment components are:
 - [Go Lang](https://golang.org) based agent with the use of [Shell-in-a-box](https://github.com/shellinabox/shellinabox) tool. The Agents are the components installed on each Docker Host managed by the Admiral, that provide the required functionality to manage containers (through Docker API) within that host. An Agent is a small program written in Go and deployed inside the Docker Host itself as yet another container.
 - Management UI - Javascript based UI using [Reflux](https://github.com/spoike/refluxjs), [Vue.js](http://vuejs.org), [Bootstrap](http://getbootstrap.com/) and others...
 
-[Development Guide](https://github.com/vmware/admiral/wiki/Developer-guide)
-[Usage Guide](https://github.com/vmware/admiral/wiki/Usage-guide)
+### Next
+* [Development Guide](https://github.com/vmware/admiral/wiki/Developer-guide)
+* [Usage Guide](https://github.com/vmware/admiral/wiki/Usage-guide)
