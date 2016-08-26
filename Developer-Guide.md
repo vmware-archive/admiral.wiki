@@ -1,6 +1,13 @@
-This guide describes how to set up a development environment to build the tutorials -- or to work with Admiral. See Contributing Guide for up to date information on how to contribute to Xenon.
+# Overview
+
+This guide describes how to build and run Admiral from source. See [[Contributing Guide|ContributingGuide]] for up to date information on how to contribute to Admiral.
 
 # Prerequisites
-...
+
+Admiral is build on top of Xenon, [Xenon prerequisites](https://github.com/vmware/xenon/wiki/Developer-Guide#prerequisites) for Java and Maven apply here.
 
 # Building
+
+# Code Style
+
+Please refer to the [[Code Style page|CodeStyle]]
