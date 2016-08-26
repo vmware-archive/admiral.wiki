@@ -1,6 +1,6 @@
 # Overview
 
-This guide describes how to build and run Admiral from source. See [[Contributing Guide|ContributingGuide]] for up to date information on how to contribute to Admiral.
+This guide describes how to build and run Admiral from source. See [[Contributing Guide|Contributing-guide]] for up to date information on how to contribute to Admiral.
 
 # Prerequisites
 
@@ -10,4 +10,4 @@ Admiral is build on top of Xenon, [Xenon prerequisites](https://github.com/vmwar
 
 # Code Style
 
-Please refer to the [[Code Style page|CodeStyle]]
+Please refer to the [[Code Style page|Code-style]]
