@@ -10,13 +10,9 @@ Admiral is build on top of Xenon, and [Xenon prerequisites](https://github.com/v
 
 ### Java Cryptography Extension
 
-**Optional** - (only if you enabled encryption functionality in production) To enable strong cryptography within Admiral (e.g. encryption/decryption of passwords and so on), it's required to have installed JCE in you JDK/JRE (the one that will build and run Admiral).
+**Optional** - (only needed for production deployments) To enable strong cryptography within Admiral (e.g. encryption/decryption of passwords and so on), it's required to have installed JCE in you JDK/JRE (the one that will build and run Admiral).
 You can download the JCE ZIP file from http://www.oracle.com/technetwork/java/javase/downloads/jce8-download-2133166.html
 And you have to unzip it in {JDK_HOME}/jre/lib/security/ without the UnlimitedJCEPolicyJDK8 folder - the new files should replace the old ones. More info about JCE: http://www.oracle.com/technetwork/java/javase/downloads/index.html.
-
-**Note:**
-* The JCE is used to build the Admiral container image. In order for the Docker file to work, the [jce_policy-8.zip](http://www.oracle.com/technetwork/java/javase/downloads/jce8-download-2133166.html) should be downloaded to ${path_to_admiral_project}/host/jce/jce_policy-8.zip
-* You will also need a zip util so that '/bin/sh -c unzip /jce_policy-8.zip' can work. 
 
 # Building
 
@@ -65,10 +61,8 @@ Please refer to the [Xenon debugging page](https://github.com/vmware/xenon/wiki/
 
 Please refer to the [[Code Style page|Code-style]]
 
-# Build Admiral Container
+# Build Admiral Container Image
 * Dockerfile for Admiral is located at ${path_to_admiral_project}/host/Dockerfile
-* Follow the instruction above (Java Cryptography Extension) or the ${path_to_admiral_project}/host/jce/README.md for instruction of how to download jce/jce_policy-8.zip
-* Zip utility is also needed so that '/bin/sh -c unzip /jce_policy-8.zip' can work. 
 * Run:
 ```shell
 docker build -t vmware/admiral ${path_to_admiral_project}/host 
