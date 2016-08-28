@@ -10,11 +10,11 @@ Admiral is build on top of Xenon, and [Xenon prerequisites](https://github.com/v
 
 ### Java Cryptography Extension
 
-(**Optional** - only if you enabled encryption functionality in production.) To enable strong cryptography within Bellevue (e.g. encryption/decryption of passwords and so on), it's required to have installed JCE in you JDK/JRE (the one that will build and run Admiral).
+(**Optional** - only if you enabled encryption functionality in production.) To enable strong cryptography within Admiral (e.g. encryption/decryption of passwords and so on), it's required to have installed JCE in you JDK/JRE (the one that will build and run Admiral).
 You can download the JCE ZIP file from http://www.oracle.com/technetwork/java/javase/downloads/jce8-download-2133166.html
 And you have to unzip it in {JDK_HOME}/jre/lib/security/ without the UnlimitedJCEPolicyJDK8 folder - the new files should replace the old ones. More info about JCE: http://www.oracle.com/technetwork/java/javase/downloads/index.html.
 
-**Note:** The JCE is used to build the Admiral container image. In order for the Docker file to work, the [jce_policy-8.zip](http://www.oracle.com/technetwork/java/javase/downloads/jce8-download-2133166.html) should be downloaded to ${Path_to_Admiral_project}/host/jce/jce_policy-8.zip
+**Note:** The JCE is used to build the Admiral container image. In order for the Docker file to work, the [jce_policy-8.zip](http://www.oracle.com/technetwork/java/javase/downloads/jce8-download-2133166.html) should be downloaded to ${path_to_admiral_project}/host/jce/jce_policy-8.zip
 
 # Building
 
@@ -86,7 +86,7 @@ The maven build is useful for building the project, but if you are actively deve
 When running mvn clean install it downloads node and npm in the project folder and uses them to build the JS parts. They are ignored by GIT and won't be committed into the source repository. You can use them by
 
 ```shell
-cd to bellevue/ui/app
+cd to ${path_to_admiral_project}/ui/app
 export PATH=$PATH:./node (you should have ran mvn clean install at least once so that node was downloaded locally)
 # running gulp
 node node_modules/gulp/bin/gulp.js --test.dcp.url="http://localhost:8282"
@@ -102,7 +102,7 @@ Run npm global:
 
 You may need to install gulp both globally and locally to get this to work. If you get an error like the following:
 ```shell
-[16:24:30] Local gulp not found in ~/projects/bellevue/ui/app
+[16:24:30] Local gulp not found in ${path_to_admiral_project}/ui/app
 [16:24:30] Try running: npm install gulp
 ```
 then run: 
@@ -110,7 +110,7 @@ then run:
 npm install gulp
 ```
 
-You can download and install node.js on your environment from [nodejs.org](https://nodejs.org/). See the recommended version from nodejs.version variable in the root pom.xml of Bellevue.To build the project, execute gulp build . This will build the sources located under "src/" and publish them into "dest/". 
+You can download and install node.js on your environment from [nodejs.org](https://nodejs.org/). See the recommended version from nodejs.version variable in the root pom.xml of Admiral. To build the project, execute gulp build . This will build the sources located under "src/" and publish them into "dest/". 
 Now opposed to the above example to run gulp, it will be simple as:
 ```shell
 gulp --test.dcp.url="http://localhost:8282"
