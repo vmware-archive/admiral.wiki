@@ -10,7 +10,11 @@ Admiral is build on top of Xenon, and [Xenon prerequisites](https://github.com/v
 
 ### Java Cryptography Extension
 
-To enable strong cryptography within Admiral (e.g. encryption/decryption of passwords and so on), it's required to have installed JCE in you JDK/JRE. You can download the JCE ZIP file from [Oracle site](http://www.oracle.com/technetwork/java/javase/downloads/index.html) and install it following the Oracle instructions. 
+To enable strong cryptography within Bellevue (e.g. encryption/decryption of passwords and so on), it's required to have installed JCE in you JDK/JRE (the one that will build and run Admiral).
+You can download the JCE ZIP file from http://www.oracle.com/technetwork/java/javase/downloads/jce8-download-2133166.html
+And you have to unzip it in {JDK_HOME}/jre/lib/security/ without the UnlimitedJCEPolicyJDK8 folder - the new files should replace the old ones. More info about JCE: http://www.oracle.com/technetwork/java/javase/downloads/index.html.
+
+**Note:** The JCE is used to build the Admiral container image. In order for the Docker file to work, the [jce_policy-8.zip](http://www.oracle.com/technetwork/java/javase/downloads/jce8-download-2133166.html) should be downloaded to ${Path_to_Admiral_project}/host/jce/jce_policy-8.zip
 
 # Building
 
