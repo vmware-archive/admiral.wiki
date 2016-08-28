@@ -63,10 +63,15 @@ Please refer to the [[Code Style page|Code-style]]
 
 # Build Admiral Container Image
 * Dockerfile for Admiral is located at ${path_to_admiral_project}/host/Dockerfile
-* Run:
+* Build:
 ```shell
 docker build -t vmware/admiral ${path_to_admiral_project}/host 
 ```
+* Run:
+```shell
+docker run -d -p 8282:8282 --name admiral vmware/admiral
+```
+* Open the browser at: http://<docker-host-ip>:8282/uic
 
 # UI Build
 
