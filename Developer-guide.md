@@ -37,7 +37,7 @@ mvn clean install -DskipTests
 
 Build with unit tests
 ```shell
-mvn clean install -DskipTests
+mvn clean install
 ```
 
 ### Running integration tests
@@ -45,7 +45,7 @@ mvn clean install -DskipTests
 First, file `integration-test.properties` in folder `test-integration/src/test/resources/` should be filled with correct values in order to execute the integration tests.
 
 ```shell
-mvn clean install -DskipTests -f pom-integration.xml
+mvn clean install -f pom-integration.xml
 ```
 
 ### Run Admiral
