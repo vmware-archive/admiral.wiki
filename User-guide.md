@@ -15,11 +15,27 @@ The initial configuration step is related to configuring an already existing doc
 ## Configure Existing Container Docker Host
 
 To configure an already existing Docker Container host, navigate to "Hosts" and click on "Add Host".  
-The vRA Container service communicates to the Docker Container Host via the Docker Remote Rest API. **Hence, the Docker host should have enabled the docker remote API and all certificates configured properly.** The configuration includes:
+The vRA Container service communicates to the Docker Container Host via the (Docker Remote API)[https://docs.docker.com/engine/reference/api/docker_remote_api/] *(Docker Remote API 1.19 - 1.24 currently tested with)*. **Hence, the Docker host should have enabled the docker remote API and all certificates configured properly.** Quick way to enable docker remote API: http://www.virtuallyghetto.com/2014/07/quick-tip-how-to-enable-docker-remote-api.html. 
+
+```shell
+DOCKER_OPTS='-H tcp://0.0.0.0:4243 -H unix:///var/run/docker.sock'
+```
+
+The article points to enabling Docker Remote API over http (not https), providing a specific port and **NOT** enabling Docker Remote API authentication *(not recommended for production but ideal for initial evaluations and demos)*. 
+In such a case, the configuration in Admiral should include the **whole URL** (including the schema - http, since the default one is https, including the port since the default port is 443 for https and 80 for http). The container host or IP should be entered in this case like:
+
+```shell
+http://{docker-host-ip}:4243
+```
+
+Since no authentication is provided, the "Credentials" in the form should remain empty and only ResourcePool should be configured beside the Docker host URL. 
+
+The configuration overall includes:
 * Container host IP or hostname in form (http|https) (IP/hostname) (: port).  The default URL schema is "https" if not provided. 
 * Credentials - for Docker remote API, the credentials are in form of Public/Private certificate. 
 * Select or create Resource Pool - "Resource Pool" is logical grouping of resources that later on could be mapped to specific "Resource Groups" in order to apply deployment related policies.
 * (Optional) Select or create Deployment Policy. This is optional and not needed most of the time. "Deployment Policy" is basically a tag that can be used to influence the allocation and placement logic to specific resource groups or hosts matching the Deployment Policy tag. 
+
       
 ### Deployment Policies 
 

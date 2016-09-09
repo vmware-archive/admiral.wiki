@@ -11,4 +11,4 @@ The main deployment components are:
 
 ### Next
 * [Development Guide](https://github.com/vmware/admiral/wiki/Developer-guide)
-* [Usage Guide](https://github.com/vmware/admiral/wiki/Usage-guide)
+* [User Guide](https://github.com/vmware/admiral/wiki/User-guide)
