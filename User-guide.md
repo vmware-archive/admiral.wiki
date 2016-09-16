@@ -14,14 +14,18 @@ The initial configuration step is related to configuring an already existing doc
 
 ## Configure Existing Container Docker Host
 
+A step-by-step tutorial with screenshots: [Getting started with VMware Admiral Container Service on Photon OS](http://www.vmtocloud.com/getting-started-with-vmware-admiral-container-service-on-photon-os/)
+
 To configure an already existing Docker Container host, navigate to "Hosts" and click on "Add Host".  
-The vRA Container service communicates to the Docker Container Host via the (Docker Remote API)[https://docs.docker.com/engine/reference/api/docker_remote_api/] *(Docker Remote API 1.19 - 1.24 currently tested with)*. **Hence, the Docker host should have enabled the docker remote API and all certificates configured properly.** Quick way to enable docker remote API: http://www.virtuallyghetto.com/2014/07/quick-tip-how-to-enable-docker-remote-api.html. 
+The vRA Container service communicates to the Docker Container Host via the (Docker Remote API)[https://docs.docker.com/engine/reference/api/docker_remote_api/] *(Docker Remote API 1.19 - 1.24 currently tested with)*. **Hence, the Docker host should have enabled the docker remote API and all certificates configured properly.** Quick way to enable docker remote API: 
+* http://www.vmtocloud.com/how-to-enable-docker-remote-api-on-photon-os/
+* http://www.virtuallyghetto.com/2014/07/quick-tip-how-to-enable-docker-remote-api.html
 
 ```shell
 DOCKER_OPTS='-H tcp://0.0.0.0:4243 -H unix:///var/run/docker.sock'
 ```
 
-The article points to enabling Docker Remote API over http (not https), providing a specific port and **NOT** enabling Docker Remote API authentication *(not recommended for production but ideal for initial evaluations and demos)*. 
+The last post points to enabling Docker Remote API over http (not https), providing a specific port and **NOT** enabling Docker Remote API authentication *(not recommended for production but ideal for initial evaluations and demos)*. 
 In such a case, the configuration in Admiral should include the **whole URL** (including the schema - http, since the default one is https, including the port since the default port is 443 for https and 80 for http). The container host or IP should be entered in this case like:
 
 ```shell
