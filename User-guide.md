@@ -16,14 +16,18 @@ The initial configuration step is related to configuring an already existing doc
 
 A step-by-step tutorial with screenshots: [Getting started with VMware Admiral Container Service on Photon OS](http://www.vmtocloud.com/getting-started-with-vmware-admiral-container-service-on-photon-os/)
 
-To configure an already existing Docker Container host, navigate to "Hosts" and click on "Add Host".  
-The vRA Container service communicates to the Docker Container Host via the (Docker Remote API)[https://docs.docker.com/engine/reference/api/docker_remote_api/] *(Docker Remote API 1.19 - 1.24 currently tested with)*. **Hence, the Docker host should have enabled the docker remote API and all certificates configured properly.** Quick way to enable docker remote API: 
+To configure an already existing Docker Container host, navigate to "**Hosts**" and click on "**Add Host**".  
+Admiral communicates to the Docker Container Host via the [Docker Remote API](https://docs.docker.com/engine/reference/api/docker_remote_api/) *(Docker Remote API 1.19 - 1.24 currently tested with)*. 
+
+**Hence, the Docker host should have enabled the docker remote API and all certificates configured properly.** Quick way to enable docker remote API: 
 * http://www.vmtocloud.com/how-to-enable-docker-remote-api-on-photon-os/
 * http://www.virtuallyghetto.com/2014/07/quick-tip-how-to-enable-docker-remote-api.html
 
 ```shell
 DOCKER_OPTS='-H tcp://0.0.0.0:4243 -H unix:///var/run/docker.sock'
 ```
+
+*Note: Admiral agent uses unix socket file for communication with the docker daemon. The path to the unix socket file should be **/var/run/docker.sock**.*
 
 The last post points to enabling Docker Remote API over http (not https), providing a specific port and **NOT** enabling Docker Remote API authentication *(not recommended for production but ideal for initial evaluations and demos)*. 
 In such a case, the configuration in Admiral should include the **whole URL** (including the schema - http, since the default one is https, including the port since the default port is 443 for https and 80 for http). The container host or IP should be entered in this case like:
@@ -119,7 +123,7 @@ In the template you can specify the different properties of your application (se
 Templates can be provisioned like the single container images with a catalog-like experience. Based on a variety of properties of the template and the whole environment, the containers of the template will be provisioned on one or more hosts. For more info see Policies and Placement . Once a template is provisioned it is shown as an application in which you can drill down on to the single container.
 
 ### Exporting templates
-Templates can be exported to a file in the same 2 formats, that are supported in importing - Docker compose and Container Service's YAML format. You can import a template from one format, modify it the UI and export it in another format. However, have in mind that some of the configuration that are specific to the Container Service, like health config, affinity contstrains, etc. will not be included if you export in docker compose format. More info on [Docker Compose support...](https://github.com/vmware/admiral/wiki/Docker-Compose-Support)
+Templates can be exported to a file in the same 2 formats, that are supported in importing - Docker compose and Container Service's YAML format. You can import a template from one format, modify it the UI and export it in another format. However, have in mind that some of the configuration that are specific to the Container Service, like health config, affinity constrains, etc. will not be included if you export in docker compose format. More info on [Docker Compose support...](https://github.com/vmware/admiral/wiki/Docker-Compose-Support)
 
 
 # Containers & Applications
