@@ -15,6 +15,7 @@ The building of the CLI relies on **prepare.sh**, **github-checkout.sh**, and **
 
 ```shell
 cd ${path_to_admiral_project}/cli/src/
+chmod +x prepare.sh github-checkout.sh golang-checkout.sh
 ```
 
 You can build it for specific OS or for all currently supported(Linux, Windows, OS X).
@@ -31,12 +32,16 @@ If you would like to contribute to this tool, you can use only **prepare.sh** to
 ./prepare.sh
 ```
 
-When the building is done, you should have the following directories and files:
+When the building is done, new directory with name **bin** will be created next to the src directory containing the binaries.
 
 ```shell
-admiral/  bin/  github.com/  github-checkout.sh  golang.org/  golang-checkout.sh  Makefile  prepare.sh
+ls cli
+bin/  cli.png  README.md  src/
+ls cli/bin
+darwin-amd64/  darwin-i386/  linux-amd64/  linux-i386/  windows-amd64/  windows-i386/
 ```
 The binaries are inside the **bin** folder.
+
 # Usage
 
 Once you have built the tool, and have the binary for your platform, we recommend you to move it to place which is inside your $PATH or to include in $PATH the directory of the binary, then you can simply call it from everywhere.
@@ -45,11 +50,11 @@ Once you have built the tool, and have the binary for your platform, we recommen
 admiral --version
 ```
 
-When you use Admiral CLI for first time, it will create a config file inside `~/admiral-cli` directory. There will be stored also file containing the authorization token.
+When you use Admiral CLI for first time, it will create a configuration file inside `~/admiral-cli` directory. There will be stored also file containing the authorization token.
 
 ### Autocompletion
 
-The Admiral CLI supports bash autocompletion thanks to Cobra library which is generating the needed script. You can generate it with the following command:
+The Admiral CLI supports bash autocompletion thanks to Cobra library. You can generate the needed script with the following command:
 ```
 admiral autocomplete
 ```
@@ -85,17 +90,17 @@ You can pass the username and password as parameters.
 admiral login --user Username --pass Password
 ```
 
-In case you didn't pass them as parameters, you will be prompted to enter the missing field. By default, if you have set the property _"user"_ in the configuration file, it will automatically take it and will not prompt you for username. If the login is successful the authorazion token will be stored in the directory ```~/admiral-cli```. You can get more information about the currently used token.
+In case you didn't pass them as parameters, you will be prompted to enter the missing field. By default, if you have set the property _"user"_ in the configuration file, it will automatically take it and will not prompt you for username. If the login is successful the authorization token will be stored in the directory ```~/admiral-cli```. You can get more information about the currently used token.
 
 ```
 admiral login --status
 ```
 
 The CLI can use authorization token from the file, from environment variable ```ADMIRAL_TOKEN``` and also for each command you use, you can pass specific token with the parameter _"--token"_. The priority is **Parameter > Environment variable > File**.
-Once you have setup the auhtorization and configuration you can start manage your Admiral with the CLI.
+Once you have setup the authorization and configuration you can start manage your Admiral with the CLI.
 
 Don't forget that every command have _"--help"_ option which will display more information about it.
 
 ## CLI reference
 
-You can find the full reference guide [here] (CLI-reference.md).
+You can find the full reference guide [here] (https://github.com/vmware/admiral/wiki/CLI-reference).
