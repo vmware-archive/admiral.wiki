@@ -15,7 +15,6 @@ The building of the CLI relies on **prepare.sh**, **github-checkout.sh**, and **
 
 ```shell
 cd ${path_to_admiral_project}/cli/src/
-chmod +x prepare.sh github-checkout.sh golang-checkout.sh
 ```
 
 You can build it for specific OS or for all currently supported(Linux, Windows, OS X).
