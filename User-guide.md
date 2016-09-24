@@ -137,25 +137,17 @@ To have the container status updated based on a custom criteria, you can configu
 * TCP - when TCP option is set, only port will be required. The health check will try to establish TCP connection with the container on the provided port. The options Timeout, Health Threshold and Unhealthy Threshold are the same as in HTTP mode.
 * Command - when Command option is set, you will be requested to enter a command to be executed on the container. The success of the health check will be determined by the exit status of the command.
 
-### Links, exposed services
-These properties are addressing cross host container service communication and load balancing, both covered by the container service unobtrusive networking solution.
 
-#### Links
-When building an application consisting of multiple services, they often need to talk to each other. To enable this, you can use links. Links are similar to Docker's links, but work for containers across hosts. A link consists of 2 parts - service name and alias. The service name is the name of another service in the application/template and the alias is the hostname that the current service will use to communicate with the other service.
+### Networking
+Admiral supports native Docker networking in the form of
+* [Default Docker networks](https://docs.docker.com/engine/userguide/networking/#/default-networks) for none, bridge and host network mode.
+* [User defined networks](https://docs.docker.com/engine/userguide/networking/#/user-defined-networks) for single and multi host networking
+* [Legaly links](https://docs.docker.com/engine/userguide/networking/default_network/dockerlinks/) for single host container to container networking.
 
-If we have an application with web and db service and we have defined a link in web to the db service with alias "my-db" that means that in the web service application code we can simply open a tcp connection to "my-db:{PORT_OF_DB}". The PORT_OF_DB is the actual port that the db is listening on, regardless of the public port that the host has assigned to the container. For example if the db is actually mysql and it's listening on it's default port 3306, and the container host has published port 32799 for it, our web application will access the db at my-db:3306.
+When designing your application you can specify which one to use and mix and match. For example you can specify a user defined network element and explicitly set it's driver, e.g. driver bridge for single host or overlay for multi-host. If none is specified Admiral will take into consideration the capabilities of the environment, and if possible create a multi-host overlay network or fallback to a single host bridge network.
 
-Requirements for linking
-* In order to link two services, both should be configured to use "Bridge" network.
-* The service to which we link to should have it's internal port published, it can be mapped to any other port, as long as it is accessible from outside the host, in order to do cross host communication.
-* The hosts on which the services are placed need to be able to access each other
+In order to have an overlay network over you host, your hosts need to be setup in a cluster using an external key-value store. For more info how to set it up see here [overlay-network-with-an-external-key-value-store](https://docs.docker.com/engine/userguide/networking/#/an-overlay-network-with-an-external-key-value-store)
 
-#### Exposed Services
-When building an application with one or many services where one of the services needs to be exposed to the public and it needs to scale in and out, you will need a load balancer that can target requests to each of the scaled nodes. Such a load balancer is provided implicitly for you. In order to configure where to access it you will need to configure the **exposed service** configuration of the container form.
-
-You can provide an address to be used for this load balancer and a placeholder for a auto generated part for uniqueness to combine in order to make the hostname. The address supports format character "%s" to specify where the unique generated name part is placed. If omitted it will be placed either as a prefix or suffix of the hostname, depending on system config. The host of the address will act as a virtual host. In order to access it, users should add a mapping in hosts file or have a DNS that maps the container address to the hostname. In addition you also need to specify to which internal port is exposing the service. This is mostly needed in the case when your container application is exposing more than one port.
-
-Once an application is provisioned, scaling the service in and out will automatically update the load balancer configuration, so you don't need to configure anything else.
 
 #### Cluster size and Scale in/out
 Users have the ability to create clusters of containers by setting the cluster size field in the container provisioning form under "Policy". This means that Bellevue will provision as many containers of that type as specified and requests will be load balanced among all containers in the cluster.
