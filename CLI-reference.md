@@ -1,11 +1,11 @@
 # Admiral CLI commands
-### [admiral _(basic)_] (#admiral-basic)   
+### [admiral _(basic)_] (#admiral-basic-1)   
    [events] (#admiral-events)   
    [login] (#admiral-login)   
    [logout] (#admiral-logout)   
    [requests] (#admiral-requests)   
    [wait] (#admiral-wait)   
-### [admiral _(container management)_] (#admiral-container-management)   
+### [admiral _(container management)_] (#admiral-container-management-1)   
   [exec] (#admiral-exec)   
   [inspect] (#admiral-inspect)   
   [logs] (#admiral-logs)   
@@ -18,7 +18,7 @@
   [start] (#admiral-start)   
   [stop] (#admiral-stop)   
 
-### [admiral app] (#admiral-app)   
+### [admiral app] (#admiral-app-1)   
    [inspect] (#admiral-app-inspect)   
    [ls] (#admiral-app-ls)   
    [restart] (#admiral-app-restart)   
@@ -26,64 +26,64 @@
    [run] (#admiral-app-run)   
    [start] (#admiral-app-start)   
    [stop] (#admiral-app-stop)   
-### [admiral cert] (#admiral-cert)   
+### [admiral cert] (#admiral-cert-1)   
    [add] (#admiral-cert-add)   
    [ls] (#admiral-cert-ls)   
    [rm] (#admiral-cert-rm)   
    [update] (#admiral-cert-update)   
-### [admiral config] (#admiral-config)   
+### [admiral config] (#admiral-config-1)   
    [get] (#admiral-config-get)   
    [inspect] (#admiral-config-inspect)   
    [set] (#admiral-config-set)   
-### [admiral credentials] (#admiral-credentials)   
+### [admiral credentials] (#admiral-credentials-1)   
    [add] (#admiral-credentials-add)   
    [ls] (#admiral-credentials-ls)   
    [rm] (#admiral-credentials-rm)   
    [update] (#admiral-credentials-update)   
-### [admiral custom-properties] (#admiral-custom-properties)   
+### [admiral custom-properties] (#admiral-custom-properties-1)   
    [ls] (#admiral-custom-properties-ls)   
    [rm] (#admiral-custom-properties-rm)   
    [set] (#admiral-custom-properties-set)   
-### [admiral deployment-policy] (#admiral-deployment-policy)   
+### [admiral deployment-policy] (#admiral-deployment-policy-1)   
    [add] (#admiral-deployment-policy-add)   
    [ls] (#admiral-deployment-policy-ls)   
    [rm] (#admiral-deployment-policy-rm)   
    [update] (#admiral-deployment-policy-update)   
-### [admiral group] (#admiral-group)   
-   [add] (#admiral-group-add)   
-   [ls] (#admiral-group-ls)   
-   [rm] (#admiral-group-rm)   
-   [update] (#admiral-group-update)   
-### [admiral host] (#admiral-host)   
+### [admiral host] (#admiral-host-1)   
    [add] (#admiral-host-add)   
    [disable] (#admiral-host-disable)   
    [enable] (#admiral-host-enable)   
    [ls] (#admiral-host-ls)   
    [rm] (#admiral-host-rm)   
    [update] (#admiral-host-update)   
-### [admiral network] (#admiral-network)   
+### [admiral network] (#admiral-network-1)   
    [create] (#admiral-network-create)   
    [inspect] (#admiral-network-inspect)   
    [ls] (#admiral-network-ls)   
    [rm] (#admiral-network-rm)   
-### [admiral policy] (#admiral-policy)   
-   [add] (#admiral-policy-add)   
-   [ls] (#admiral-policy-ls)   
-   [rm] (#admiral-policy-rm)   
-   [update] (#admiral-policy-update)   
-### [admiral registry] (#admiral-registry)   
+### [admiral placement] (#admiral-placement-1)   
+   [add] (#admiral-placement-add)   
+   [ls] (#admiral-placement-ls)   
+   [rm] (#admiral-placement-rm)   
+   [update] (#admiral-placement-update)   
+### [admiral project] (#admiral-project-1)   
+   [add] (#admiral-project-add)   
+   [ls] (#admiral-project-ls)   
+   [rm] (#admiral-project-rm)   
+   [update] (#admiral-project-update)   
+### [admiral registry] (#admiral-registry-1)   
    [add] (#admiral-registry-add)   
    [disable] (#admiral-registry-disable)   
    [enable] (#admiral-registry-enable)   
    [ls] (#admiral-registry-ls)   
    [rm] (#admiral-registry-rm)   
    [update] (#admiral-registry-update)   
-### [admiral resource-pool] (#admiral-resource-pool)   
+### [admiral resource-pool] (#admiral-resource-pool-1)   
    [add] (#admiral-resource-pool-add)   
    [ls] (#admiral-resource-pool-ls)   
    [rm] (#admiral-resource-pool-rm)   
    [update] (#admiral-resource-pool-update)   
-### [admiral template] (#admiral-template)   
+### [admiral template] (#admiral-template-1)   
    [export] (#admiral-template-export)   
    [import] (#admiral-template-import)   
    [ls] (#admiral-template-ls)   
@@ -249,6 +249,7 @@ Usage:
 
 Options:
       --async          Wait until the task is finished.
+      --force          Do not prompt asking for remove.
   -q, --query string   Every container that match the query will be removed.
 
 Global Flags:
@@ -276,6 +277,7 @@ Options:
   -m, --memory int                 Memory limit
       --memory-swap int            Total memory limit(Memory + Swap), set -1 to disable swap
       --network-mode string        Sets the networking mode for the container. (default "bridge")
+      --project string             Project ID.
   -p, --publish stringSlice        Publish a container's port(s) to the host.
   -P, --publish-all                Publish all exposed ports to random ports. (default true)
       --restart string             Restart policy to apply. (default "no")
@@ -412,10 +414,10 @@ Usage:
   admiral app run [TEMPLATE-ID] [OPTIONS]
 
 Options:
-      --async          Wait until the task is finished.
-      --file string    Provision template from file.
-      --group string   (Required) Group ID.
-      --keep           Do not remove template after provisioning.
+      --async            Wait until the task is finished.
+      --file string      Provision template from file.
+      --keep             Do not remove template after provisioning.
+      --project string   (Required) Project ID.
 
 Global Flags:
       --token string   Authorization token.
@@ -727,62 +729,6 @@ Global Flags:
       --verbose        Showing every request/response json body.
 ```
 
-## admiral group
-#### admiral group add
-```
-Add group.
-
-Usage:
-  admiral group add [NAME] [OPTIONS]
-
-Options:
-      --description string   Group description.
-
-Global Flags:
-      --token string   Authorization token.
-      --verbose        Showing every request/response json body.
-```
-
-#### admiral group ls
-```
-List groups.
-
-Usage:
-  admiral group ls [OPTIONS]
-
-Global Flags:
-      --token string   Authorization token.
-      --verbose        Showing every request/response json body.
-```
-
-#### admiral group rm
-```
-Remove group.
-
-Usage:
-  admiral group rm [GROUP-ID] [OPTIONS]
-
-Global Flags:
-      --token string   Authorization token.
-      --verbose        Showing every request/response json body.
-```
-
-#### admiral group update
-```
-Update group.
-
-Usage:
-  admiral group update [GROUP-ID] [OPTIONS]
-
-Options:
-      --description string   New description.
-      --name string          New name.
-
-Global Flags:
-      --token string   Authorization token.
-      --verbose        Showing every request/response json body.
-```
-
 ## admiral host
 #### admiral host add
 ```
@@ -856,6 +802,7 @@ Usage:
 
 Options:
       --async   Wait until the task is finished.
+      --force   Force remove.
 
 Global Flags:
       --token string   Authorization token.
@@ -933,21 +880,21 @@ Global Flags:
       --verbose        Showing every request/response json body.
 ```
 
-## admiral policy
-#### admiral policy add
+## admiral placement
+#### admiral placement add
 ```
-Add policy
+Add placement
 
 Usage:
-  admiral policy add [NAME] [OPTIONS]
+  admiral placement add [NAME] [OPTIONS]
 
 Options:
       --cpu string                 CPU shares.
-      --deployment-policy string   (Required) Deployment policy ID
-      --group string               (Required) Group
-      --instances string           (Required) Instances
+      --deployment-policy string   Deployment policy ID
+      --instances string           Instances
       --memory string              Memory limit. Default unit: kb. Units supported: kb/mb/gb. Example: 1024mb (default "0kb")
-      --prio string                Priority
+      --priority string            Priority
+      --project string             Project
       --resource-pool string       (Required) Resource pool ID
 
 Global Flags:
@@ -955,36 +902,36 @@ Global Flags:
       --verbose        Showing every request/response json body.
 ```
 
-#### admiral policy ls
+#### admiral placement ls
 ```
-Lists existing policies.
+Lists existing placements.
 
 Usage:
-  admiral policy ls
+  admiral placement ls
 
 Global Flags:
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
 
-#### admiral policy rm
+#### admiral placement rm
 ```
-Remove existing pool
+Remove placement
 
 Usage:
-  admiral policy rm [POLICY-ID] [OPTIONS]
+  admiral placement rm [PLACEMENT-ID] [OPTIONS]
 
 Global Flags:
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
 
-#### admiral policy update
+#### admiral placement update
 ```
-Update policy.
+Update placement.
 
 Usage:
-  admiral policy update [POLICY-ID] [OPTIONS]
+  admiral placement update [PLACEMENT-ID] [OPTIONS]
 
 Options:
       --cpu int32                  New CPU shares. (default -1)
@@ -995,6 +942,62 @@ Options:
       --name string                New name
       --prio int32                 New priority (default -1)
       --resource-pool string       New resource pool ID
+
+Global Flags:
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+```
+
+## admiral project
+#### admiral project add
+```
+Add project.
+
+Usage:
+  admiral project add [NAME] [OPTIONS]
+
+Options:
+      --description string   Project description.
+
+Global Flags:
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+```
+
+#### admiral project ls
+```
+List projects.
+
+Usage:
+  admiral project ls [OPTIONS]
+
+Global Flags:
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+```
+
+#### admiral project rm
+```
+Remove project.
+
+Usage:
+  admiral project rm [GROUP-ID] [OPTIONS]
+
+Global Flags:
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+```
+
+#### admiral project update
+```
+Update project.
+
+Usage:
+  admiral project update [project-ID] [OPTIONS]
+
+Options:
+      --description string   New description.
+      --name string          New name.
 
 Global Flags:
       --token string   Authorization token.
