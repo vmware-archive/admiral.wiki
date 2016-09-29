@@ -142,7 +142,7 @@ To have the container status updated based on a custom criteria, you can configu
 Admiral supports native Docker networking in the form of
 * [Default Docker networks](https://docs.docker.com/engine/userguide/networking/#/default-networks) for none, bridge and host network mode.
 * [User defined networks](https://docs.docker.com/engine/userguide/networking/#/user-defined-networks) for single and multi host networking
-* [Legaly links](https://docs.docker.com/engine/userguide/networking/default_network/dockerlinks/) for single host container to container networking.
+* [Docker links](https://docs.docker.com/engine/userguide/networking/default_network/dockerlinks/) for single host container to container networking.
 
 When designing your application you can specify which one to use and mix and match. For example you can specify a user defined network element and explicitly set it's driver, e.g. driver bridge for single host or overlay for multi-host. If none is specified Admiral will take into consideration the capabilities of the environment, and if possible create a multi-host overlay network or fallback to a single host bridge network.
 
