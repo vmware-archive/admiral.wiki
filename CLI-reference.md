@@ -66,6 +66,11 @@
    [ls] (#admiral-placement-ls)   
    [rm] (#admiral-placement-rm)   
    [update] (#admiral-placement-update)   
+### [admiral placement-zone] (#admiral-placement-zone-1)   
+   [add] (#admiral-placement-zone-add)   
+   [ls] (#admiral-placement-zone-ls)   
+   [rm] (#admiral-placement-zone-rm)   
+   [update] (#admiral-placement-zone-update)   
 ### [admiral project] (#admiral-project-1)   
    [add] (#admiral-project-add)   
    [ls] (#admiral-project-ls)   
@@ -78,11 +83,6 @@
    [ls] (#admiral-registry-ls)   
    [rm] (#admiral-registry-rm)   
    [update] (#admiral-registry-update)   
-### [admiral resource-pool] (#admiral-resource-pool-1)   
-   [add] (#admiral-resource-pool-add)   
-   [ls] (#admiral-resource-pool-ls)   
-   [rm] (#admiral-resource-pool-rm)   
-   [update] (#admiral-resource-pool-update)   
 ### [admiral template] (#admiral-template-1)   
    [export] (#admiral-template-export)   
    [import] (#admiral-template-import)   
@@ -627,9 +627,8 @@ Usage:
   admiral custom-properties ls [OPTIONS]
 
 Options:
-      --credentials string     ID of the credentials that you want to manage custom properties.
-      --host string            IP of the host that you want to manage custom properties.
-      --resource-pool string   ID of the resource pool that you want to manage custom properties.
+      --credentials string   ID of the credentials that you want to manage custom properties.
+      --host string          IP of the host that you want to manage custom properties.
 
 Global Flags:
       --token string   Authorization token.
@@ -644,10 +643,9 @@ Usage:
   admiral custom-properties rm [OPTIONS]
 
 Options:
-      --credentials string     ID of the credentials that you want to manage custom properties.
-      --host string            IP of the host that you want to manage custom properties.
-  -k, --key stringSlice        (Required) Keys of custom property.
-      --resource-pool string   ID of the resource pool that you want to manage custom properties.
+      --credentials string   ID of the credentials that you want to manage custom properties.
+      --host string          IP of the host that you want to manage custom properties.
+  -k, --key stringSlice      (Required) Keys of custom property.
 
 Global Flags:
       --token string   Authorization token.
@@ -662,11 +660,10 @@ Usage:
   admiral custom-properties set [OPTIONS]
 
 Options:
-      --credentials string     ID of the credentials that you want to manage custom properties.
-      --host string            IP of the host that you want to manage custom properties.
-  -k, --key stringSlice        (Required) Keys of custom property.
-      --resource-pool string   ID of the resource pool that you want to manage custom properties.
-  -v, --value stringSlice      (Required) Values of custom property.
+      --credentials string   ID of the credentials that you want to manage custom properties.
+      --host string          IP of the host that you want to manage custom properties.
+  -k, --key stringSlice      (Required) Keys of custom property.
+  -v, --value stringSlice    (Required) Values of custom property.
 
 Global Flags:
       --token string   Authorization token.
@@ -744,9 +741,9 @@ Options:
       --deployment-policy string   Deployment policy ID.
       --ip string                  (Required) Address of host.
       --password string            (Required if adding new credentials)Password.
+      --placement-zone string      (Required) Placement zone ID.
       --private string             (Required if adding new credentials)Location to your private key.
       --public string              (Required if adding new credentials)Location to your public key.
-      --resource-pool string       (Required) Resource pool ID.
       --username string            (Required if adding new credentials)Username.
 
 Global Flags:
@@ -821,7 +818,7 @@ Options:
       --credentials string         New credentials ID.
       --deployment-policy string   New deployment policy ID.
       --name string                New host name.
-      --resource-pool string       New resource pool ID.
+      --placement-zone string      New placement zone ID.
 
 Global Flags:
       --token string   Authorization token.
@@ -831,8 +828,10 @@ Global Flags:
 ## admiral network
 #### admiral network create
 ```
+Create a network
+
 Usage:
-  admiral network create [NAME] NETWORK-NAME [OPTIONS]
+  admiral network create [NAME] [OPTIONS]
 
 Options:
       --gateway stringSlice   Gateway for the master subnet.
@@ -893,9 +892,9 @@ Options:
       --deployment-policy string   Deployment policy ID
       --instances string           Instances
       --memory string              Memory limit. Default unit: kb. Units supported: kb/mb/gb. Example: 1024mb (default "0kb")
+      --placement-zone string      (Required) Placement zone ID
       --priority string            Priority
       --project string             Project
-      --resource-pool string       (Required) Resource pool ID
 
 Global Flags:
       --token string   Authorization token.
@@ -940,8 +939,60 @@ Options:
       --instances int32            New instances (default -1)
       --memory string              New memory limit. Default unit: kb. Units supported: kb/mb/gb. Example: 1024mb (default "0kb")
       --name string                New name
+      --placement-zone string      New placement zone ID
       --prio int32                 New priority (default -1)
-      --resource-pool string       New resource pool ID
+
+Global Flags:
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+```
+
+## admiral placement-zone
+#### admiral placement-zone add
+```
+Add placement zone by given name.
+
+Usage:
+  admiral placement-zone add [NAME] [OPTIONS]
+
+Global Flags:
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+```
+
+#### admiral placement-zone ls
+```
+Lists existing placement zones.
+
+Usage:
+  admiral placement-zone ls
+
+Global Flags:
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+```
+
+#### admiral placement-zone rm
+```
+Removes existing placement zone
+
+Usage:
+  admiral placement-zone rm [PLACEMENT-ZONE-ID] [OPTIONS]
+
+Global Flags:
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+```
+
+#### admiral placement-zone update
+```
+Edit placement zone
+
+Usage:
+  admiral placement-zone update [PLACEMENT-ZONE-ID] [OPTIONS]
+
+Options:
+      --name string   New name of placement zone.
 
 Global Flags:
       --token string   Authorization token.
@@ -1085,61 +1136,6 @@ Options:
       --address string       New address of registry.
       --credentials string   New credentials name.
       --name string          New registry name.
-
-Global Flags:
-      --token string   Authorization token.
-      --verbose        Showing every request/response json body.
-```
-
-## admiral resource-pool
-#### admiral resource-pool add
-```
-Add resource pool by given name.
-
-Usage:
-  admiral resource-pool add [NAME] [OPTIONS]
-
-Options:
-      --cp stringSlice   Add some custom properties
-
-Global Flags:
-      --token string   Authorization token.
-      --verbose        Showing every request/response json body.
-```
-
-#### admiral resource-pool ls
-```
-Lists existing resource pools.
-
-Usage:
-  admiral resource-pool ls
-
-Global Flags:
-      --token string   Authorization token.
-      --verbose        Showing every request/response json body.
-```
-
-#### admiral resource-pool rm
-```
-Removes existing resource pool
-
-Usage:
-  admiral resource-pool rm [RESOURCE-POOL-ID] [OPTIONS]
-
-Global Flags:
-      --token string   Authorization token.
-      --verbose        Showing every request/response json body.
-```
-
-#### admiral resource-pool update
-```
-Edit resource pool
-
-Usage:
-  admiral resource-pool update [RESOURCE-POOL-ID] [OPTIONS]
-
-Options:
-      --name string   New name of resource pool.
 
 Global Flags:
       --token string   Authorization token.

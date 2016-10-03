@@ -41,6 +41,24 @@ darwin-amd64/  darwin-i386/  linux-amd64/  linux-i386/  windows-amd64/  windows-
 ```
 The binaries are inside the **bin** folder.
 
+### Running integration tests
+
+You need clean Admiral running, without anything added except the defaults. You also need to setup the configuration file holding the needed properties. You can find this file inside _${path_to_admiral_project}/cli/src/admiral/testdata/test.config_
+* "admiralAddress" is the address where your test Admiral is running.
+* "username" is used as username to login.
+* "password" is used as password to login.
+* "publicKey" is the path to the public key of the docker host used to create credentials.
+* "privateKey" is the path to the private key of the docker host used to create credentials.
+* "hostAddress" is the address of the docker host.
+* "placementZone" is the ID of the placement zone used for testing.
+
+Once this is ready, move to _${path_to_admiral_project}/cli/src/_ and use **make test** to run the tests.
+
+```
+cd ${path_to_admiral_project}/cli/src/
+make test
+```
+
 # Usage
 
 Once you have built the tool, and have the binary for your platform, we recommend you to move it to place which is inside your $PATH or to include in $PATH the directory of the binary, then you can simply call it from everywhere.
