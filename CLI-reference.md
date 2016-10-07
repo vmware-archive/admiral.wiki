@@ -564,7 +564,7 @@ Usage:
   admiral credentials add [OPTIONS]
 
 Options:
-      --cp stringSlice    Add some custom properties
+      --cp stringSlice    Add custom properties. Format: key=value
       --name string       (Required) Credentials name.
       --password string    (Required if using username) Password.
       --private string    (Required if using ceritficates)Location to your private key.
@@ -628,7 +628,7 @@ Usage:
 
 Options:
       --credentials string   ID of the credentials that you want to manage custom properties.
-      --host string          IP of the host that you want to manage custom properties.
+      --host string          ID of the host that you want to manage custom properties.
 
 Global Flags:
       --token string   Authorization token.
@@ -644,7 +644,7 @@ Usage:
 
 Options:
       --credentials string   ID of the credentials that you want to manage custom properties.
-      --host string          IP of the host that you want to manage custom properties.
+      --host string          ID of the host that you want to manage custom properties.
   -k, --key stringSlice      (Required) Keys of custom property.
 
 Global Flags:
@@ -661,7 +661,7 @@ Usage:
 
 Options:
       --credentials string   ID of the credentials that you want to manage custom properties.
-      --host string          IP of the host that you want to manage custom properties.
+      --host string          ID of the host that you want to manage custom properties.
   -k, --key stringSlice      (Required) Keys of custom property.
   -v, --value stringSlice    (Required) Values of custom property.
 
@@ -736,10 +736,10 @@ Usage:
 
 Options:
       --accept                     Auto accept if certificate is not trusted.
-      --cp stringSlice             Add some custom properties
-      --credentials string         (Required if using existing one.) Credentials ID.
+      --address string             (Required) Address of host.
+      --cp stringSlice             Add custom properties. Format: key=value
+      --credentials string         Credentials ID.
       --deployment-policy string   Deployment policy ID.
-      --ip string                  (Required) Address of host.
       --password string            (Required if adding new credentials)Password.
       --placement-zone string      (Required) Placement zone ID.
       --private string             (Required if adding new credentials)Location to your private key.
@@ -756,7 +756,7 @@ Global Flags:
 Disable host with address provided.
 
 Usage:
-  admiral host disable [HOST-ADDRESS] [OPTIONS]
+  admiral host disable [HOST-ID] [OPTIONS]
 
 Global Flags:
       --token string   Authorization token.
@@ -768,7 +768,7 @@ Global Flags:
 Enable host with address provided.
 
 Usage:
-  admiral host enable [HOST-ADDRESS] [OPTIONS]
+  admiral host enable [HOST-ID] [OPTIONS]
 
 Global Flags:
       --token string   Authorization token.
@@ -795,7 +795,7 @@ Global Flags:
 Remove existing host.
 
 Usage:
-  admiral host rm [HOST-ADDRESS] [OPTIONS]
+  admiral host rm [HOST-ID] [OPTIONS]
 
 Options:
       --async   Wait until the task is finished.
@@ -811,7 +811,7 @@ Global Flags:
 Edit existing hosts.
 
 Usage:
-  admiral host update [ADDRESS] [OPTIONS]
+  admiral host update [HOST-ID] [OPTIONS]
 
 Options:
       --accept                     Auto accept if certificate is not trusted.
@@ -834,9 +834,14 @@ Usage:
   admiral network create [NAME] [OPTIONS]
 
 Options:
-      --gateway stringSlice   Gateway for the master subnet.
-  -o, --opt stringSlice       Set driver options. Format: "key:value"
-      --subnet stringSlice    Subnet in CIDR format that represents a network segment.
+      --async                  Wait until the task is finished.
+      --cp stringSlice         Add custom properties. Format: key=value
+  -d, --driver string          Driver to manage the Network.
+      --gateway stringSlice    Gateway for the master subnet.
+      --host stringSlice       (Required) Hosts IDs
+      --ip-range stringSlice   Allocate container ip from a sub-range.
+      --ipam-driver string     IPAM driver.
+      --subnet stringSlice     Subnet in CIDR format that represents a network segment.
 
 Global Flags:
       --token string   Authorization token.
@@ -848,7 +853,7 @@ Global Flags:
 Display detailed network information
 
 Usage:
-  admiral network inspect [NETWORK-NAME] [OPTIONS]
+  admiral network inspect [NETWORK-ID] [OPTIONS]
 
 Global Flags:
       --token string   Authorization token.
@@ -869,10 +874,13 @@ Global Flags:
 
 #### admiral network rm
 ```
-Remove a network
+Remove a network(s)
 
 Usage:
-  admiral network rm [NETWORK-NAME] [OPTIONS]
+  admiral network rm [NETWORK-ID] [OPTIONS]
+
+Options:
+      --async   Wait until the task is finished.
 
 Global Flags:
       --token string   Authorization token.
@@ -1066,7 +1074,7 @@ Usage:
 Options:
       --accept               Auto accept if certificate is not trusted.
       --address string       (Required) Address of registry.
-      --cp stringSlice       Add some custom properties
+      --cp stringSlice       Add custom properties. Format: key=value
       --credentials string   (Required if using existing one.) Credentials ID.
       --password string      (Required if adding new credentials)Password.
       --private string       (Required if adding new credentials)Location to your private key.
