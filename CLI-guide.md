@@ -4,8 +4,8 @@ The Admiral CLI is tool used to manage your Admiral from the console or to creat
 
 # Prerequisites
 
-The Admiral CLI is built on Go using Cobra library. The version of Go used while creating the CLI is 1.6.
-- Go **1.6**
+The Admiral CLI is built on Go using Cobra library. The version of Go used while creating the CLI is 1.7.1
+- Go **1.7.1**
 
 For Windows you will need some Terminal emulator that support usage of Makefiles (e.g Cygwin).
 
