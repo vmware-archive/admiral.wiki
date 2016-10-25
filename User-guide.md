@@ -2,24 +2,24 @@
 
 Admiral is highly scalable and very lightweight Container Management platform deploying and managing container based applications.
 
-Admiral project capabilities are modeling, provisioning and managing containerized applications via UI, yaml based template or Docker Compose file, configuring and managing container hosts. 
+Admiral project capabilities are modeling, provisioning and managing containerized applications via UI, yaml based template or Docker Compose file, configuring and managing container hosts.
 
 The main feature of the Admiral project will enable users to provision an app that is built from containers.
-Admiral makes use of the Docker Remote API to provision and manage containers, including retrieving stats and info about container instances. From a deployment perspective, developers will use Docker Compose, Admiral templates or Admiral UI to compose their app and deploy it using Admiral provisioning and orchestration engine. 
+Admiral makes use of the Docker Remote API to provision and manage containers, including retrieving stats and info about container instances. From a deployment perspective, developers will use Docker Compose, Admiral templates or Admiral UI to compose their app and deploy it using Admiral provisioning and orchestration engine.
 For cloud administrators, they will be able to manage container host infrastructure and apply governance to its usage, including grouping of resources, policy based placements, quotas and reservations and elastic placement zones.
 
-# Configure Container Hosts 
+# Configure Container Hosts
 
-The initial configuration step is related to configuring an already existing docker host (provisioning a new one is on the roadmap). 
+The initial configuration step is related to configuring an already existing docker host (provisioning a new one is on the roadmap).
 
 ## Configure Existing Container Docker Host
 
 A step-by-step tutorial with screenshots: [Getting started with VMware Admiral Container Service on Photon OS](http://www.vmtocloud.com/getting-started-with-vmware-admiral-container-service-on-photon-os/)
 
-To configure an already existing Docker Container host, navigate to "**Hosts**" and click on "**Add Host**".  
-Admiral communicates to the Docker Container Host via the [Docker Remote API](https://docs.docker.com/engine/reference/api/docker_remote_api/) *(Docker Remote API 1.19 - 1.24 currently tested with)*. 
+To configure an already existing Docker Container host, navigate to "**Hosts**" and click on "**Add Host**".
+Admiral communicates to the Docker Container Host via the [Docker Remote API](https://docs.docker.com/engine/reference/api/docker_remote_api/) *(Docker Remote API 1.19 - 1.24 currently tested with)*.
 
-**Hence, the Docker host should have enabled the docker remote API and all certificates configured properly.** Quick way to enable docker remote API: 
+**Hence, the Docker host should have enabled the docker remote API and all certificates configured properly.** Quick way to enable docker remote API:
 * http://www.vmtocloud.com/how-to-enable-docker-remote-api-on-photon-os/
 * http://www.virtuallyghetto.com/2014/07/quick-tip-how-to-enable-docker-remote-api.html
 
@@ -29,23 +29,23 @@ DOCKER_OPTS='-H tcp://0.0.0.0:4243 -H unix:///var/run/docker.sock'
 
 *Note: Admiral agent uses unix socket file for communication with the docker daemon. The path to the unix socket file should be **/var/run/docker.sock**.*
 
-The last post points to enabling Docker Remote API over http (not https), providing a specific port and **NOT** enabling Docker Remote API authentication *(not recommended for production but ideal for initial evaluations and demos)*. 
+The last post points to enabling Docker Remote API over http (not https), providing a specific port and **NOT** enabling Docker Remote API authentication *(not recommended for production but ideal for initial evaluations and demos)*.
 In such a case, the configuration in Admiral should include the **whole URL** (including the schema - http, since the default one is https, including the port since the default port is 443 for https and 80 for http). The container host or IP should be entered in this case like:
 
 ```shell
 http://{docker-host-ip}:4243
 ```
 
-Since no authentication is provided, the "Credentials" in the form should remain empty and only ResourcePool should be configured beside the Docker host URL. 
+Since no authentication is provided, the "Credentials" in the form should remain empty and only ResourcePool should be configured beside the Docker host URL.
 
 The configuration overall includes:
-* Container host IP or hostname in form (http|https) (IP/hostname) (: port).  The default URL schema is "https" if not provided. 
-* Credentials - for Docker remote API, the credentials are in form of Public/Private certificate. 
+* Container host IP or hostname in form (http|https) (IP/hostname) (: port).  The default URL schema is "https" if not provided.
+* Credentials - for Docker remote API, the credentials are in form of Public/Private certificate.
 * Select or create Resource Pool - "Resource Pool" is logical grouping of resources that later on could be mapped to specific "Resource Groups" in order to apply deployment related policies.
-* (Optional) Select or create Deployment Policy. This is optional and not needed most of the time. "Deployment Policy" is basically a tag that can be used to influence the allocation and placement logic to specific resource groups or hosts matching the Deployment Policy tag. 
+* (Optional) Select or create Deployment Policy. This is optional and not needed most of the time. "Deployment Policy" is basically a tag that can be used to influence the allocation and placement logic to specific resource groups or hosts matching the Deployment Policy tag.
 
-      
-### Deployment Policies 
+
+### Deployment Policies
 
 Deployment policies can be linked to hosts, policies and container definitions. Their role is to set a preference for the specific hosts, policies and quotas when deploying a container. For example, if a specific policy was set to 2 out of 5 hosts and the same policy is set to a container being provisioned, then this container will have a preference for deployment on one of these 2 hosts. The same use-case is valid when the deployment policy is set to a policy - the container will have a preference to be placed on a host, linked to the resource pool for this quota. It is good to know that deployment policy tags on resource group policy have precedence over deployment policy tags on hosts. This means that if a policy is set to a resource group policy, and the same policy is set to a couple of hosts outside the resource group policy, the hosts from the quota will have precedence over the hosts which directly have the policy assigned to them.
 
@@ -54,11 +54,11 @@ To set a deployment policy on a resource group policy, you will need to create o
 
 When setting the deployment policy on a container, you need to open the container definition edit form. On the Policy tab, you can set the field Deployment Policy.
 
-# Policies and Placement 
+# Policies and Placement
 
-## Resource Group Polices 
+## Resource Group Polices
 A resource group policy is a way to limit and reserve resources used by a resource group. A resource group policy has the following fields:
- 
+
 * Name - Group - the group which the policy applies to
 * Resource Pool - the resource pool which the policy gets the resources to be managed
 * Deployment Policy - matching deployment tag
@@ -72,7 +72,7 @@ Each policy is assigned a resource pool. A resource pool is basically a set of h
 When a container is provisioned the policies are filtered based on the resource group, available resources (instances, memory) and priority. This is the first step of the host selection process. After we pick a resource group policy we continue with the placement procedure.
 
 ## Placement
- 
+
 Hosts are filtered based on their power state and their available memory. Note: In order to filter hosts based on available memory memory limit must be set in the container description of the container to be provisioned. Then the affinity filters are applied. The affinity filters are active only when provisioning an application and not when provisioning a single container.
 
 ###  Affinity Filters
@@ -89,13 +89,13 @@ Affinity constraints may be set implicitly depending on other settings:
 * If multiple containers expose the same host port they will be placed on different hosts
 * Containers that have the same pod will be placed on the same host
 
-# Templates, Images & Registries 
+# Templates, Images & Registries
 
 ## Registries
-A Docker Registry is a stateless, server side application that stores and lets you distribute Docker images. You can configure multiple registries to gain access to both public and private images. This can be done under Templates > Manage Registry. To configure a registry, you need to provide its address, a custom registry name, and credentials (optional). The address should start with http(s) scheme to designate whether the registry is secured or unsecured. If no scheme is provided, https is assumed by default. Port defaults to 5000. You can also choose to enable or disable registries at any time to include or exclude their results from your image search.
+A Docker Registry is a stateless, server side application that stores and lets you distribute Docker images. You can configure multiple registries to gain access to both public and private images. This can be done under Templates > Manage Registry. To configure a registry, you need to provide its address, a custom registry name, and credentials (optional). The address must start with http(s) scheme to designate whether the registry is secured or unsecured. If no scheme is provided, https is assumed by default. The registry port defaults to 443 for https and 80 for http, so if your registry runs on another port (for example 5000), you should specify so. You can also choose to enable or disable registries at any time to include or exclude their results from your image search.
 
 The container service can interact with both Docker Registry HTTP API V1 and V2 with the following specifics:
-* V1 over HTTP (unsecured, plain http registry). While you can freely search this kind of registries you need to manually configure each docker host with the --insecure-registry flag to be able to provision containers based on images from insecure registries. Note that you need to restart the docker daemon after setting the property. More info on how to configure the flag: https://docs.docker.com/registry/insecure/
+* V1 over HTTP (unsecured, plain http registry). Using HTTP registries is not recommended as they are very insecure and require **manual** configuration for every docker host in Admiral. If you still decide to use one for isolated testing, you must update `DOCKER_OPTS` on each host like this: `DOCKER_OPTS="--insecure-registry myregistrydomain.com:5000"` (port is mandatory) and restart Docker after that. More info on how to configure the flag: https://docs.docker.com/registry/insecure/
 * V1 over HTTPS. Normally behind a reverse proxy like NGINX. The standard implementation is open sourced at https://github.com/docker/docker-registry
 * V2 over HTTPS. The standard implementation is open sourced at https://github.com/docker/distribution
 * V2 over HTTPS with basic authentication.
@@ -103,7 +103,7 @@ The container service can interact with both Docker Registry HTTP API V1 and V2 
 
 Known supported third-party registries: JFrog Artifactory,  [Harbor](https://github.com/vmware/harbor). Docker Hub is enabled by default for all tenants and is not present in the registry list. However, it can be disabled with a system property.
 
-Docker does not normally interact with secure registries configured with certificates signed by unknown authority. The container service handles this case by automatically uploading untrusted certificates to all docker hosts thus enabling the hosts to connect to these registries. In case a certificate cannot be uploaded to a given host, the host is automatically disabled. More info at https://docs.docker.com/registry/insecure/#/using-self-signed-certificates 
+Docker does not normally interact with secure registries configured with certificates signed by unknown authority. The container service handles this case by automatically uploading untrusted certificates to all docker hosts thus enabling the hosts to connect to these registries. In case a certificate cannot be uploaded to a given host, the host is automatically disabled. More info at https://docs.docker.com/registry/insecure/#/using-self-signed-certificates
 
 ## Images
 Creating a single container from an image is no different than doing it from the Docker CLI. You have the ability to search images through the registries that you have defined (see section 4.1). Once you have found the image you want to create a container from, you can do a single click provisioning, which creates a container based on the latest tag of the image, attached to the Bridge network and publishing all exposed ports. You can also provision a container by providing additional info. This will take you to a form where you can provide most of the known Docker API properties as well as additional properties like affinity rules, health config, links.
@@ -113,10 +113,10 @@ In addition to provisioning a container from an image, you can also create a tem
 
 ### Creating templates
 Templates can be created by:
-- Starting from a base container, by selecting an image, then saving this container definition a template and adding additional containers/service along way. 
+- Starting from a base container, by selecting an image, then saving this container definition a template and adding additional containers/service along way.
 - Importing a YAML file. You can click the import button, which allows you to either provide the contents of the YAML as text or browse through the filesystem to upload a YAML file. The YAML represents the template, the configuration for the different containers and their connections. Supported format types are:
   - Docker compose YAML (See Docker Compose support in Bellevue 7.1)
-  - Admiral YAML format - very close to Docker compose  format but with more powerful capabilities (http://pubs.vmware.com/vra-70/index.jsp#com.vmware.vra.programming.doc/GUID-760A7135-E06B-470E-A5C5-04A4B9AA6902.html). 
+  - Admiral YAML format - very close to Docker compose  format but with more powerful capabilities (http://pubs.vmware.com/vra-70/index.jsp#com.vmware.vra.programming.doc/GUID-760A7135-E06B-470E-A5C5-04A4B9AA6902.html).
 In the template you can specify the different properties of your application (see section "Health Config"). Once you have created a template you can modify it at any time, existing application that were provisioned from this template will not be affected.
 
 ### Provisioning templates
