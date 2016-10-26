@@ -3,7 +3,6 @@
    [events] (#admiral-events)   
    [login] (#admiral-login)   
    [logout] (#admiral-logout)   
-   [requests] (#admiral-requests)   
    [wait] (#admiral-wait)   
 ### [admiral _(container management)_] (#admiral-container-management-1)   
   [exec] (#admiral-exec)   
@@ -31,10 +30,6 @@
    [ls] (#admiral-cert-ls)   
    [rm] (#admiral-cert-rm)   
    [update] (#admiral-cert-update)   
-### [admiral config] (#admiral-config-1)   
-   [get] (#admiral-config-get)   
-   [inspect] (#admiral-config-inspect)   
-   [set] (#admiral-config-set)   
 ### [admiral credentials] (#admiral-credentials-1)   
    [add] (#admiral-credentials-add)   
    [ls] (#admiral-credentials-ls)   
@@ -83,6 +78,11 @@
    [ls] (#admiral-registry-ls)   
    [rm] (#admiral-registry-rm)   
    [update] (#admiral-registry-update)   
+### [admiral requests] (#admiral-requests-1)   
+   [clear] (#admiral-requests-clear)   
+   [inspect] (#admiral-requests-inspect)   
+   [ls] (#admiral-requests-ls)   
+   [rm] (#admiral-requests-rm)   
 ### [admiral template] (#admiral-template-1)   
    [export] (#admiral-template-export)   
    [import] (#admiral-template-import)   
@@ -98,7 +98,7 @@ Usage:
   admiral events [OPTIONS]
 
 Options:
-      --clear   Clear all logged requests.
+      --clear   Clear all logged events.
 
 Global Flags:
       --token string   Authorization token.
@@ -113,10 +113,12 @@ Usage:
   admiral login [OPTIONS]
 
 Options:
-  -p, --pass string   Password
-      --status        Print information about current user.
-      --url string    Set URL config property.
-  -u, --user string   Username
+  -p, --pass string     Password.
+      --status          Print information about current user.
+      --tenant string   *vRA Optional* Tenant.
+      --url string      Set URL config property.
+  -u, --user string     Username.
+      --vra             *vRA Optional* Login in Admiral instance embedded in vRA.
 
 Global Flags:
       --token string   Authorization token.
@@ -129,24 +131,6 @@ Logout user
 
 Usage:
   admiral logout [OPTIONS]
-
-Global Flags:
-      --token string   Authorization token.
-      --verbose        Showing every request/response json body.
-```
-
-#### admiral requests
-```
-Prints request log.
-
-Usage:
-  admiral requests [OPTIONS]
-
-Options:
-      --clear      Clear all logged requests.
-      --failed     Show failed only requests.
-      --finished   Show finished only requests.
-      --started    Show started only requests.
 
 Global Flags:
       --token string   Authorization token.
@@ -202,7 +186,7 @@ Usage:
   admiral logs [CONTAINER] [OPTIONS]
 
 Options:
-  -s, --since int32   Since when to show logs. (default 15)
+  -s, --since int32   Since when to show logs.(minutes) (default 15)
 
 Global Flags:
       --token string   Authorization token.
@@ -249,7 +233,7 @@ Usage:
 
 Options:
       --async          Wait until the task is finished.
-      --force          Do not prompt asking for remove.
+  -f, --force          Do not prompt asking for remove.
   -q, --query string   Every container that match the query will be removed.
 
 Global Flags:
@@ -268,15 +252,15 @@ Options:
       --async                      Wait until the task is finished.
       --cluster-size int32         The number of nodes to be provisioned. (default 1)
       --cmd stringSlice            Commands to run on container start.
-      --cpu-shares string          An integer value containing the container CPU shares
-      --deployment-policy string   Deployment policy name.
+      --cpu-shares string          CPU shares.
+      --deployment-policy string   DeploymentPolicy ID.
   -e, --env stringSlice            Set enivornment variables.
   -h, --hostname string            Container host name.
       --log-driver string          Logging driver for container.
       --max-restarts int32         Max restart count on container failures.
-  -m, --memory int                 Memory limit
-      --memory-swap int            Total memory limit(Memory + Swap), set -1 to disable swap
-      --network-mode string        Sets the networking mode for the container. (default "bridge")
+  -m, --memory int                 Memory limit. Default unit: kb. Units supported: kb/mb/gb. Example: 1024mb
+      --memory-swap int            Memory limit. Default unit: kb. Units supported: kb/mb/gb. Example: 1024mb
+      --network-mode string        Driver to manage the Network. (default "bridge")
       --project string             Project ID.
   -p, --publish stringSlice        Publish a container's port(s) to the host.
   -P, --publish-all                Publish all exposed ports to random ports. (default true)
@@ -298,7 +282,7 @@ Usage:
 
 Options:
       --async         Wait until the task is finished.
-  -c, --count int32   (Required) Resource count.
+  -c, --count int32   *Required* Nodes count of the resource.
 
 Global Flags:
       --token string   Authorization token.
@@ -417,7 +401,7 @@ Options:
       --async            Wait until the task is finished.
       --file string      Provision template from file.
       --keep             Do not remove template after provisioning.
-      --project string   (Required) Project ID.
+      --project string   *Required* Project ID.
 
 Global Flags:
       --token string   Authorization token.
@@ -511,50 +495,6 @@ Global Flags:
       --verbose        Showing every request/response json body.
 ```
 
-## admiral config
-#### admiral config get
-```
-Set value from provided key key.
-
-Usage:
-  admiral config get [OPTIONS]
-
-Options:
-  -k, --key string   (Required) Key
-
-Global Flags:
-      --token string   Authorization token.
-      --verbose        Showing every request/response json body.
-```
-
-#### admiral config inspect
-```
-Shows current config properties
-
-Usage:
-  admiral config inspect [OPTIONS]
-
-Global Flags:
-      --token string   Authorization token.
-      --verbose        Showing every request/response json body.
-```
-
-#### admiral config set
-```
-Set value to provided key.
-
-Usage:
-  admiral config set [OPTIONS]
-
-Options:
-  -k, --key string     (Required) Key
-  -v, --value string   (Required) Value
-
-Global Flags:
-      --token string   Authorization token.
-      --verbose        Showing every request/response json body.
-```
-
 ## admiral credentials
 #### admiral credentials add
 ```
@@ -565,11 +505,11 @@ Usage:
 
 Options:
       --cp stringSlice    Add custom properties. Format: key=value
-      --name string       (Required) Credentials name.
-      --password string    (Required if using username) Password.
-      --private string    (Required if using ceritficates)Location to your private key.
-      --public string     (Required if using certificates)Location to your public key.
-      --username string   (Required if using username) Username.
+      --name string       *Required* Credentials ID.
+      --password string   *Required if using username* Password.
+      --private string    *Required if using ceritficates* Location to your private key.
+      --public string     *Required if using certificates* Location to your public key.
+      --username string   *Required if using username* Username.
 
 Global Flags:
       --token string   Authorization token.
@@ -608,10 +548,10 @@ Usage:
   admiral credentials update [CREDENTIALS-ID] [OPTIONS]
 
 Options:
-      --password string   New password.
-      --private string    Location to new private key.
-      --public string     Location to new public key.
-      --username string   New username.
+      --password string   Password.
+      --private string    Location to your private key.
+      --public string     Location to your public key.
+      --username string   Username.
 
 Global Flags:
       --token string   Authorization token.
@@ -645,7 +585,7 @@ Usage:
 Options:
       --credentials string   ID of the credentials that you want to manage custom properties.
       --host string          ID of the host that you want to manage custom properties.
-  -k, --key stringSlice      (Required) Keys of custom property.
+  -k, --key stringSlice      *Required* Keys of custom properties.
 
 Global Flags:
       --token string   Authorization token.
@@ -662,8 +602,8 @@ Usage:
 Options:
       --credentials string   ID of the credentials that you want to manage custom properties.
       --host string          ID of the host that you want to manage custom properties.
-  -k, --key stringSlice      (Required) Keys of custom property.
-  -v, --value stringSlice    (Required) Values of custom property.
+  -k, --key stringSlice      *Required* Keys of custom properties.
+  -v, --value stringSlice    *Required* Values of custom properties
 
 Global Flags:
       --token string   Authorization token.
@@ -679,7 +619,7 @@ Usage:
   admiral deployment-policy add [NAME] [OPTIONS]
 
 Options:
-      --description string   (Required) Deployment policy description.
+      --description string   *Required* Deployment policy description.
 
 Global Flags:
       --token string   Authorization token.
@@ -718,8 +658,8 @@ Usage:
   admiral deployment-policy update [DEPLOYMENT-POLICY-ID] [OPTIONS]
 
 Options:
-      --description string   (Required) New deployment policy description.
-      --name string          (Required) New deployment policy name
+      --description string   Deployment policy description.
+      --name string          New deployment policy name.
 
 Global Flags:
       --token string   Authorization token.
@@ -736,15 +676,15 @@ Usage:
 
 Options:
       --accept                     Auto accept if certificate is not trusted.
-      --address string             (Required) Address of host.
+      --address string             *Required* Address of host.
       --cp stringSlice             Add custom properties. Format: key=value
       --credentials string         Credentials ID.
-      --deployment-policy string   Deployment policy ID.
-      --password string            (Required if adding new credentials)Password.
-      --placement-zone string      (Required) Placement zone ID.
-      --private string             (Required if adding new credentials)Location to your private key.
-      --public string              (Required if adding new credentials)Location to your public key.
-      --username string            (Required if adding new credentials)Username.
+      --deployment-policy string   DeploymentPolicy ID.
+      --password string            *Required if adding new credentials* Password.
+      --placement-zone string      *Required* Placement zone ID.
+      --private string             *Required if adding new credentials* Location to your private key.
+      --public string              *Required if adding new credentials* Location to your public key.
+      --username string            *Required if adding new credentials* Username.
 
 Global Flags:
       --token string   Authorization token.
@@ -815,10 +755,10 @@ Usage:
 
 Options:
       --accept                     Auto accept if certificate is not trusted.
-      --credentials string         New credentials ID.
-      --deployment-policy string   New deployment policy ID.
+      --credentials string         New Credentials ID.
+      --deployment-policy string   New DeploymentPolicy ID.
       --name string                New host name.
-      --placement-zone string      New placement zone ID.
+      --placement-zone string      New Placement zone ID.
 
 Global Flags:
       --token string   Authorization token.
@@ -838,8 +778,8 @@ Options:
       --cp stringSlice         Add custom properties. Format: key=value
   -d, --driver string          Driver to manage the Network.
       --gateway stringSlice    Gateway for the master subnet.
-      --host stringSlice       (Required) Hosts IDs
-      --ip-range stringSlice   Allocate container ip from a sub-range.
+      --host stringSlice       *Required* Hosts IDs.
+      --ip-range stringSlice   IP Range
       --ipam-driver string     IPAM driver.
       --subnet stringSlice     Subnet in CIDR format that represents a network segment.
 
@@ -896,13 +836,13 @@ Usage:
   admiral placement add [NAME] [OPTIONS]
 
 Options:
-      --cpu string                 CPU shares.
-      --deployment-policy string   Deployment policy ID
-      --instances string           Instances
-      --memory string              Memory limit. Default unit: kb. Units supported: kb/mb/gb. Example: 1024mb (default "0kb")
-      --placement-zone string      (Required) Placement zone ID
-      --priority string            Priority
-      --project string             Project
+      --cpu-shares string          CPU shares.
+      --deployment-policy string   DeploymentPolicy ID.
+      --instances string           Instances.
+      --memory-limit string        Memory limit. Default unit: kb. Units supported: kb/mb/gb. Example: 1024mb (default "0kb")
+      --placement-zone string      *Required* Placement zone ID.
+      --priority string            Priority.
+      --project string             Project ID.
 
 Global Flags:
       --token string   Authorization token.
@@ -941,14 +881,14 @@ Usage:
   admiral placement update [PLACEMENT-ID] [OPTIONS]
 
 Options:
-      --cpu int32                  New CPU shares. (default -1)
-      --deployment-policy string   New deployment policy ID
-      --group string               New group
-      --instances int32            New instances (default -1)
-      --memory string              New memory limit. Default unit: kb. Units supported: kb/mb/gb. Example: 1024mb (default "0kb")
+      --cpu-shares int32           New CPU shares. (default -1)
+      --deployment-policy string   New DeploymentPolicy ID.
+      --instances int32            New Instances. (default -1)
+      --memory-limit string        New Memory limit. Default unit: kb. Units supported: kb/mb/gb. Example: 1024mb (default "0kb")
       --name string                New name
-      --placement-zone string      New placement zone ID
-      --prio int32                 New priority (default -1)
+      --placement-zone string      New Placement zone ID.
+      --priority int32             New Priority. (default -1)
+      --project string             New Project ID.
 
 Global Flags:
       --token string   Authorization token.
@@ -1073,13 +1013,13 @@ Usage:
 
 Options:
       --accept               Auto accept if certificate is not trusted.
-      --address string       (Required) Address of registry.
+      --address string       *Required* Address of registry.
       --cp stringSlice       Add custom properties. Format: key=value
-      --credentials string   (Required if using existing one.) Credentials ID.
-      --password string      (Required if adding new credentials)Password.
-      --private string       (Required if adding new credentials)Location to your private key.
-      --public string        (Required if adding new credentials)Location to your public key.
-      --username string      (Required if adding new credentials)Username.
+      --credentials string   *Required if using existing credentials* Credentials ID.
+      --password string      *Required if adding new credentials* Password.
+      --private string       *Required if adding new credentials* Location to your private key.
+      --public string        *Required if adding new credentials* Location to your public key.
+      --username string      *Required if adding new credentials* Username.
 
 Global Flags:
       --token string   Authorization token.
@@ -1150,6 +1090,60 @@ Global Flags:
       --verbose        Showing every request/response json body.
 ```
 
+## admiral requests
+#### admiral requests clear
+```
+Clear all requests.
+
+Usage:
+  admiral requests clear [OPTIONS]
+
+Global Flags:
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+```
+
+#### admiral requests inspect
+```
+Inspect specific request.
+
+Usage:
+  admiral requests inspect [REQUEST-ID] [OPTIONS]
+
+Global Flags:
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+```
+
+#### admiral requests ls
+```
+Prints request log.
+
+Usage:
+  admiral requests ls [OPTIONS]
+
+Options:
+      --failed     Show failed only requests.
+      --finished   Show finished only requests.
+      --started    Show started only requests.
+
+Global Flags:
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+```
+
+#### admiral requests rm
+```
+Remove specific request.
+
+Usage:
+  admiral requests rm [REQUEST-ID] [OPTIONS]
+
+Global Flags:
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+```
+
 ## admiral template
 #### admiral template export
 ```
@@ -1159,8 +1153,8 @@ Usage:
   admiral template export [TEMPLATE-ID] [OPTIONS]
 
 Options:
-      --file string     (Required) path/to/file
-      --format string   (Required) File format - yaml/docker (default "yaml")
+      --file string     *Required* Path to the exported file.
+      --format string   File format - vRA/Docker (default "yaml")
 
 Global Flags:
       --token string   Authorization token.
@@ -1187,7 +1181,7 @@ Usage:
   admiral template ls
 
 Options:
-  -c, --containers     Show all containers.
+  -c, --containers     Lists containers inside the template.
   -q, --query string   Add query.
 
 Global Flags:
