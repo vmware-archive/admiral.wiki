@@ -54,24 +54,24 @@ To set a deployment policy on a resource group policy, you will need to create o
 
 When setting the deployment policy on a container, you need to open the container definition edit form. On the Policy tab, you can set the field Deployment Policy.
 
-# Policies and Placement
+# Placements and Host Selection
 
-## Resource Group Polices
-A resource group policy is a way to limit and reserve resources used by a resource group. A resource group policy has the following fields:
+## Placements
+A placement is a way to limit and reserve resources used by a resource group. A placement has the following fields:
 
-* Name - Group - the group which the policy applies to
-* Resource Pool - the resource pool which the policy gets the resources to be managed
-* Deployment Policy - matching deployment tag
-* Priority - There may be more than one policy per group. The priority specifies in what order the policies should be gone over when there are more than one
+* Name
+* Project - the group which the placement applies to
+* Placement Zone - the placement zone which the placement gets the resources to be managed from
+* Priority - There may be more than one placement per group. The priority specifies in what order the placements should be gone over when there are more than one
 * Instances - (Integer > 0) Maximum number of containers provisioned
-* Memory Limit - A number between 0 and the memory available in the resource pool. This is the total memory available for resources in this policy. 0 means no limit
-* CPU shares - the provisioned resource will be given this amount of CPU shares
+* Memory Limit - A number between 0 and the memory available in the placement zone. This is the total memory available for resources in this placement. 0 means no limit
+* CPU Shares - the provisioned resource will be given this amount of CPU shares
 
-Each policy is assigned a resource pool. A resource pool is basically a set of hosts and the available resources in a resource pool are the sum of all the resources of the hosts inside it. Thus, transitively, a policy manages the resources of a set of hosts. More than one policy may manage a single resource pool. The policies that manage a resource pool cannot collectively reserve more resources than what's in it.
+Each placement is assigned a placement zone. A placement zone is a set of hosts and the available resources in a placement zone are the sum of all the resources of the hosts inside it. Thus, transitively, a placement manages the resources of a set of hosts. Multiple placements can be created for the same placement zone.
 
-When a container is provisioned the policies are filtered based on the resource group, available resources (instances, memory) and priority. This is the first step of the host selection process. After we pick a resource group policy we continue with the placement procedure.
+When a container is provisioned the placements are filtered based on the resource group, available resources (instances, memory) and priority. This is the first step of the host selection process. After we pick a resource group policy we continue with the host selection procedure.
 
-## Placement
+## Host Selection
 
 Hosts are filtered based on their power state and their available memory. Note: In order to filter hosts based on available memory memory limit must be set in the container description of the container to be provisioned. Then the affinity filters are applied. The affinity filters are active only when provisioning an application and not when provisioning a single container.
 
@@ -83,11 +83,22 @@ Affinity filters are used to filter hosts based on relationships between contain
 * Service name - the name of the other container
 * Constraint type - (hard or soft) A hard rule means that if there is no way to satisfy the constraint the provisioning should fail. If the rule is soft the provisioning should continue.
 
-Affinity constraints may be set implicitly depending on other settings:
-* Cluster Size - If cluster size is bigger than 1 the placement engine will try to spread the multiple containers among as many hosts as it can
-* Volumes From - If "Volumes From" is set the container will be placed on the same host as the one that is getting its volumes from
-* If multiple containers expose the same host port they will be placed on different hosts
+Affinity constraints may be set implicitly based on other settings:
+* Cluster Size - If cluster size is bigger than 1, the placement engine will try to spread the multiple containers among as many hosts as it can
+* Volumes From - If "Volumes From" is set, the container will be placed on the same host as the one that is getting its volumes from
+* If multiple containers expose the same host port, they will be placed on different hosts
 * Containers that have the same pod will be placed on the same host
+
+### How the Actual Host Selection Is Done
+
+When a provisioning request arrives and the placement is selected, a dependency graph is built. The dependencies are resolved based on the affinity filters, "dependsOn" properties in the application and others. This graph is sorted topologically in order to get the order of how containers and networks should be provisioned in the application. The containers in a connected component are provisioned sequentially, but in parallel with the containers in other connected components. For each container the hosts in the placement are run through the affinity filters where each filter decreases the size of the set of hosts available for provisioning. If there are no hosts available after all filters have passed, the provisioning fails. If there are multiple hosts available, a host is selected randomly. Note that the host selection procedure doesn't "look ahead" and doesn't go through all the possible configurations i.e it places a container on a host without knowing if the next container can placed at all. This may lead to cases where the provisioning may fail even if there is a way to place the containers. For example:
+
+ * 2 available hosts
+ * Wordpress application
+   * 2 wordpress nodes
+   * 1 DB node with anti-affinity to wordpress
+
+Provisioning will fail as the two wordpress nodes will first be provisioned on the two available hosts and because of the anti-affinity rule the DB node cannot be placed on either host. If the affinity rule is set on the wordpress nodes the provisioning will succeed. First, the db node will be placed on one of the hosts and then the two wordpress nodes on the other.
 
 # Templates, Images & Registries
 
