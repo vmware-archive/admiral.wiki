@@ -152,3 +152,11 @@ In order to have an overlay network over you host, your hosts need to be setup i
 #### Cluster size and Scale in/out
 Users have the ability to create clusters of containers by setting the cluster size field in the container provisioning form under "Policy". This means that Bellevue will provision as many containers of that type as specified and requests will be load balanced among all containers in the cluster.
 Users, also, are allowed to modify the cluster size on an already provisioned container/application by clicking the + and - icons in the container's grid tile. This will respectively increase and decrease the size of the cluster by 1. When modifying the cluster size at runtime all affinity filters and placement rules are taken into account.
+
+#### Container links and clusters
+Links are a legacy docker feature and so we discourage their use - use networking instead.
+Still, if you decide to use container links anyway, you should be aware of a few limitations when linking clustered containers in an application:
+* When linking a cluster, there will be a link created to each container of the cluster from the dependent container. Notice though, that docker does not support multiple links with the same alias. For this reason, do not set an alias for the link to a cluster - we will generate it for you.
+* You cannot update the links of a container runtime. This means that when scaling up or down a linked cluster, the dependent container’s links will not be updated.
+
+If your use-case does not fit the above limitations, the use of networking is advised.
