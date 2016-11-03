@@ -8,6 +8,14 @@ The main feature of the Admiral project will enable users to provision an app th
 Admiral makes use of the Docker Remote API to provision and manage containers, including retrieving stats and info about container instances. From a deployment perspective, developers will use Docker Compose, Admiral templates or Admiral UI to compose their app and deploy it using Admiral provisioning and orchestration engine.
 For cloud administrators, they will be able to manage container host infrastructure and apply governance to its usage, including grouping of resources, policy based placements, quotas and reservations and elastic placement zones.
 
+# Supported Docker Versions
+
+|                                                                |      Docker version      |  Docker Remote API version |                                            Comment                                            |
+|:---------------------------------------------------------------|:-------------------------|:---------------------------|:----------------------------------------------------------------------------------------------|
+| **Minimum supported version**                                  |            1.9           |             1.21           | This is the API version that is used by Admiral for all calls to the docker daemon            |
+| **Minimum version for deployments with docker networking**     |            1.10          |             1.22           | Network scoped aliases (introduced in docker 1.10) are needed in this case                    |
+| **Recommended version for deployments with docker networking** |            1.11+         |             1.23+          | Basic load balancing for services with matching network aliases was introduced in docker 1.11 |
+
 # Configure Container Hosts
 
 The initial configuration step is related to configuring an already existing docker host (provisioning a new one is on the roadmap).
@@ -17,7 +25,7 @@ The initial configuration step is related to configuring an already existing doc
 A step-by-step tutorial with screenshots: [Getting started with VMware Admiral Container Service on Photon OS](http://www.vmtocloud.com/getting-started-with-vmware-admiral-container-service-on-photon-os/)
 
 To configure an already existing Docker Container host, navigate to "**Hosts**" and click on "**Add Host**".
-Admiral communicates to the Docker Container Host via the [Docker Remote API](https://docs.docker.com/engine/reference/api/docker_remote_api/) *(Docker Remote API 1.19 - 1.24 currently tested with)*.
+Admiral communicates to the Docker Container Host via the [Docker Remote API](https://docs.docker.com/engine/reference/api/docker_remote_api/) *(check the [Supported Docker Versions](#supported-docker-versions) section)*.
 
 **Hence, the Docker host should have enabled the docker remote API and all certificates configured properly.** Quick way to enable docker remote API:
 * http://www.vmtocloud.com/how-to-enable-docker-remote-api-on-photon-os/
