@@ -139,24 +139,103 @@ To have the container status updated based on a custom criteria, you can configu
 
 
 ### Networking
-Admiral supports native Docker networking in the form of
-* [Default Docker networks](https://docs.docker.com/engine/userguide/networking/#/default-networks) for none, bridge and host network mode.
-* [User defined networks](https://docs.docker.com/engine/userguide/networking/#/user-defined-networks) for single and multi host networking
-* [Docker links](https://docs.docker.com/engine/userguide/networking/default_network/dockerlinks/) for single host container to container networking.
+Admiral supports native container networking which covers cross host communication, service discovery and load balancing.
 
-When designing your application you can specify which one to use and mix and match. For example you can specify a user defined network element and explicitly set it's driver, e.g. driver bridge for single host or overlay for multi-host. If none is specified Admiral will take into consideration the capabilities of the environment, and if possible create a multi-host overlay network or fallback to a single host bridge network.
+#### Supported Network Types
 
-In order to have an overlay network over you host, your hosts need to be setup in a cluster using an external key-value store. For more info how to set it up see here [overlay-network-with-an-external-key-value-store](https://docs.docker.com/engine/userguide/networking/#/an-overlay-network-with-an-external-key-value-store)
+Brief introduction to the different network types supported by Docker and partially by vSphere Interated Containers (VIC).
 
+##### Overlay
+Overlays use networking tunnels to deliver communication across hosts. This allows containers to behave as if they are on the same machine by tunneling network subnets from one host to the next; in essence, spanning one network across multiple hosts.
+##### Bridge
+A Linux bridge provides a host internal network in which containers on the same host may communicate, but the IP addresses assigned to each container are not accessible from outside the host. Bridge networking leverages iptables for NAT and port-mapping, which provide single-host networking. Bridge networking is the default Docker network type, where one end of a virtual network interface pair is connected between the bridge and the container.
+##### Host
+In this approach, a newly created container shares its network namespace with the host, providing higher performance — near metal speed — and eliminating the need for NAT; however, it does suffer port conflicts. While the container has access to all of the host’s network interfaces, unless deployed in privilege mode, the container may not reconfigure the host’s network stack.
+##### None
+None is straightforward in that the container receives a network stack, but lacks an external network interface. It does, however, receive a loopback interface
+##### 3rd party plugins
+Docker supports installing 3rd party plugins that provide additional network drivers that can be used. For more info on those plugins and how to configure them [see here](https://docs.docker.com/engine/extend/plugins_network/)
+
+#### Deploying Applications with Connected Containers
+Generally there are two ways to connect containers on a single host or across hosts:
+
+##### User defined networks
+User defined networks exposes the networking of the application as a separate component that has it's own properties and lifecycle.
+
+New container networks can be defined as part of application templates designed in the template editor, using YAML or Docker Compose application definitions which can be imported through the user interface or REST API.
+By default the new network can be configured to use the "bridge" or "overlay" driver. Depending on the configuration of the hosts on the environment, the product will decide what type of network to create. Typically most hosts support the "bridge" driver. To support the "overlay" driver across hosts, those hosts need to be configured in a cluster registered to a common key-value store. For more info how to set up overlay networking see here [overlay-network-with-an-external-key-value-store](https://docs.docker.com/engine/userguide/networking/#/an-overlay-network-with-an-external-key-value-store)
+
+When deploying the application if there a two or more added hosts which are also registered to a common key-value store and the configured affinity rules mandate that the containers should be deployed on different hosts, then an overlay network will be created. If one or more of these preconditions are not met, the containers comprising the application will be deployed on a single host and will communicate over a bridge network.
+
+The product also supports exiting networks which have already been created on one or more hosts added to the container management solution. These networks will appear in the network management tab and can also be used in templates through the template editor. The type of such networks is defined during creation time and cannot be modified later.
+The type of existing network will also influence the distribution of multi-container applications, i.e. if an application uses a bridge network, this indicates to the container management solution that the containers comprising this application must be deployed on a single container host.
+
+
+###### Service Discovery
+When containers are connected through a user defined network, they can reach each other using their names as defined in the template. You can also provide additional aliases on how container can find each other. Aliases can be defined in both ways, by assigning names on the target container that defined how the container will be reachable in the network by others, or by specifying an alias that the source container will use to reach the target container. This all happens with the help of an implicit DNS server on the host.
+
+**Example:** If we take for example 2 services that are represented by 2 containers, one named **serviceA** and the other **serviceB**.
+* If they are connected to one user defined network, then **serviceA** can reach **serviceB**, using it's name i.e. *serviceB*.
+* In addition, you can add more aliases for **serviceB** so that it can be reached by multiple hostnames. In this case you can provide a list of aliases that **serviceB** will use when connected to the network. **serviceA** and all other services in the network will reach it by any of those aliases.
+* If however **serviceA** is designed to lookup **serviceB** using some other hostname, e.g. *my-service*, then in the template definition for **serviceA** you can add a link to **serviceB** providing the alias *my-service*. Then only **serviceA** will be able to reach **serviceB** by using *my-service* in addition to the other aliases of **serviceB**. This is also covered in [Links with Networking](#Links with Networking)
+
+For more information on user defined networks, please refer to [Docker's documentation](https://docs.docker.com/engine/userguide/networking/#/user-defined-networks)
+
+##### Links
+Links provide another way to connect containers. There are two ways to use Links:
+
+###### Links with networking
+These links provides another way of [Service Discovery](#Service Discovery), it works for containers that are added in the same user defined network. It provides a way to specify multiple hostnames/aliases that one service can use to connect to another service. Links are assigned on the source container/service that will connect to the target service using it's name and a preferred alias.
+
+For more information on links in user defined networks, please refer to [Docker's documentation](https://docs.docker.com/engine/userguide/networking/work-with-networks/#linking-containers-in-user-defined-networks)
+
+###### Links without networking (Legacy Links)
+---
+**Note:** These links refer to the legacy docker feature and so we discourage their use - use [User defined networks](#User defined networks) and [Links with networking](#Links with networking) instead.
+
+---
+
+They provide a way for one container to connect to another using prefered alias. If you decide to use container links, you should be aware of a few limitations when linking containers in an application:
+* They work on a single host only. The product is aware of this limitation and will place the linked containers on a single host.
+* You cannnot have bi-directional linking, this is caused by the limitation that when linking a container, the target container should be up and running.
+* When linking a cluster, there will be a link created to each container of the cluster from the dependent container. Notice though, that docker does not support multiple links with the same alias. For this reason, do not set an alias for the link to a cluster - we will generate it for you.
+* You cannot update the links of a container runtime. This means that when scaling up or down a linked cluster, the dependent container’s links will not be updated.
+
+For more information on the legacy links, please refer to [Docker's documentation](https://docs.docker.com/engine/userguide/networking/default_network/dockerlinks/)
+
+#### Network Management Interface
+The container management feature provides a user interface for viewing existing networks as well as creating new networks and subsequently deleting them.
+
+To view all existing networks:
+1.	Click on the Resources tab
+2.	Click on the Networks tab
+All networks that have been created externally on the managed container hosts as well as the networks created as part of provisioned applications are listed, with information on the network type as well as their IPAM configuration.
+
+To create a new network:
+1.	Navigate to the Networks tab
+2.	Click on Create Network
+3.	Add one or more hosts from the Hosts dropdown. Note that if more than one host is selected the newly created network will always be overlay.
+4.	Toggling the Advanced checkbox will expand the IPAM configuration where Subnet, IP Range, Gateway as well as custom properties can be set.
+5.	Click Create Network to save the new network and provision it on the managed container host(s).
+
+Deleting a network:
+1.	Navigate to the Networks tab
+2.	Move the cursor to a network in the list and click the Remove button
+3.	Click Delete
+
+Deleting multiple networks at once:
+1.	Navigate to the Networks tab
+2.	Click on the Select Items button and select one or more networks from the list
+3.	Click the Delete button and click Delete again to confirm the operation
 
 #### Cluster size and Scale in/out
 Users have the ability to create clusters of containers by setting the cluster size field in the container provisioning form under "Policy". This means that Bellevue will provision as many containers of that type as specified and requests will be load balanced among all containers in the cluster.
 Users, also, are allowed to modify the cluster size on an already provisioned container/application by clicking the + and - icons in the container's grid tile. This will respectively increase and decrease the size of the cluster by 1. When modifying the cluster size at runtime all affinity filters and placement rules are taken into account.
 
-#### Container links and clusters
-Links are a legacy docker feature and so we discourage their use - use networking instead.
-Still, if you decide to use container links anyway, you should be aware of a few limitations when linking clustered containers in an application:
-* When linking a cluster, there will be a link created to each container of the cluster from the dependent container. Notice though, that docker does not support multiple links with the same alias. For this reason, do not set an alias for the link to a cluster - we will generate it for you.
-* You cannot update the links of a container runtime. This means that when scaling up or down a linked cluster, the dependent container’s links will not be updated.
+##### Load balancing
+The network traffic between containers in the same network is automcatically load ballanced. It is done using Docker's Round Robin DNS. When scaling containers in and out, the DNS server will automatically list the new ips of the containers, so they will reachable as well. However, Round Robin DNS has it's limitations that may not fit your needs, in this case you may introduce your own load balancing solution, where you can resolve the ips of the containers from the DNS by using tools like [nslookup](https://en.wikipedia.org/wiki/Nslookup) and [dig](https://en.wikipedia.org/wiki/Dig_(command)).
 
-If your use-case does not fit the above limitations, the use of networking is advised.
+---
+**Note:** This applies to [User defined networks](#User defined networks) and [Links with networking](#Links with networking). It is not supported for [Legacy links](Links without networking(Legacy Links))
+
+---
