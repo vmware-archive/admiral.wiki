@@ -172,12 +172,12 @@ The type of existing network will also influence the distribution of multi-conta
 
 
 ###### Service Discovery
-When containers are connected through a user defined network, they can reach each other using their names as defined in the template. You can also provide additional aliases on how container can find each other. Aliases can be defined in both ways, by assigning names on the target container that defined how the container will be reachable in the network by others, or by specifying an alias that the source container will use to reach the target container. This all happens with the help of an implicit DNS server on the host.
+When containers are connected through a user defined network, they can reach each other using their names as defined in the template. You can also provide additional aliases on how containers can find each other. Aliases can be defined in both ways, by assigning names on the target container that defines how the container will be reachable in the network by others, or by specifying an alias that the source container will use to reach the target container. This all happens with the help of an implicit DNS server on the host.
 
 **Example:** If we take for example 2 services that are represented by 2 containers, one named **serviceA** and the other **serviceB**.
 * If they are connected to one user defined network, then **serviceA** can reach **serviceB**, using it's name i.e. *serviceB*.
 * In addition, you can add more aliases for **serviceB** so that it can be reached by multiple hostnames. In this case you can provide a list of aliases that **serviceB** will use when connected to the network. **serviceA** and all other services in the network will reach it by any of those aliases.
-* If however **serviceA** is designed to lookup **serviceB** using some other hostname, e.g. *my-service*, then in the template definition for **serviceA** you can add a link to **serviceB** providing the alias *my-service*. Then only **serviceA** will be able to reach **serviceB** by using *my-service* in addition to the other aliases of **serviceB**. This is also covered in [Links with Networking](#Links with Networking)
+* If however **serviceA** is designed to lookup **serviceB** using some other hostname, e.g. *my-service*, then in the template definition for **serviceA** you can add a link to **serviceB** providing the alias *my-service*. Then only **serviceA** will be able to reach **serviceB** by using *my-service* in addition to the other aliases of **serviceB**. This is also covered in [Links with Networking](#links-with-networking)
 
 For more information on user defined networks, please refer to [Docker's documentation](https://docs.docker.com/engine/userguide/networking/#/user-defined-networks)
 
@@ -185,13 +185,13 @@ For more information on user defined networks, please refer to [Docker's documen
 Links provide another way to connect containers. There are two ways to use Links:
 
 ###### Links with networking
-These links provides another way of [Service Discovery](#Service Discovery), it works for containers that are added in the same user defined network. It provides a way to specify multiple hostnames/aliases that one service can use to connect to another service. Links are assigned on the source container/service that will connect to the target service using it's name and a preferred alias.
+These links provides another way of [Service Discovery](#service-discovery), it works for containers that are added in the same user defined network. It provides a way to specify multiple hostnames/aliases that one service can use to connect to another service. Links are assigned on the source container/service that will connect to the target service using it's name and a preferred alias.
 
 For more information on links in user defined networks, please refer to [Docker's documentation](https://docs.docker.com/engine/userguide/networking/work-with-networks/#linking-containers-in-user-defined-networks)
 
 ###### Links without networking (Legacy Links)
 ---
-**Note:** These links refer to the legacy docker feature and so we discourage their use - use [User defined networks](#User defined networks) and [Links with networking](#Links with networking) instead.
+**Note:** These links refer to the legacy docker feature and so we discourage their use - use [User defined networks](#user-defined-networks) and [Links with networking](#links-with-networking) instead.
 
 ---
 
@@ -206,27 +206,32 @@ For more information on the legacy links, please refer to [Docker's documentatio
 #### Network Management Interface
 The container management feature provides a user interface for viewing existing networks as well as creating new networks and subsequently deleting them.
 
-To view all existing networks:
-1.	Click on the Resources tab
-2.	Click on the Networks tab
+##### To view all existing networks:
+
+1. Click on the Resources tab
+2. Click on the Networks tab
+
 All networks that have been created externally on the managed container hosts as well as the networks created as part of provisioned applications are listed, with information on the network type as well as their IPAM configuration.
 
-To create a new network:
-1.	Navigate to the Networks tab
-2.	Click on Create Network
-3.	Add one or more hosts from the Hosts dropdown. Note that if more than one host is selected the newly created network will always be overlay.
-4.	Toggling the Advanced checkbox will expand the IPAM configuration where Subnet, IP Range, Gateway as well as custom properties can be set.
-5.	Click Create Network to save the new network and provision it on the managed container host(s).
+##### To create a new network:
 
-Deleting a network:
-1.	Navigate to the Networks tab
-2.	Move the cursor to a network in the list and click the Remove button
-3.	Click Delete
+1. Navigate to the Networks tab
+2. Click on Create Network
+3. Add one or more hosts from the Hosts dropdown. Note that if more than one host is selected the newly created network will always be overlay.
+4. Toggling the Advanced checkbox will expand the IPAM configuration where Subnet, IP Range, Gateway as well as custom properties can be set.
+5. Click Create Network to save the new network and provision it on the managed container host(s).
 
-Deleting multiple networks at once:
-1.	Navigate to the Networks tab
-2.	Click on the Select Items button and select one or more networks from the list
-3.	Click the Delete button and click Delete again to confirm the operation
+##### Deleting a network:
+
+1. Navigate to the Networks tab
+2. Move the cursor to a network in the list and click the Remove button
+3. Click Delete
+
+##### Deleting multiple networks at once:
+
+1. Navigate to the Networks tab
+2. Click on the Select Items button and select one or more networks from the list
+3. Click the Delete button and click Delete again to confirm the operation
 
 #### Cluster size and Scale in/out
 Users have the ability to create clusters of containers by setting the cluster size field in the container provisioning form under "Policy". This means that Bellevue will provision as many containers of that type as specified and requests will be load balanced among all containers in the cluster.
@@ -236,6 +241,6 @@ Users, also, are allowed to modify the cluster size on an already provisioned co
 The network traffic between containers in the same network is automcatically load ballanced. It is done using Docker's Round Robin DNS. When scaling containers in and out, the DNS server will automatically list the new ips of the containers, so they will reachable as well. However, Round Robin DNS has it's limitations that may not fit your needs, in this case you may introduce your own load balancing solution, where you can resolve the ips of the containers from the DNS by using tools like [nslookup](https://en.wikipedia.org/wiki/Nslookup) and [dig](https://en.wikipedia.org/wiki/Dig_(command)).
 
 ---
-**Note:** This applies to [User defined networks](#User defined networks) and [Links with networking](#Links with networking). It is not supported for [Legacy links](Links without networking(Legacy Links))
+**Note:** This applies to [User defined networks](#user-defined-networks) and [Links with networking](#links-with-networking). It is not supported for [Legacy links](#links-without-networking-legacy-links)
 
 ---
