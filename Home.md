@@ -11,9 +11,9 @@ The main deployment components are:
 
 ### Next
 * [Development Guide](https://github.com/vmware/admiral/wiki/Developer-guide)
+* [Configuration Guide](https://github.com/vmware/admiral/wiki/Configuration-guide)
 * [User Guide](https://github.com/vmware/admiral/wiki/User-guide)
 * [CLI Guide](https://github.com/vmware/admiral/wiki/CLI-guide)
-* [Customization](https://github.com/vmware/admiral/wiki/Customization)
 
 ### Links
 * [Getting started with Admiral Container Service](http://www.vmtocloud.com/getting-started-with-vmware-admiral-container-service-on-photon-os/)

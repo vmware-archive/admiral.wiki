@@ -1,0 +1,173 @@
+# Overview
+
+This guide describes how to tweak different default settings of Admiral at application level.
+
+## Prerequisites
+
+* You have downloaded the latest official version of Admiral from [JFrog Bintray](https://bintray.com/vmware/admiral/admiral/_latestVersion), or
+* You have followed Admiral's [Development Guide](https://github.com/vmware/admiral/wiki/Developer-guide) and built it locally.
+
+And eventually you are able to start Admiral with the run command:
+
+```shell
+java -jar admiral-host-*.jar --bindAddress=0.0.0.0 --port=8282
+```
+
+# Specify a custom "working directory"
+
+By default Admiral puts all the data in some temporary directory randomly generated. If you want to specify your own working directory you can do it by adding the argument `sandbox` to the run command:
+
+```shell
+--sandbox=/path/to/admiral/working-directory
+```
+ 
+# Enable SSL
+
+By default Admiral doesn't have SSL enabled, if you want to enable it you have to add the following arguments to the run command:
+
+* Port where the SSL access is enabled:
+
+```shell
+--securePort=8383
+```
+
+* Path to the public key file (in PEM format) to initialize the SSL engine with:
+
+```shell
+--certificateFile=/path/to/admiral/public.key
+```
+
+* Path to the private key file (in PEM format) to initialize the SSL engine with:
+
+```shell
+--keyFile=/path/to/admiral/private.key
+```
+
+Furthermore, if you want to disable the non-SSL access to Admiral, you can do it by setting the standard port to `-1` also in the run command:
+
+```shell
+--port=-1
+```
+
+# Enable Authentication
+
+By default Admiral doesn't have any authentication mechanism enabled and anyone is able to access to Admiral's UI and REST API. If you want to enable basic authentication based on a predefined list of legitimate users (something similar to Tomcat's tomcat-users.xml file) you have to do the following: 
+
+* Create a file (e.g. `local-users.json`) with the following content:
+
+```json
+{
+  "users": [{
+    "email": "admin@admiral.local",
+    "password": "Password1!"
+  }, {
+    "email": "user1@admiral.local",
+    "password": "secret1"
+  }, {
+    "email": "user2@admiral.local",
+    "password": "secret2"
+  }]
+}
+```
+
+* Add to the run command the argument `localUsers` pointing to the file you have just created:
+
+```shell
+--localUsers=/path/to/admiral/local-users.json
+```
+
+Once you have enabled the authentication, when you try to access Admiral's UI, you will be redirected to the default login page, where you have to introduce your username (email) and password. If you want to access via REST API you can request a token with a command like:
+
+```shell
+$ curl -s -u username:password -v -X POST -d'{"requestType":"LOGIN"}' http://localhost:8282/core/authn/basic -H "Content-Type: application/json"
+```
+
+(Replace `http://localhost:8282` with the proper schema, hostname/IP and port if needed.)
+
+And then get the value of the response header `x-xenon-auth-token`. Next you have to use that value to set the same header in the requests that you want to do to the REST API. 
+
+**Notes**
+* Users emails do not necessarily need to exist, but they have to follow a valid email address format.
+* You will need to clean up your working directory when you switch between non-authenticated and authenticated modes and vice versa.
+* Eventually Admiral will provide role-based access and more secure authentication mechanisms.
+
+# Enable the configuration properties file
+
+You can configure a small property file where different settings of Admiral can be tuned. Just create an empty properties file (e.g. `conf.properties`) and pass its path to the run command as: 
+
+```shell
+-Dconfiguration.properties=/path/to/admiral/conf.properties
+```
+
+Once you have the configuration properties file in place you can tweak the settings below.
+
+## Customize the user resources path
+
+Some customizations like containers or images icons and popular templates list (see below) are based on the Admiral user resource folder location which defaults to `/etc/xenon/user-resources/`. You can change that default location by specifying the new inside the configuration properties file as:
+
+```properties
+container.user.resources.path=/path/to/admiral/user-resources/
+```
+
+# Customize the Containers and Images icons
+
+How to change the default icons that identify containers and container images.
+
+## How it works?
+
+For every image search, template definition, container instance or application, Admiral will look up for a resource in `container-images` folder of the defined user resources path based on the image's "namespace/reponame", so for example if you provision a container based on the `vmware/photon:1.0` image, it will lookup for a file `{user-resources-path}/container-icons/vmware/photon.png` and display it if such exists, otherwise it will default to an auto-generated identicon.
+
+## How to change the icons?
+
+It's as simple as creating a local folder named `container-images` and adding icons to it, following the pattern described above, where for the namespace of the image you create a folder and inside that folder a .png file named as the name of the container repository.
+For example if we want to provide icons for the official `alpine` and `vmware/photon-controller` images from <https://hub.docker.com/> we would create the following files
+* container-images/library/alpine.png (notice that we use **library** as namespace, this is the namespace of the official repositories)
+* container-images/vmware/photon-controller.png
+
+Once this is done, based on your setup there are 2 options:
+
+1. If running the Admiral Java process, copy `container-images` folder to your Admiral user resources folder (see above).
+2. If running as container, run the Admiral container with:
+
+```shell
+docker run -d -P -v {full-path-to-container-icons-folder}/:/etc/xenon/user-resources/container-icons/ vmware/admiral
+```
+
+Next time you open Admiral you will see the new icons in all places that are referenced by a container image name.
+
+**Note** If your browser has already cached the auto-generated identicons icons, make sure to clean up the cache in order to see the new icons.
+
+# Customize the Popular Templates list
+
+How to change the Docker images that appear by default in the list of Popular Templates.
+
+## How it works?
+
+The list of Popular Templates is loaded by default from an internal configuration file of Admiral. 
+
+## How to change the list of Images?
+
+You can override that internal configuration file by creating a file called `popular-images.json` in your Admiral user resources folder (see above) with the following content:
+
+```json
+[
+  {
+    "name": "library/photon",
+    "description": "Photon OS is a technology preview of a minimal Linux container host.",
+    "registry": "https://registry.hub.docker.com"
+  },
+  {
+    "name": "library/alpine",
+    "description": "A minimal Docker image based on Alpine Linux with a complete package index and only 5 MB in size!",
+    "registry": "https://registry.hub.docker.com"
+  },
+  {
+    "name": "library/ubuntu",
+    "description": "Ubuntu is a Debian-based Linux operating system based on free software.",
+    "registry": "https://registry.hub.docker.com"
+  }
+]
+
+```
+
+Next time you open Admiral you will see (only) the images specified in that file as the list of Popular Templates.

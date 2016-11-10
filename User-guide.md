@@ -154,7 +154,7 @@ Admiral supports native container networking which covers cross host communicati
 
 #### Supported Network Types
 
-Brief introduction to the different network types supported by Docker and partially by vSphere Interated Containers (VIC).
+Brief introduction to the different network types supported by Docker and partially by vSphere Integrated Containers (VIC).
 
 ##### Overlay
 Overlays use networking tunnels to deliver communication across hosts. This allows containers to behave as if they are on the same machine by tunneling network subnets from one host to the next; in essence, spanning one network across multiple hosts.
@@ -171,7 +171,7 @@ Docker supports installing 3rd party plugins that provide additional network dri
 Generally there are two ways to connect containers on a single host or across hosts:
 
 ##### User defined networks
-User defined networks exposes the networking of the application as a separate component that has it's own properties and lifecycle.
+User defined networks exposes the networking of the application as a separate component that has its own properties and lifecycle.
 
 New container networks can be defined as part of application templates designed in the template editor, using YAML or Docker Compose application definitions which can be imported through the user interface or REST API.
 By default the new network can be configured to use the "bridge" or "overlay" driver. Depending on the configuration of the hosts on the environment, the product will decide what type of network to create. Typically most hosts support the "bridge" driver. To support the "overlay" driver across hosts, those hosts need to be configured in a cluster registered to a common key-value store. For more info how to set up overlay networking see here [overlay-network-with-an-external-key-value-store](https://docs.docker.com/engine/userguide/networking/#/an-overlay-network-with-an-external-key-value-store)
@@ -186,7 +186,7 @@ The type of existing network will also influence the distribution of multi-conta
 When containers are connected through a user defined network, they can reach each other using their names as defined in the template. You can also provide additional aliases on how containers can find each other. Aliases can be defined in both ways, by assigning names on the target container that defines how the container will be reachable in the network by others, or by specifying an alias that the source container will use to reach the target container. This all happens with the help of an implicit DNS server on the host.
 
 **Example:** If we take for example 2 services that are represented by 2 containers, one named **serviceA** and the other **serviceB**.
-* If they are connected to one user defined network, then **serviceA** can reach **serviceB**, using it's name i.e. *serviceB*.
+* If they are connected to one user defined network, then **serviceA** can reach **serviceB**, using its name i.e. *serviceB*.
 * In addition, you can add more aliases for **serviceB** so that it can be reached by multiple hostnames. In this case you can provide a list of aliases that **serviceB** will use when connected to the network. **serviceA** and all other services in the network will reach it by any of those aliases.
 * If however **serviceA** is designed to lookup **serviceB** using some other hostname, e.g. *my-service*, then in the template definition for **serviceA** you can add a link to **serviceB** providing the alias *my-service*. Then only **serviceA** will be able to reach **serviceB** by using *my-service* in addition to the other aliases of **serviceB**. This is also covered in [Links with Networking](#links-with-networking)
 
@@ -202,14 +202,14 @@ For more information on links in user defined networks, please refer to [Docker'
 
 ###### Links without networking (Legacy Links)
 ---
-**Note:** These links refer to the legacy docker feature and so we discourage their use - use [User defined networks](#user-defined-networks) and [Links with networking](#links-with-networking) instead.
+**Note:** These links refer to the legacy Docker feature and so we discourage their use - use [User defined networks](#user-defined-networks) and [Links with networking](#links-with-networking) instead.
 
 ---
 
-They provide a way for one container to connect to another using prefered alias. If you decide to use container links, you should be aware of a few limitations when linking containers in an application:
+They provide a way for one container to connect to another using preferred alias. If you decide to use container links, you should be aware of a few limitations when linking containers in an application:
 * They work on a single host only. The product is aware of this limitation and will place the linked containers on a single host.
-* You cannnot have bi-directional linking, this is caused by the limitation that when linking a container, the target container should be up and running.
-* When linking a cluster, there will be a link created to each container of the cluster from the dependent container. Notice though, that docker does not support multiple links with the same alias. For this reason, do not set an alias for the link to a cluster - we will generate it for you.
+* You cannot have bi-directional linking, this is caused by the limitation that when linking a container, the target container should be up and running.
+* When linking a cluster, there will be a link created to each container of the cluster from the dependent container. Notice though, that Docker does not support multiple links with the same alias. For this reason, do not set an alias for the link to a cluster - we will generate it for you.
 * You cannot update the links of a container runtime. This means that when scaling up or down a linked cluster, the dependent container’s links will not be updated.
 
 For more information on the legacy links, please refer to [Docker's documentation](https://docs.docker.com/engine/userguide/networking/default_network/dockerlinks/)
@@ -228,7 +228,7 @@ All networks that have been created externally on the managed container hosts as
 
 1. Navigate to the Networks tab
 2. Click on Create Network
-3. Add one or more hosts from the Hosts dropdown. Note that if more than one host is selected the newly created network will always be overlay.
+3. Add one or more hosts from the Hosts dropdown. If the selected hosts are independent, for each selected host a new “bridge” network will be created. If any of the selected hosts belongs to a key-value store cluster, for each of those host a new “overlay” network will be created instead, and visible to all the hosts from the key-value store cluster.
 4. Toggling the Advanced checkbox will expand the IPAM configuration where Subnet, IP Range, Gateway as well as custom properties can be set.
 5. Click Create Network to save the new network and provision it on the managed container host(s).
 
@@ -249,7 +249,7 @@ Users have the ability to create clusters of containers by setting the cluster s
 Users, also, are allowed to modify the cluster size on an already provisioned container/application by clicking the + and - icons in the container's grid tile. This will respectively increase and decrease the size of the cluster by 1. When modifying the cluster size at runtime all affinity filters and placement rules are taken into account.
 
 ##### Load balancing
-The network traffic between containers in the same network is automcatically load ballanced. It is done using Docker's Round Robin DNS. When scaling containers in and out, the DNS server will automatically list the new ips of the containers, so they will reachable as well. However, Round Robin DNS has it's limitations that may not fit your needs, in this case you may introduce your own load balancing solution, where you can resolve the ips of the containers from the DNS by using tools like [nslookup](https://en.wikipedia.org/wiki/Nslookup) and [dig](https://en.wikipedia.org/wiki/Dig_(command)).
+The network traffic between containers in the same network is automatically load balanced. It is done using Docker's Round Robin DNS. When scaling containers in and out, the DNS server will automatically list the new IPs of the containers, so they will reachable as well. However, Round Robin DNS has its limitations that may not fit your needs, in this case you may introduce your own load balancing solution, where you can resolve the IPs of the containers from the DNS by using tools like [nslookup](https://en.wikipedia.org/wiki/Nslookup) and [dig](https://en.wikipedia.org/wiki/Dig_(command)).
 
 ---
 **Note:** This applies to [User defined networks](#user-defined-networks) and [Links with networking](#links-with-networking). It is not supported for [Legacy links](#links-without-networking-legacy-links)
