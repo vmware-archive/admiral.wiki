@@ -30,6 +30,10 @@
    [ls] (#admiral-cert-ls)   
    [rm] (#admiral-cert-rm)   
    [update] (#admiral-cert-update)   
+### [admiral config] (#admiral-config-1)   
+   [get] (#admiral-config-get)   
+   [inspect] (#admiral-config-inspect)   
+   [set] (#admiral-config-set)   
 ### [admiral credentials] (#admiral-credentials-1)   
    [add] (#admiral-credentials-add)   
    [ls] (#admiral-credentials-ls)   
@@ -39,11 +43,6 @@
    [ls] (#admiral-custom-properties-ls)   
    [rm] (#admiral-custom-properties-rm)   
    [set] (#admiral-custom-properties-set)   
-### [admiral deployment-policy] (#admiral-deployment-policy-1)   
-   [add] (#admiral-deployment-policy-add)   
-   [ls] (#admiral-deployment-policy-ls)   
-   [rm] (#admiral-deployment-policy-rm)   
-   [update] (#admiral-deployment-policy-update)   
 ### [admiral host] (#admiral-host-1)   
    [add] (#admiral-host-add)   
    [disable] (#admiral-host-disable)   
@@ -86,6 +85,7 @@
 ### [admiral template] (#admiral-template-1)   
    [export] (#admiral-template-export)   
    [import] (#admiral-template-import)   
+   [inspect] (#admiral-template-inspect)   
    [ls] (#admiral-template-ls)   
    [rm] (#admiral-template-rm)   
 
@@ -115,10 +115,10 @@ Usage:
 Options:
   -p, --pass string     Password.
       --status          Print information about current user.
-      --tenant string   *vRA Optional* Tenant.
+      --tenant string   *vRA* Tenant.
       --url string      Set URL config property.
   -u, --user string     Username.
-      --vra             *vRA Optional* Login in Admiral instance embedded in vRA.
+      --vra             *vRA* Login in Admiral instance embedded in vRA.
 
 Global Flags:
       --token string   Authorization token.
@@ -352,7 +352,6 @@ Usage:
   admiral app ls
 
 Options:
-  -c, --containers     Lists containers inside the template.
   -q, --query string   Add query.
 
 Global Flags:
@@ -401,7 +400,7 @@ Options:
       --async            Wait until the task is finished.
       --file string      Provision template from file.
       --keep             Do not remove template after provisioning.
-      --project string   *Required* Project ID.
+      --project string   Project ID.
 
 Global Flags:
       --token string   Authorization token.
@@ -489,6 +488,50 @@ Usage:
 Options:
   -f, --file string   File to import certificate.
   -u, --url string    Url to import certificate. (NOT IMPLEMENTED YET).
+
+Global Flags:
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+```
+
+## admiral config
+#### admiral config get
+```
+Set value from provided key key.
+
+Usage:
+  admiral config get [OPTIONS]
+
+Options:
+  -k, --key string   *Required* Key
+
+Global Flags:
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+```
+
+#### admiral config inspect
+```
+Shows current config properties
+
+Usage:
+  admiral config inspect [OPTIONS]
+
+Global Flags:
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+```
+
+#### admiral config set
+```
+Set value to provided key.
+
+Usage:
+  admiral config set [OPTIONS]
+
+Options:
+  -k, --key string     *Required* Key
+  -v, --value string   *Required* Value
 
 Global Flags:
       --token string   Authorization token.
@@ -610,62 +653,6 @@ Global Flags:
       --verbose        Showing every request/response json body.
 ```
 
-## admiral deployment-policy
-#### admiral deployment-policy add
-```
-Adds deployment policy.
-
-Usage:
-  admiral deployment-policy add [NAME] [OPTIONS]
-
-Options:
-      --description string   *Required* Deployment policy description.
-
-Global Flags:
-      --token string   Authorization token.
-      --verbose        Showing every request/response json body.
-```
-
-#### admiral deployment-policy ls
-```
-Lists existing deployment policies.
-
-Usage:
-  admiral deployment-policy ls
-
-Global Flags:
-      --token string   Authorization token.
-      --verbose        Showing every request/response json body.
-```
-
-#### admiral deployment-policy rm
-```
-Removes existing depoyment policy.
-
-Usage:
-  admiral deployment-policy rm [DEPLOYMENT-POLICY-ID] [OPTIONS]
-
-Global Flags:
-      --token string   Authorization token.
-      --verbose        Showing every request/response json body.
-```
-
-#### admiral deployment-policy update
-```
-Update deployment policy.
-
-Usage:
-  admiral deployment-policy update [DEPLOYMENT-POLICY-ID] [OPTIONS]
-
-Options:
-      --description string   Deployment policy description.
-      --name string          New deployment policy name.
-
-Global Flags:
-      --token string   Authorization token.
-      --verbose        Showing every request/response json body.
-```
-
 ## admiral host
 #### admiral host add
 ```
@@ -681,7 +668,7 @@ Options:
       --credentials string         Credentials ID.
       --deployment-policy string   DeploymentPolicy ID.
       --password string            *Required if adding new credentials* Password.
-      --placement-zone string      *Required* Placement zone ID.
+      --placement-zone string      Placement zone ID.
       --private string             *Required if adding new credentials* Location to your private key.
       --public string              *Required if adding new credentials* Location to your public key.
       --username string            *Required if adding new credentials* Username.
@@ -955,9 +942,6 @@ Add project.
 Usage:
   admiral project add [NAME] [OPTIONS]
 
-Options:
-      --description string   Project description.
-
 Global Flags:
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
@@ -995,8 +979,7 @@ Usage:
   admiral project update [project-ID] [OPTIONS]
 
 Options:
-      --description string   New description.
-      --name string          New name.
+      --name string   New name.
 
 Global Flags:
       --token string   Authorization token.
@@ -1173,6 +1156,18 @@ Global Flags:
       --verbose        Showing every request/response json body.
 ```
 
+#### admiral template inspect
+```
+Inspect template.
+
+Usage:
+  admiral template inspect [TEMPLATE-ID] [OPTIONS]
+
+Global Flags:
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+```
+
 #### admiral template ls
 ```
 Lists existing templates.
@@ -1181,7 +1176,6 @@ Usage:
   admiral template ls
 
 Options:
-  -c, --containers     Lists containers inside the template.
   -q, --query string   Add query.
 
 Global Flags:
