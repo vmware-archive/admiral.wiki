@@ -36,40 +36,44 @@ In such a case, the configuration in Admiral should include the **whole URL** (i
 http://{docker-host-ip}:4243
 ```
 
-Since no authentication is provided, the "Credentials" in the form should remain empty and only ResourcePool should be configured beside the Docker host URL.
+Since no authentication is provided, the "Credentials" in the form should remain empty and only Placement Zone should be configured beside the Docker host URL.
 
 The configuration overall includes:
 * Container host IP or hostname in form (http|https) (IP/hostname) (: port).  The default URL schema is "https" if not provided.
 * Credentials - for Docker remote API, the credentials are in form of Public/Private certificate.
-* Select or create Resource Pool - "Resource Pool" is logical grouping of resources that later on could be mapped to specific "Resource Groups" in order to apply deployment related policies.
-* (Optional) Select or create Deployment Policy. This is optional and not needed most of the time. "Deployment Policy" is basically a tag that can be used to influence the allocation and placement logic to specific resource groups or hosts matching the Deployment Policy tag.
-
-
-### Deployment Policies
-
-Deployment policies can be linked to hosts, policies and container definitions. Their role is to set a preference for the specific hosts, policies and quotas when deploying a container. For example, if a specific policy was set to 2 out of 5 hosts and the same policy is set to a container being provisioned, then this container will have a preference for deployment on one of these 2 hosts. The same use-case is valid when the deployment policy is set to a policy - the container will have a preference to be placed on a host, linked to the resource pool for this quota. It is good to know that deployment policy tags on resource group policy have precedence over deployment policy tags on hosts. This means that if a policy is set to a resource group policy, and the same policy is set to a couple of hosts outside the resource group policy, the hosts from the quota will have precedence over the hosts which directly have the policy assigned to them.
-
-To set a deployment policy to a host, create or edit the host and use the Deployment Policy field. If you click on “Manage” or “Create” options, a sidebar will be opened, where you can create, edit and delete your deployment policies.
-To set a deployment policy on a resource group policy, you will need to create or edit the resource group policy and then again use the Deployment Policy field.
-
-When setting the deployment policy on a container, you need to open the container definition edit form. On the Policy tab, you can set the field Deployment Policy.
+* Select or create Placement Zone - "Placement Zone" is logical grouping of resources that later on could be mapped to specific "Placement" in order to apply deployment related policies.
 
 # Placements and Host Selection
+
+First, let's start with a simple use case to illustrate the placement and allocation logic and concepts. 
+When we have typical Dev/Stage/Production environments or we have different Projects then we need to group or isolate the available resources (in this case Container hosts) accordingly. 
+
+In the first use case (Dev/Stage/Production):
+1. Projects - we can create three groups/projects "Dev/Stage/Production"
+2. Placement Zones - group the container host in dev/stage/production placement zones
+3. Placements - Link Projects to Placement Zones in the Placement. 
+
+Once we have this configuration in place then requesting a container or container application with selected project "Dev" will place the containers only on hosts that are grouped by the placement zone "Dev".
 
 ## Placements
 A placement is a way to limit and reserve resources used by a resource group. A placement has the following fields:
 
-* Name
-* Project - the group which the placement applies to
-* Placement Zone - the placement zone which the placement gets the resources to be managed from
-* Priority - There may be more than one placement per group. The priority specifies in what order the placements should be gone over when there are more than one
-* Instances - (Integer > 0) Maximum number of containers provisioned
-* Memory Limit - A number between 0 and the memory available in the placement zone. This is the total memory available for resources in this placement. 0 means no limit
-* CPU Shares - the provisioned resource will be given this amount of CPU shares
+* Name - the name of the placement
+* Project - the group to which the placement applies
+* Placement Zone - the placement zone is logical grouping of container hosts. 
+* Priority (Optional) - There may be more than one placement per group. The priority specifies in what order the placements should be selected.
+* Instances (Optional) - (Integer > 0) Maximum number of containers provisioned
+* Memory Limit (Optional) - A number between 0 and the memory available in the placement zone. This is the total memory available for resources in this placement. 0 means no limit.If not zero, next minimum is 4M. 
+* CPU Shares (Optional) - the provisioned resource will be given this amount of CPU shares (relative weight). All containers in this placement zone will be configured with that number of CPU shares. By default, all containers get the same proportion of CPU cycles. This proportion can be modified by changing the container’s CPU share weighting relative to the weighting of all other running containers. This property will modify the proportion from the default of 1024 to set the weighting to 2 or higher. If 0 is set, the system will ignore the value and use the default of 1024. More info: https://docs.docker.com/engine/reference/run/ or http://stackoverflow.com/questions/26841846/how-to-allocate-50-cpu-resource-to-docker-container
 
-Each placement is assigned a placement zone. A placement zone is a set of hosts and the available resources in a placement zone are the sum of all the resources of the hosts inside it. Thus, transitively, a placement manages the resources of a set of hosts. Multiple placements can be created for the same placement zone.
+![placement diagram](https://raw.githubusercontent.com/vmware/admiral/gh-pages/assets/img/Placement.png)
+
+Each placement zone is related to a placement. A placement zone is a collection of hosts. Additionally, the placement zone might be configured to be dynamic based on matching tags on the placement zones and the container hosts. All container hosts with given tags will be dynamically allocated to a placement zone with those matching tags.
+
+The available resources in a placement zone are the sum of all the resources of the hosts inside it. Thus, transitively, a placement manages the resources of a collection of hosts. Multiple placements can be created for the same placement zone but one placement zone per placement is the recommended configuration.
 
 When a container is provisioned the placements are filtered based on the resource group, available resources (instances, memory) and priority. This is the first step of the host selection process. After we pick a resource group policy we continue with the host selection procedure.
+
 
 ## Host Selection
 
