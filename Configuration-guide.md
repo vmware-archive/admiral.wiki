@@ -109,6 +109,41 @@ Some customizations like containers or images icons and popular templates list (
 container.user.resources.path=/path/to/admiral/user-resources/
 ```
 
+## Configure Memory Allocation
+
+The memory requirements for the Admiral management system depend on multiple aspects including the number of nodes in cluster, number of containers and host provisioned or/and under management as well as the level of concurrent usage by different users. Overall this is a very rough guideline of the required memory allocation and depends on the usage the default memory (768M) should be increased to 2GB, 3GB or more. 
+ 
+|Containers provisioned and managed| Memory per node    |
+| ------------------------------- |:------------------:|
+|by default                       | 512MB or 768M      |
+| 1,000                           | ~1.2 GB            |
+| 2,000                           | ~2.0 GB            |
+| 5,000                           | ~3.3 GB            | 
+|10,000                           | ~3.5 GB            |
+
+
+The memory allocation could be configured:
+
+*__Running in a container__
+
+The default options are:  
+
+```shell
+ -Xmx768M -Xms768M -Xss256K -Xmn256M -XX:MaxMetaspaceSize=256m
+```
+
+To override the default options: 
+
+```shell
+>docker run -d -p 8282:8282 --name admiral vmware/admiral -e MEMORY_OPTS="-Xmx1024M -Xms1024M -Xss256K -Xmn356M”
+```
+
+*__Starting as a Java process__
+
+```shell
+java -Xmx768M -Xms768M -Xss256K -Xmn256M -XX:MaxMetaspaceSize=256m -jar admiral-host-*.jar --bindAddress=0.0.0.0 --port=8282  
+```
+
 # Customize the Containers and Images icons
 
 How to change the default icons that identify containers and container images.
