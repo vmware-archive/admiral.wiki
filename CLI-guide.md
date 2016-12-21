@@ -116,6 +116,89 @@ admiral login --status
 The CLI can use authorization token from the file, from environment variable ```ADMIRAL_TOKEN``` and also for each command you use, you can pass specific token with the parameter _"--token"_. The priority is **Parameter > Environment variable > File**.
 Once you have setup the authorization and configuration you can start manage your Admiral with the CLI.
 
+### Example
+
+Most of the commands require additional parameters, which are actually other Admiral entities. The following simple use case will provide basic insight how to use the CLI. We assume that you already configured your CLI to work with your desired Admiral instance, if not, you can read how to do it in the previous sections.
+
+The case: Create new placement zone, add docker host, set some basic placement and provision a container.
+
+We create new placement zone with the following command:
+```
+$ admiral placement-zone add sample-pz
+Placement zone added: 134e60d7b5c3447554427a0447e90
+```
+After the command is executed, new placement zone will be created with name "sample-pz", it will also return message containing it's ID. If you want to check the existing placement zones you can do it with:
+<pre>
+$ admiral placement-zone ls
+
+ID                                NAME                         MEMORY     CPU       TAGS
+<i><b>134e6</b></i>0d7b5c3447554427a0447e90     sample-pz                    0.00%      0.00%     n/a
+
+<i><b>134eg</b></i>g432h912y4732yh543h713h5     sample-pz2                   0.00%      0.00%     n/a
+</pre>
+
+Now it's time to add the docker host to the newly created placement zone. As said earlier some commands require other Admiral entities as parameters. This is done when you pass the ID of the required entity. The current CLI implementation allows you to pass only prefix of the ID but this prefix **should be unique and other entities of the same type should not contain the same prefix**. In the example above you can see unique prefixes that are marked with bold. Another way of passing entities as parameters the CLI supports is by passing the name of it, **as long as the name is unique**. The following command will show how to add docker host and how to pass entity by it's ID or by it's name.
+<pre>
+$ admiral host add --address ${host-address} --placement-zone <i><b>134e6</b></i> --public ${path/to/publicKey} --private ${path/to/privateKey}
+
+$ admiral host add --address ${host-address} --placement-zone <i><b>sample-pz</b></i> --public ${path/to/publicKey} --private ${path/to/privateKey}
+</pre>
+
+Both commands will do the same: Add new docker host to the placement zone we created earlier with name "sample-pz". "--public" and "--private" provide public and private keys if the host is secured, if not, you can omit these parameters. In our example beside adding the docker host, the command also created new credentials with the provided keys. You can list the credentials and host with:
+
+```
+$ admiral credentials ls
+$ admiral host ls
+```
+
+It's time to create project and placement. We create project with the following command:
+```
+$ admiral project add sample-project
+Project added: 134e60d7b5c3447554428138e3648
+```
+Then with this project and the placement zone we will create placement with some simple policies.
+
+<pre>
+$ admiral placement add sample-placement --placement-zone <i><b>134e6</b></i> --project 134 --priority 1 --memory-limit 500mb --cpu-shares 2
+
+$ admiral placement add sample-placement --placement-zone sample-pz --project sample-project --priority 1 --memory-limit 500mb --cpu-shares 2
+</pre>
+Again, both commands do the same job but for the one we used IDs and for the other the names of the entities.
+```
+Placement added: 134e60d7b5c34475544282c7e2758
+```
+
+Now let's provision container using the project we created with name "sample-project".
+
+<pre>
+$ admiral run vmware/admiral --project 134
+
+$ admiral run vmware/admiral --project sample-project
+</pre>
+
+```
+Container(s) provisioned: admiral-mcm346-30715621738
+```
+
+Or you can list your running containers with:
+```
+$ admiral ps
+ID                             NAME                           ADDRESS        STATUS                CREATED           [HOST:CONTAINER]     EXTERNAL ID
+admiral-mcm346-30715621738     admiral-mcm346-30715621738     172.17.0.4     RUNNING 2 minutes     2 minutes ago     [33500:8282]         0522e780e1c6407
+```
+
+### Using CLI for scripting
+
+In case you want to use the CLI for scripting, and the current output does not satisfy you, because you will need only the IDs of the manipulated entities, you can use the global option **--quiet**, which will omit everything but the ID that is going to be returned from your current command. For the following example we will remove previously deployed container "admiral-mcm346-30715621738" and the project we created earlier - "sample-project".
+
+<pre>
+admiral rm admiral-mcm346-30715621738 --force <b>--quiet</b>
+<b>admiral-mcm346-30715621738</b>
+
+admiral project rm sample-project <b>--quiet</b>
+<b>134e60d7b5c3447554428138e3648</b>
+</pre>
+
 Don't forget that every command have _"--help"_ option which will display more information about it.
 
 ## CLI reference

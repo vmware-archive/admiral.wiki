@@ -30,7 +30,12 @@
    [ls] (#admiral-cert-ls)   
    [rm] (#admiral-cert-rm)   
    [update] (#admiral-cert-update)   
+### [admiral closure] (#admiral-closure-1)   
+   [ls] (#admiral-closure-ls)   
+   [rm] (#admiral-closure-rm)   
 ### [admiral config] (#admiral-config-1)   
+   [decrypt] (#admiral-config-decrypt)   
+   [encrypt] (#admiral-config-encrypt)   
    [get] (#admiral-config-get)   
    [inspect] (#admiral-config-inspect)   
    [set] (#admiral-config-set)   
@@ -43,8 +48,14 @@
    [ls] (#admiral-custom-properties-ls)   
    [rm] (#admiral-custom-properties-rm)   
    [set] (#admiral-custom-properties-set)   
+### [admiral endpoint] (#admiral-endpoint-1)   
+   [add] (#admiral-endpoint-add)   
+   [ls] (#admiral-endpoint-ls)   
+   [rm] (#admiral-endpoint-rm)   
+   [update] (#admiral-endpoint-update)   
 ### [admiral host] (#admiral-host-1)   
    [add] (#admiral-host-add)   
+   [create] (#admiral-host-create)   
    [disable] (#admiral-host-disable)   
    [enable] (#admiral-host-enable)   
    [ls] (#admiral-host-ls)   
@@ -83,6 +94,7 @@
    [ls] (#admiral-requests-ls)   
    [rm] (#admiral-requests-rm)   
 ### [admiral template] (#admiral-template-1)   
+   [closure] (#admiral-template-closure)   
    [export] (#admiral-template-export)   
    [import] (#admiral-template-import)   
    [inspect] (#admiral-template-inspect)   
@@ -101,6 +113,7 @@ Options:
       --clear   Clear all logged events.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -121,6 +134,7 @@ Options:
       --vra             *vRA* Login in Admiral instance embedded in vRA.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -133,6 +147,7 @@ Usage:
   admiral logout [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -145,6 +160,7 @@ Usage:
   admiral wait [TASK-ID] [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -155,13 +171,14 @@ Global Flags:
 Run a command in a running container.
 
 Usage:
-  admiral exec [CONTAINER-ID] [OPTIONS]
+  admiral exec [CONTAINER] [OPTIONS]
 
 Options:
       --cmd string    Command to execute.
   -i, --interactive   Interactive mode.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -171,9 +188,10 @@ Global Flags:
 Return low-level information on a container.
 
 Usage:
-  admiral inspect [CONTAINER-ID] [OPTIONS]
+  admiral inspect [CONTAINER] [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -186,9 +204,10 @@ Usage:
   admiral logs [CONTAINER] [OPTIONS]
 
 Options:
-  -s, --since int32   Since when to show logs.(minutes) (default 15)
+  -s, --since int   Since when to show logs. (minutes) (default 15)
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -205,6 +224,7 @@ Options:
   -q, --query string   Add query.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -214,12 +234,13 @@ Global Flags:
 Restart container.
 
 Usage:
-  admiral restart [CONTAINER-ID] [OPTIONS]
+  admiral restart [CONTAINER] [OPTIONS]
 
 Options:
       --async   Wait until the task is finished.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -229,7 +250,7 @@ Global Flags:
 Remove existing container(s).
 
 Usage:
-  admiral rm [CONTAINER-ID]... [OPTIONS]
+  admiral rm [CONTAINER]... [OPTIONS]
 
 Options:
       --async          Wait until the task is finished.
@@ -237,6 +258,7 @@ Options:
   -q, --query string   Every container that match the query will be removed.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -249,26 +271,27 @@ Usage:
   admiral run [IMAGE] [OPTIONS]
 
 Options:
-      --async                      Wait until the task is finished.
-      --cluster-size int32         The number of nodes to be provisioned. (default 1)
-      --cmd stringSlice            Commands to run on container start.
-      --cpu-shares string          CPU shares.
-      --deployment-policy string   DeploymentPolicy ID.
-  -e, --env stringSlice            Set enivornment variables.
-  -h, --hostname string            Container host name.
-      --log-driver string          Logging driver for container.
-      --max-restarts int32         Max restart count on container failures.
-  -m, --memory int                 Memory limit. Default unit: kb. Units supported: kb/mb/gb. Example: 1024mb
-      --memory-swap int            Memory limit. Default unit: kb. Units supported: kb/mb/gb. Example: 1024mb
-      --network-mode string        Driver to manage the Network. (default "bridge")
-      --project string             Project ID.
-  -p, --publish stringSlice        Publish a container's port(s) to the host.
-  -P, --publish-all                Publish all exposed ports to random ports. (default true)
-      --restart string             Restart policy to apply. (default "no")
-  -v, --volume stringSlice         Bind mount volume
-  -w, --workdir string             Working directory inside the container
+      --async                 Wait until the task is finished.
+      --cluster-size int32    The number of nodes to be provisioned. (default 1)
+      --cmd stringSlice       Commands to run on container start.
+      --cpu-shares string     CPU shares.
+  -e, --env stringSlice       Set enivornment variables.
+  -h, --hostname string       Container host name.
+      --log-driver string     Logging driver for container.
+      --max-restarts int32    Max restart count on container failures.
+  -m, --memory int            Memory limit. Default unit: kb. Units supported: kb/mb/gb. Example: 1024mb
+      --memory-swap int       Memory limit. Default unit: kb. Units supported: kb/mb/gb. Example: 1024mb
+      --name string           Container name.
+      --network-mode string   Driver to manage the Network. (default "bridge")
+      --project string        Project ID.
+  -p, --publish stringSlice   Publish a container's port(s) to the host. Format: hostPort:containerPort
+  -P, --publish-all           Publish all exposed ports to random ports. (default true)
+      --restart string        Restart policy to apply. (default "no")
+  -v, --volume stringSlice    Bind mount volume
+  -w, --workdir string        Working directory inside the container
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -285,6 +308,7 @@ Options:
   -c, --count int32   *Required* Nodes count of the resource.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -297,6 +321,7 @@ Usage:
   admiral search [IMAGE-NAME] [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -306,12 +331,13 @@ Global Flags:
 Starts existing container
 
 Usage:
-  admiral start [CONTAINER-ID]... [OPTIONS]
+  admiral start [CONTAINER]... [OPTIONS]
 
 Options:
       --async   Wait until the task is finished.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -321,12 +347,13 @@ Global Flags:
 Stops existing container
 
 Usage:
-  admiral stop [CONTAINER-ID] [OPTIONS]
+  admiral stop [CONTAINER] [OPTIONS]
 
 Options:
       --async   Wait until the task is finished.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -337,9 +364,10 @@ Global Flags:
 Inspect application for additional info.
 
 Usage:
-  admiral app inspect [APPLICATION-ID] [OPTIONS]
+  admiral app inspect [APPLICATION] [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -355,6 +383,7 @@ Options:
   -q, --query string   Add query.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -364,12 +393,13 @@ Global Flags:
 Restarts application.
 
 Usage:
-  admiral app restart [APPLICATION-ID] [OPTIONS]
+  admiral app restart [APPLICATION] [OPTIONS]
 
 Options:
       --async   Wait until the task is finished.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -379,12 +409,13 @@ Global Flags:
 Stops existing application
 
 Usage:
-  admiral app rm [APPLICATION-ID] [OPTIONS]
+  admiral app rm [APPLICATION] [OPTIONS]
 
 Options:
       --async   Wait until the task is finished.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -394,7 +425,7 @@ Global Flags:
 Provision application from template.
 
 Usage:
-  admiral app run [TEMPLATE-ID] [OPTIONS]
+  admiral app run [TEMPLATE] [OPTIONS]
 
 Options:
       --async            Wait until the task is finished.
@@ -403,6 +434,7 @@ Options:
       --project string   Project ID.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -412,12 +444,13 @@ Global Flags:
 Starts existing application
 
 Usage:
-  admiral app start [APPLICATION-ID] [OPTIONS]
+  admiral app start [APPLICATION] [OPTIONS]
 
 Options:
       --async   Wait until the task is finished.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -427,12 +460,13 @@ Global Flags:
 Stops existing application
 
 Usage:
-  admiral app stop [APPLICATION-ID] [OPTIONS]
+  admiral app stop [APPLICATION] [OPTIONS]
 
 Options:
       --async   Wait until the task is finished.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -450,6 +484,7 @@ Options:
   -u, --url string    Url to import certificate.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -462,6 +497,7 @@ Usage:
   admiral cert ls
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -471,9 +507,10 @@ Global Flags:
 Remove certificate.
 
 Usage:
-  admiral cert rm [CERTIFICATE-ID] [OPTIONS]
+  admiral cert rm [CERTIFICATE] [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -483,18 +520,78 @@ Global Flags:
 Update certificate.
 
 Usage:
-  admiral cert update [CERTIFICATE-ID] [OPTIONS]
+  admiral cert update [CERTIFICATE] [OPTIONS]
 
 Options:
   -f, --file string   File to import certificate.
   -u, --url string    Url to import certificate. (NOT IMPLEMENTED YET).
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+```
+
+## admiral closure
+#### admiral closure ls
+```
+List closures.
+
+Usage:
+  admiral closure ls [OPTIONS]
+
+Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+```
+
+#### admiral closure rm
+```
+Remove closure.
+
+Usage:
+  admiral closure rm [OPTIONS]
+
+Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
 
 ## admiral config
+#### admiral config decrypt
+```
+Decrypt text.
+
+Usage:
+  admiral config decrypt [TEXT] [OPTIONS]
+
+Options:
+      --encryption-key string   File containing encryption key.
+
+Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+```
+
+#### admiral config encrypt
+```
+Encrypt text.
+
+Usage:
+  admiral config encrypt [TEXT] [OPTIONS]
+
+Options:
+      --encryption-key string   File containing encryption key.
+
+Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+```
+
 #### admiral config get
 ```
 Set value from provided key key.
@@ -506,6 +603,7 @@ Options:
   -k, --key string   *Required* Key
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -518,6 +616,7 @@ Usage:
   admiral config inspect [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -534,6 +633,7 @@ Options:
   -v, --value string   *Required* Value
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -555,6 +655,7 @@ Options:
       --username string   *Required if using username* Username.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -567,6 +668,7 @@ Usage:
   admiral credentials ls
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -576,9 +678,10 @@ Global Flags:
 Removes existing credentials.
 
 Usage:
-  admiral credentials rm [CREDENTIALS-ID] [OPTIONS]
+  admiral credentials rm [CREDENTIALS] [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -588,7 +691,7 @@ Global Flags:
 Update credentials.
 
 Usage:
-  admiral credentials update [CREDENTIALS-ID] [OPTIONS]
+  admiral credentials update [CREDENTIALS] [OPTIONS]
 
 Options:
       --password string   Password.
@@ -597,6 +700,7 @@ Options:
       --username string   Username.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -614,6 +718,7 @@ Options:
       --host string          ID of the host that you want to manage custom properties.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -631,6 +736,7 @@ Options:
   -k, --key stringSlice      *Required* Keys of custom properties.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -649,8 +755,76 @@ Options:
   -v, --value stringSlice    *Required* Values of custom properties
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
+```
+
+## admiral endpoint
+#### admiral endpoint add
+```
+Add endpoint.
+
+Usage:
+  admiral endpoint add [command] 
+
+Available Commands:
+  aws         Add AWS endpoint.
+  azure       Add Azure endpoint.
+  vsphere     Add vSphere endpoint.
+
+Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+
+Use "admiral endpoint add [command] --help" for more information about a command.
+```
+
+#### admiral endpoint ls
+```
+List endpoints.
+
+Usage:
+  admiral endpoint ls [OPTIONS]
+
+Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+```
+
+#### admiral endpoint rm
+```
+Remove endpoint.
+
+Usage:
+  admiral endpoint rm [ENDPOINT] [OPTIONS]
+
+Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+```
+
+#### admiral endpoint update
+```
+Update endpoint.
+
+Usage:
+  admiral endpoint update [command] 
+
+Available Commands:
+  aws         Update AWS endpoint.
+  azure       Update Azure endpoint.
+  vsphere     Update vSphere endpoint.
+
+Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+
+Use "admiral endpoint update [command] --help" for more information about a command.
 ```
 
 ## admiral host
@@ -671,11 +845,33 @@ Options:
       --placement-zone string      Placement zone ID.
       --private string             *Required if adding new credentials* Location to your private key.
       --public string              *Required if adding new credentials* Location to your public key.
+      --tag stringSlice            Host tags to match. Input format - key:value
       --username string            *Required if adding new credentials* Username.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
+```
+
+#### admiral host create
+```
+Create docker host.
+
+Usage:
+  admiral host create [command] 
+
+Available Commands:
+  aws         Create docker host on AWS.
+  azure       Create docker host on Azure.
+  vsphere     Create docker host on vSphere.
+
+Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+
+Use "admiral host create [command] --help" for more information about a command.
 ```
 
 #### admiral host disable
@@ -683,9 +879,10 @@ Global Flags:
 Disable host with address provided.
 
 Usage:
-  admiral host disable [HOST-ID] [OPTIONS]
+  admiral host disable [HOST] [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -695,9 +892,10 @@ Global Flags:
 Enable host with address provided.
 
 Usage:
-  admiral host enable [HOST-ID] [OPTIONS]
+  admiral host enable [HOST] [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -713,6 +911,7 @@ Options:
   -q, --query string   Add query.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -722,13 +921,14 @@ Global Flags:
 Remove existing host.
 
 Usage:
-  admiral host rm [HOST-ID] [OPTIONS]
+  admiral host rm [HOST] [OPTIONS]
 
 Options:
       --async   Wait until the task is finished.
       --force   Force remove.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -738,7 +938,7 @@ Global Flags:
 Edit existing hosts.
 
 Usage:
-  admiral host update [HOST-ID] [OPTIONS]
+  admiral host update [HOST] [OPTIONS]
 
 Options:
       --accept                     Auto accept if certificate is not trusted.
@@ -746,8 +946,11 @@ Options:
       --deployment-policy string   New DeploymentPolicy ID.
       --name string                New host name.
       --placement-zone string      New Placement zone ID.
+      --tag-add stringSlice        Host tags to match. Input format - key:value
+      --tag-rm stringSlice         Host tags to remove. Input format - key:value
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -771,6 +974,7 @@ Options:
       --subnet stringSlice     Subnet in CIDR format that represents a network segment.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -780,9 +984,10 @@ Global Flags:
 Display detailed network information
 
 Usage:
-  admiral network inspect [NETWORK-ID] [OPTIONS]
+  admiral network inspect [NETWORK] [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -795,6 +1000,7 @@ Usage:
   admiral network ls
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -804,12 +1010,13 @@ Global Flags:
 Remove a network(s)
 
 Usage:
-  admiral network rm [NETWORK-ID] [OPTIONS]
+  admiral network rm [NETWORK] [OPTIONS]
 
 Options:
       --async   Wait until the task is finished.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -832,6 +1039,7 @@ Options:
       --project string             Project ID.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -844,6 +1052,7 @@ Usage:
   admiral placement ls
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -853,9 +1062,10 @@ Global Flags:
 Remove placement
 
 Usage:
-  admiral placement rm [PLACEMENT-ID] [OPTIONS]
+  admiral placement rm [PLACEMENT] [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -865,7 +1075,7 @@ Global Flags:
 Update placement.
 
 Usage:
-  admiral placement update [PLACEMENT-ID] [OPTIONS]
+  admiral placement update [PLACEMENT] [OPTIONS]
 
 Options:
       --cpu-shares int32           New CPU shares. (default -1)
@@ -878,6 +1088,7 @@ Options:
       --project string             New Project ID.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -890,7 +1101,11 @@ Add placement zone by given name.
 Usage:
   admiral placement-zone add [NAME] [OPTIONS]
 
+Options:
+      --tag stringSlice   Host tags to match. Input format - key:value
+
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -903,6 +1118,7 @@ Usage:
   admiral placement-zone ls
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -912,9 +1128,10 @@ Global Flags:
 Removes existing placement zone
 
 Usage:
-  admiral placement-zone rm [PLACEMENT-ZONE-ID] [OPTIONS]
+  admiral placement-zone rm [PLACEMENT-ZONE] [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -927,9 +1144,12 @@ Usage:
   admiral placement-zone update [PLACEMENT-ZONE-ID] [OPTIONS]
 
 Options:
-      --name string   New name of placement zone.
+      --name string           New name of placement zone.
+      --tag-add stringSlice   Host tags to match. Input format - key:value
+      --tag-rm stringSlice    Host tags to remove. Input format - key:value
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -943,6 +1163,7 @@ Usage:
   admiral project add [NAME] [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -955,6 +1176,7 @@ Usage:
   admiral project ls [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -964,9 +1186,10 @@ Global Flags:
 Remove project.
 
 Usage:
-  admiral project rm [GROUP-ID] [OPTIONS]
+  admiral project rm [GROUP] [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -976,12 +1199,13 @@ Global Flags:
 Update project.
 
 Usage:
-  admiral project update [project-ID] [OPTIONS]
+  admiral project update [PROJECT] [OPTIONS]
 
 Options:
       --name string   New name.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -1005,6 +1229,7 @@ Options:
       --username string      *Required if adding new credentials* Username.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -1014,9 +1239,10 @@ Global Flags:
 Disable registry.
 
 Usage:
-  admiral registry disable [REGISTRY-ID] [OPTIONS]
+  admiral registry disable [REGISTRY] [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -1026,9 +1252,10 @@ Global Flags:
 Enable registry.
 
 Usage:
-  admiral registry enable [REGISTRY-ID] [OPTIONS]
+  admiral registry enable [REGISTRY] [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -1041,6 +1268,7 @@ Usage:
   admiral registry ls
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -1050,9 +1278,10 @@ Global Flags:
 Remove existing registry.
 
 Usage:
-  admiral registry rm [REGISTRY-ID] [OPTIONS]
+  admiral registry rm [REGISTRY] [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -1060,7 +1289,7 @@ Global Flags:
 #### admiral registry update
 ```
 Usage:
-  admiral registry update [REGISTRY-ID] [OPTIONS]
+  admiral registry update [REGISTRY] [OPTIONS]
 
 Options:
       --accept               Auto accept if certificate is not trusted.
@@ -1069,6 +1298,7 @@ Options:
       --name string          New registry name.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -1082,6 +1312,7 @@ Usage:
   admiral requests clear [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -1094,6 +1325,7 @@ Usage:
   admiral requests inspect [REQUEST-ID] [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -1111,6 +1343,7 @@ Options:
       --started    Show started only requests.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -1123,23 +1356,44 @@ Usage:
   admiral requests rm [REQUEST-ID] [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
 
 ## admiral template
+#### admiral template closure
+```
+Perform operations with closure templates.
+
+Usage:
+  admiral template closure [command] 
+
+Available Commands:
+  ls          List closure descriptions.
+  rm          Remove closure description.
+
+Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
+      --token string   Authorization token.
+      --verbose        Showing every request/response json body.
+
+Use "admiral template closure [command] --help" for more information about a command.
+```
+
 #### admiral template export
 ```
 Download exported application.
 
 Usage:
-  admiral template export [TEMPLATE-ID] [OPTIONS]
+  admiral template export [TEMPLATE] [OPTIONS]
 
 Options:
       --file string     *Required* Path to the exported file.
       --format string   File format - vRA/Docker (default "yaml")
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -1152,6 +1406,7 @@ Usage:
   admiral template import [PATH/TO/FILE] [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -1161,9 +1416,10 @@ Global Flags:
 Inspect template.
 
 Usage:
-  admiral template inspect [TEMPLATE-ID] [OPTIONS]
+  admiral template inspect [TEMPLATE] [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -1179,6 +1435,7 @@ Options:
   -q, --query string   Add query.
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
@@ -1188,9 +1445,10 @@ Global Flags:
 Remove template.
 
 Usage:
-  admiral template rm [TEMPLATE-ID] [OPTIONS]
+  admiral template rm [TEMPLATE] [OPTIONS]
 
 Global Flags:
+      --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
       --verbose        Showing every request/response json body.
 ```
