@@ -13,6 +13,12 @@ And eventually you are able to start Admiral with the run command:
 java -jar admiral-host-*.jar --bindAddress=0.0.0.0 --port=8282
 ```
 
+Or directly as a container from the Docker Hub image with the Docker command:
+
+```shell
+docker run -d -p 8282:8282 --name admiral vmware/admiral
+```
+
 # Specify a custom "working directory"
 
 By default Admiral puts all the data in some temporary directory randomly generated. If you want to specify your own working directory you can do it by adding the argument `sandbox` to the run command:
@@ -49,6 +55,31 @@ Furthermore, if you want to disable the non-SSL access to Admiral, you can do it
 --port=-1
 ```
 
+Then a typical SSL configuration will make use of all the parameters at once, when using the run command:
+
+```shell
+--securePort=8383 --certificateFile=/path/to/admiral/public.key --keyFile=/path/to/admiral/private.key --port=-1
+```
+
+Or when running it as a container via the `ADMIRAL_PORT` and `XENON_OPTS` environment variables:
+
+```shell
+docker run -d -p 8383:8383 --name admiral -e ADMIRAL_PORT=-1 -e XENON_OPTS="--securePort=8383 --certificateFile=/tmp/public.key --keyFile=/tmp/private.key --port=-1" -v /path/to/admiral/public.key:/tmp/public.key -v /path/to/admiral/private.key:/tmp/private.key vmware/admiral
+```
+
+**Note** If you disable the non-SSL access to Admiral and you are using *non trusted by default CA generated certificates* (e.g. self-signed certificates), you will have to specify a Java key store which includes it:
+
+```shell
+-Ddcp.net.ssl.trustStore=/path/to/admiral/trusted_certificates.jks
+-Ddcp.net.ssl.trustStorePassword=changeit
+```
+
+Or when running it as a container via the `JAVA_OPTS` environment variable:
+
+```shell
+-e JAVA_OPTS="-Ddcp.net.ssl.trustStore=/tmp/trusted_certificates.jks -Ddcp.net.ssl.trustStorePassword=changeit" ... -v /path/to/admiral/trusted_certificates.jks:/tmp/trusted_certificates.jks
+```
+
 # Enable Authentication
 
 By default Admiral doesn't have any authentication mechanism enabled and anyone is able to access to Admiral's UI and REST API. If you want to enable basic authentication based on a predefined list of legitimate users (something similar to Tomcat's tomcat-users.xml file) you have to do the following: 
@@ -74,6 +105,12 @@ By default Admiral doesn't have any authentication mechanism enabled and anyone 
 
 ```shell
 --localUsers=/path/to/admiral/local-users.json
+```
+
+* Or when running it as a container via the `XENON_OPTS` environment variable:
+
+```shell
+docker run -d -p 8282:8282 --name admiral -e XENON_OPTS="--localUsers=/tmp/local-users.json" -v /path/to/admiral/local-users.json:/tmp/local-users.json vmware/admiral
 ```
 
 Once you have enabled the authentication, when you try to access Admiral's UI, you will be redirected to the default login page, where you have to introduce your username (email) and password. If you want to access via REST API you can request a token with a command like:
@@ -129,7 +166,7 @@ The memory allocation could be configured:
 The default options are:  
 
 ```shell
- -Xmx768M -Xms768M -Xss256K -Xmn256M -XX:MaxMetaspaceSize=256m
+-Xmx768M -Xms768M -Xss256K -Xmn256M -XX:MaxMetaspaceSize=256m
 ```
 
 To override the default options: 

@@ -51,10 +51,11 @@ mvn clean install -f pom-integration.xml
 
 * NOTE: if the agent hasn't been built based on the steps above, the admiral-host-*-jar-with-dependencies-and-agent.jar will not have it and the project will not work. Build first the agent and then the java project in order for the project to work. 
 
+* Run:
 ```shell
 java -jar host/target/admiral-host-*-jar-with-dependencies-and-agent.jar --bindAddress=0.0.0.0 --port=8282
 ```
-Got to: http://localhost:8282 
+* Open the browser at: http://localhost:8282/
 
 # Build Admiral Container Image
 * Dockerfile for Admiral is located at ${path_to_admiral_project}/host/Dockerfile
@@ -66,7 +67,7 @@ docker build -t vmware/admiral ${path_to_admiral_project}/host
 ```shell
 docker run -d -p 8282:8282 --name admiral vmware/admiral
 ```
-* Open the browser at: http://<docker-host-ip>:8282/uic
+* Open the browser at: http://<docker-host-ip>:8282/
 
 # Debugging
 
