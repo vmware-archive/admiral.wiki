@@ -27,7 +27,9 @@ A step-by-step tutorial with screenshots: [Getting started with VMware Admiral C
 To configure an already existing Docker Container host, navigate to "**Hosts**" and click on "**Add Host**".
 Admiral communicates to the Docker Container Host via the [Docker Remote API](https://docs.docker.com/engine/reference/api/docker_remote_api/) *(check the [Supported Docker Versions](#supported-docker-versions) section)*.
 
-**Hence, the Docker host should have enabled the docker remote API and all certificates configured properly.** Quick way to enable docker remote API:
+**Hence, the Docker host should have enabled the docker remote API and all certificates configured properly.** There are two different options to enable docker remote API - manually or automatically over SSH.
+
+### Manual configuration
 * http://www.vmtocloud.com/how-to-enable-docker-remote-api-on-photon-os/
 * http://www.virtuallyghetto.com/2014/07/quick-tip-how-to-enable-docker-remote-api.html
 
@@ -50,6 +52,25 @@ The configuration overall includes:
 * Container host IP or hostname in form (http|https) (IP/hostname) (: port).  The default URL schema is "https" if not provided.
 * Credentials - for Docker remote API, the credentials are in form of Public/Private certificate.
 * Select or create Placement Zone - "Placement Zone" is logical grouping of resources that later on could be mapped to specific "Placement" in order to apply deployment related policies.
+* Tags - key:value tags
+
+### Automatic Configuration Over SSH
+Automatic configuration of the docker remote API over SSH can be opted from the "**Add Host**" page by selecting "**Auto configure**". This option will configure the docker remote API on the address and port filled in under "**Address**" with generated self signed certificates. Currently supported operating systems are:
+* CoreOS
+* PhotonOS
+* Ubuntu Server 16.04 or greater
+
+* Note: Docker is being shipped in CoreOS and PhotonOS as part of the operating system. As for Ubuntu, docker will be automatically installed as part of the configuration using [Docker install script](https://get.docker.com/). For that your Ubuntu host must be connected to the Internet during the configuration process.*
+
+* Warning: Automatic configuration will not take any previous configuration of the docker daemon into account and will try to override it. The end configuration may be inconsistent or illegal in that particular case. It's recommended automatic configuration to be only used on clean deployments of the supported OS. In case your docker daemon is properly configured already, add the host by following the manual configuration guide above.*
+
+* Prerequisite: Access to the **root** user of the OS or another sudoer user. For PhotonOS the default user is **root**. For CoreOS - **core**, it's sudoer by default. For Ubuntu run "sudo adduser <username> sudo" to add your user to the sudo group.*
+
+The configuration overall includes:
+* Container host IP or hostname in form https: (IP/hostname) (: port). "http" is not supported for automatic configuration. Docker API will be exposed on the selected port of your choice. Popular choices are 443 and 2376 but any available port will work.
+* Credentials - SSH credentials for the machine (username/password or username/private key). The user must be "root" user or another sudoer.
+* Select or create Placement Zone - "Placement Zone" is logical grouping of resources that later on could be mapped to specific "Placement" in order to apply deployment related policies.
+* Tags - key:value tags
 
 # Placements and Host Selection
 
