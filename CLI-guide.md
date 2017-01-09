@@ -14,16 +14,16 @@ For Windows you will need some Terminal emulator that support usage of Makefiles
 The building of the CLI relies on **prepare.sh**, **github-checkout.sh**, and **golang-checkout.sh** scripts to setup the dependencies. 
 
 ```shell
-cd ${path_to_admiral_project}/cli/src/
+$ cd ${path_to_admiral_project}/cli/src/
 ```
 
 You can build it for specific OS or for all currently supported(Linux, Windows, OS X).
 
 ```
-make #This will build binaries for all platforms both 32 and 64 bit versions.
-make linux #This will build binaries for Linux both 32 and 64 bit versions.
-make windows #This will build binaries for Windows both 32 and 64 bit versions.
-make darwin #This will build binaries for OS X both 32 and 64 bit versions.
+$ make #This will build binaries for all platforms both 32 and 64 bit versions.
+$ make linux #This will build binaries for Linux both 32 and 64 bit versions.
+$ make windows #This will build binaries for Windows both 32 and 64 bit versions.
+$ make darwin #This will build binaries for OS X both 32 and 64 bit versions.
 ```
 
 If you would like to contribute to this tool, you can use only **prepare.sh** to setup the dependencies and then build as it is your desired way to build Go applications, but then don't forget to setup properly the **GOPATH**. Using the script will get the needed dependencies and checkout to the right commit.
@@ -34,10 +34,10 @@ If you would like to contribute to this tool, you can use only **prepare.sh** to
 When the building is done, new directory with name **bin** will be created next to the src directory containing the binaries.
 
 ```shell
-ls cli
-bin/  cli.png  README.md  src/
-ls cli/bin
-darwin-amd64/  darwin-i386/  linux-amd64/  linux-i386/  windows-amd64/  windows-i386/
+$ ls cli
+$ bin/  cli.png  README.md  src/
+$ ls cli/bin
+$ darwin-amd64/  darwin-i386/  linux-amd64/  linux-i386/  windows-amd64/  windows-i386/
 ```
 The binaries are inside the **bin** folder.
 
@@ -55,8 +55,8 @@ You need clean Admiral running, without anything added except the defaults. You 
 Once this is ready, move to _${path_to_admiral_project}/cli/src/_ and use **make test** to run the tests.
 
 ```
-cd ${path_to_admiral_project}/cli/src/
-make test
+$ cd ${path_to_admiral_project}/cli/src/
+$ make test
 ```
 
 # Usage
@@ -64,7 +64,7 @@ make test
 Once you have built the tool, and have the binary for your platform, we recommend you to move it to place which is inside your $PATH or to include in $PATH the directory of the binary, then you can simply call it from everywhere.
 
 ```
-admiral --version
+$ admiral --version
 ```
 
 When you use Admiral CLI for first time, it will create a configuration file inside `~/admiral-cli` directory. There will be stored also file containing the authorization token.
@@ -73,7 +73,7 @@ When you use Admiral CLI for first time, it will create a configuration file ins
 
 The Admiral CLI supports bash autocompletion thanks to Cobra library. You can generate the needed script with the following command:
 ```
-admiral autocomplete
+$ admiral autocomplete
 ```
 The file will be placed again inside `~/admiral-cli`.
 In order to use it, you can move it to `/etc/bash_completion.d/` then you should logout-login.
@@ -86,35 +86,61 @@ The configuration file is in JSON format. In order to use the CLI you should con
 From the CLI, the following command will set in the configuration file the property with name _"url"_ the value _"http://127.0.0.1:8282"_, of course you can set another address where actually is running your Admiral.
 
 ```
-admiral config set -k url -v http://127.0.0.1:8282
+$ admiral config set -k url -v http://127.0.0.1:8282
 ```
 
 You can set the address when you login.
 
 ```
-admiral login --url http://127.0.0.1:8282
+$ admiral login --url http://127.0.0.1:8282
 ```
 
 The login is happening with the following command:
 
 ```
-admiral login
+$ admiral login
 ```
 
 You can pass the username and password as parameters.
 
 ```
-admiral login --user Username --pass Password
+$ admiral login --user Username --pass Password
 ```
 
 In case you didn't pass them as parameters, you will be prompted to enter the missing field. By default, if you have set the property _"user"_ in the configuration file, it will automatically take it and will not prompt you for username. If the login is successful the authorization token will be stored in the directory ```~/admiral-cli```. You can get more information about the currently used token.
 
 ```
-admiral login --status
+$ admiral login --status
 ```
 
 The CLI can use authorization token from the file, from environment variable ```ADMIRAL_TOKEN``` and also for each command you use, you can pass specific token with the parameter _"--token"_. The priority is **Parameter > Environment variable > File**.
 Once you have setup the authorization and configuration you can start manage your Admiral with the CLI.
+
+
+#### How to use Admiral CLI without storing the token on your file system?
+
+If you think that storing the token in a file as plain text is not secure here is another approach. You can use the _login_ command with **--quiet** flag, this way you will get your token printed, but not saved in the token file.
+
+```$ admiral login --quiet```
+
+Once you have the token, you can store it in environment variable named ```ADMIRAL_TOKEN```, this way the CLI automatically will recognize it and use it. Another way is to store it in environment variable with some different name, then you can pass it to each command with **--token** flag. Example:
+
+```
+$ export ADMIRAL_TOKEN=$(admiral login --quiet --user ${ADMIRAL_USERNAME} --pass ${ADMIRAL_PASSWORD})
+```
+The example above will authenticate you and store the token in ```$ADMIRAL_TOKEN``` without printing it in the terminal.
+
+```
+$ export CUSTOM_TOKEN=$(admiral login --quiet --user ${ADMIRAL_USERNAME} --pass ${ADMIRAL_PASSWORD})
+$ admiral ps --token $CUSTOM_TOKEN
+```
+The example above will store the token in variable named ```$CUSTOM_TOKEN```, but you can name it whatever you want. Then it's shown how to pass this token to any command.
+
+_Note: If your username, password and url(admiral address) are not passed from variables to the login command, make sure that when you pass them they are surrounded with single quotes ```''```, otherwise if they contain some special symbols, this might break the command evaluation._ Example:
+
+```
+ $ export ADMIRAL_TOKEN=$(admiral login --quiet --user 'u$3rn@me' --pass 'p@$$w0rd')
+```
 
 ### Example
 
@@ -192,10 +218,10 @@ admiral-mcm346-30715621738     admiral-mcm346-30715621738     172.17.0.4     RUN
 In case you want to use the CLI for scripting, and the current output does not satisfy you, because you will need only the IDs of the manipulated entities, you can use the global option **--quiet**, which will omit everything but the ID that is going to be returned from your current command. For the following example we will remove previously deployed container "admiral-mcm346-30715621738" and the project we created earlier - "sample-project".
 
 <pre>
-admiral rm admiral-mcm346-30715621738 --force <b>--quiet</b>
+$ admiral rm admiral-mcm346-30715621738 --force <b>--quiet</b>
 <b>admiral-mcm346-30715621738</b>
 
-admiral project rm sample-project <b>--quiet</b>
+$ admiral project rm sample-project <b>--quiet</b>
 <b>134e60d7b5c3447554428138e3648</b>
 </pre>
 
