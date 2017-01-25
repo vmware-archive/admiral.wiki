@@ -18,6 +18,12 @@ Or directly as a container from the Docker Hub image with the Docker command:
 ```shell
 docker run -d -p 8282:8282 --name admiral vmware/admiral
 ```
+**Note** Due to the significant amount of logs generated it is advisable to include docker log parameters:
+
+```shell
+--log-driver=json-file --log-opt max-size=100k --log-opt max-file=10
+```
+This sample parameters added to docker run command will keep 10 files of 100KB each. Tune according your needs.
 
 # Specify a custom "working directory"
 
