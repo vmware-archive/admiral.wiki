@@ -74,13 +74,13 @@ The configuration overall includes:
 
 # Placements and Host Selection
 
-First, let's start with a simple use case to illustrate the placement and allocation logic and concepts. 
-When we have typical Dev/Stage/Production environments or we have different Projects then we need to group or isolate the available resources (in this case Container hosts) accordingly. 
+First, let's start with a simple use case to illustrate the placement and allocation logic and concepts.
+When we have typical Dev/Stage/Production environments or we have different Projects then we need to group or isolate the available resources (in this case Container hosts) accordingly.
 
 In the first use case (Dev/Stage/Production):
 1. Projects - we can create three groups/projects "Dev/Stage/Production"
 2. Placement Zones - group the container host in dev/stage/production placement zones
-3. Placements - Link Projects to Placement Zones in the Placement. 
+3. Placements - Link Projects to Placement Zones in the Placement.
 
 Once we have this configuration in place then requesting a container or container application with selected project "Dev" will place the containers only on hosts that are grouped by the placement zone "Dev".
 
@@ -89,10 +89,10 @@ A placement is a way to limit and reserve resources used by a resource group. A 
 
 * Name - the name of the placement
 * Project - the group to which the placement applies
-* Placement Zone - the placement zone is logical grouping of container hosts. 
+* Placement Zone - the placement zone is logical grouping of container hosts.
 * Priority (Optional) - There may be more than one placement per group. The priority specifies in what order the placements should be selected.
 * Instances (Optional) - (Integer > 0) Maximum number of containers provisioned
-* Memory Limit (Optional) - A number between 0 and the memory available in the placement zone. This is the total memory available for resources in this placement. 0 means no limit.If not zero, next minimum is 4M. 
+* Memory Limit (Optional) - A number between 0 and the memory available in the placement zone. This is the total memory available for resources in this placement. 0 means no limit.If not zero, next minimum is 4M.
 * CPU Shares (Optional) - the provisioned resource will be given this amount of CPU shares (relative weight). All containers in this placement zone will be configured with that number of CPU shares. By default, all containers get the same proportion of CPU cycles. This proportion can be modified by changing the container’s CPU share weighting relative to the weighting of all other running containers. This property will modify the proportion from the default of 1024 to set the weighting to 2 or higher. If 0 is set, the system will ignore the value and use the default of 1024. More info: https://docs.docker.com/engine/reference/run/ or http://stackoverflow.com/questions/26841846/how-to-allocate-50-cpu-resource-to-docker-container
 
 ![placement diagram](https://raw.githubusercontent.com/vmware/admiral/gh-pages/assets/img/Placement.png)
@@ -288,3 +288,46 @@ The network traffic between containers in the same network is automatically load
 **Note:** This applies to [User defined networks](#user-defined-networks) and [Links with networking](#links-with-networking). It is not supported for [Legacy links](#links-without-networking-legacy-links)
 
 ---
+
+### Volumes
+Admiral supports native container volumes backed by the "local" volume plugin.
+
+#### Supported Volume Drivers
+
+Brief introduction to the different volume driver supported by Docker and partially by vSphere Integrated Containers (VIC).
+
+* **local** - The default built-in *local* driver. Volumes created by this driver have a local scope, which means that they can be accessed only by containers on the same host.
+* **vsphere** - The default driver for VIC. *local* is an alias for *vsphere*
+* **3rd party plugins** - Admiral does not support third-party volume plugins officially but it is possible to create  and use volumes based on such plugins.
+
+#### Volume Management Interface
+The container management feature provides a user interface for viewing existing volumes as well as creating new volumes and subsequently deleting them.
+
+##### To view all existing volumes:
+
+1. Click on the Resources tab
+2. Click on the Volumes tab
+
+All volumes that have been created externally on the managed container hosts as well as the volumes created as part of provisioned applications are listed, with information on the volume type as well as driver options.
+
+##### To create a new volume:
+
+1. Navigate to the Volumes tab
+2. Click on Create Volume
+3. Enter a volume name.
+4. (Optional) Specify the driver. Defaults to "local".
+5. Add a host from the Hosts dropdown.
+6. Toggling the Advanced checkbox will expand the driver options.
+7. Click Create Volume to save the new volume and provision it on the managed container host(s).
+
+##### Deleting a volume:
+
+1. Navigate to the Volumes tab
+2. Move the cursor to a volume in the list and click the Remove button
+3. Click Delete
+
+##### Deleting multiple volumes at once:
+
+1. Navigate to the Volumes tab
+2. Click on the Select Items button and select one or more volumes from the list
+3. Click the Delete button and click Delete again to confirm the operation

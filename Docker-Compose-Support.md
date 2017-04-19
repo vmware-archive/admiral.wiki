@@ -1,6 +1,7 @@
 ## Intro
 ### Docker Compose
 Docker Compose is a tool that lets you define complex multi-container applications in YAML formatted text files (usually named docker-compose.yml) and then deploy these application with a single simple command:
+
 ```shell
 docker-compose up
 ```
@@ -18,6 +19,7 @@ In all of the following, only [Docker Compose file format version 2](https://doc
 
 #### Admiral supports only single-file docker-compose templates
 This means that the following are currently not going to work:
+
 * Define environment variables in separate .env file
 * Splitting docker-compose file in separate files that extend one another
 * Other similar use-cases
@@ -25,14 +27,12 @@ This means that the following are currently not going to work:
 #### It is not possible to build images in Admiral
 In Docker Compose there is an option to specify instructions on how to build a specific image that cannot be found in existing registries by using the [build key](https://docs.docker.com/compose/compose-file/#/build). In the simplest case, the value of this key is the path to the build context (e.g. directory that contains a Dockerfile). In Admiral building images is not possible as this feature makes more sense for development and testing purposes. The recommended way to deal with compose files the build key is to actually build the images and push them to a registry that is accessible from all Docker hosts.
 
-#### Admiral targets Docker without named volumes (Volumes support coming in next version)
-Thus, features like the [volumes, volume_driver](https://docs.docker.com/compose/compose-file/#/volumes-volumedriver) keys that were introduced in the Docker Compose file [format version 2](https://docs.docker.com/compose/compose-file/#version-2) will not work.
-
 # Docker Compose file modifications in examples
 ## Wordpress template
 The current Wordpress docker-compose template can be found on https://hub.docker.com/_/wordpress/:
 
 **Original Wordpress docker-compose.yml**
+
 ```shell
 version: '2'
 
@@ -50,11 +50,13 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: example
 ```
+
 This template can be successfully imported and even provisioned in Admiral. However, this template implies that wordpress and mysql services are in the same Docker network, so wordpress will be able to connect to mariadb using th mysql hostname. Since Admiral currently does not support creation of implicit networks, one needs to be declared.
 
 Below is shown the modified version of the docker-compose file that can be imported in Admiral and will result in a working provisioned wordpress application. All the mandatory changes are documented with a Added for Admiral comment.
 
 **Modified Wordpress docker-compose.yml**
+
 ```shell
 version: '2'
 
@@ -89,6 +91,7 @@ This is a simple multi-container application that can be found on [GitHub](https
 ![voting app architecture](https://github.com/docker/example-voting-app/raw/master/architecture.png)
 
 The developers of this application describe the architecture of the application as follows:
+
 * A Python webapp which lets you vote between two options
 * A Redis queue which collects new votes
 * A Java worker which consumes votes and stores them in…
@@ -101,66 +104,74 @@ The example voting application features five containers, three of which are buil
 First of all, we need a registry. It is possible to use Docker hub or any other registry. This has been tested with Docker registry deployed in a container on a virtual host.
 
 Then we need to build the three custom images. Clone the project from GitHub and from the project root execute the following (replace 192.168.99.101:5000 with the IP/hostname and port of your registry. If you are using docker hub, you can omit the address but need to specify your username instead of test):
+
 ```shell
 docker build -t 192.168.99.101:5000/test/vote vote/ && docker build -t 192.168.99.101:5000/test/worker worker/ && docker build -t 192.168.99.101:5000/test/result result/
 ```
 This will build the images and will also tag them so you can easily push them with the following command (again tweak this according to your registry):
+
 ```shell
 docker push 192.168.99.101:5000/test/vote && docker push 192.168.99.101:5000/test/worker && docker push 192.168.99.101:5000/test/result
 ```
 
 ### Edit the docker-compose file
 **Original example-voting-app docker-compose.yml**
+
 ```shell
 version: "2"
 
 services:
   vote:
-    build: ./vote
+    image: eesprit/voting-app-vote
     command: python app.py
-    volumes:
-     - ./vote:/app
     ports:
-      - "5000:80"
+      - "80"
     networks:
       - front-tier
       - back-tier
 
-  redis:
-    image: redis:alpine
-    ports: ["6379"]
+  result:
+    image: eesprit/voting-app-result
+    command: nodemon --debug server.js
+    ports:
+      - "80"
+      - "5858"
     networks:
+      - front-tier
       - back-tier
 
   worker:
-    build: ./worker
+    image: eesprit/voting-app-worker
+    networks:
+      - back-tier
+
+  redis:
+    image: redis:alpine
+    container_name: redis
+    ports: ["6379"]
     networks:
       - back-tier
 
   db:
     image: postgres:9.4
+    container_name: db
+    volumes:
+      - "db-data:/var/lib/postgresql/data"
     networks:
       - back-tier
 
-  result:
-    build: ./result
-    command: nodemon --debug server.js
-    volumes:
-      - ./result:/app
-    ports:
-      - "5001:80"
-      - "5858:5858"
-    networks:
-      - front-tier
-      - back-tier
+volumes:
+  db-data:
+    driver: local
 
 networks:
-  front-tier:
-  back-tier:
+  front-tier: {}
+  back-tier: {}
 ```
 
 #### Replace build with image key
 Since it is not possible to build images with Admiral, every build declaration must be dropped. Here the images that were previously pushed to some private registry can be used instead. Just do the following:
+
 ```shell
 ...
 #    build: ./vote
@@ -178,11 +189,12 @@ Since it is not possible to build images with Admiral, every build declaration m
 Actually, the original docker-compose.yml file specifies most of the ports that are being in use. Optionally, you may drop the host ports declarations. This way the application will still be working as expected, but it will be possible to provision more than one instance of this application on a single host.
 
 ### Comment out or tweak volumes (optional)
-The original docker-compose.yml file sets up a volume mapping that allows the developer to actually change the code that is running in the containers without redeploying the application. This implies that the code is being developed on the same host that the docker daemon runs (or least that there is a filesystem mount over the network). If this is not the case, just comment out the volumes declarations and everything will work fine. If you want to have the volume mappings, these should work. Just be sure that ./vote and ./result expand to existing paths on your docker host.
+The original docker-compose.yml file sets up a volume mapping that allows the developer to actually change the code that is running in the containers without redeploying the application. This implies that the code is being developed on the same host that the docker daemon runs (or least that there is a filesystem mount over the network). If this is not the case, just comment out the volumes declarations and everything will work fine. If you want to have the volume mappings, specify an absolute path mappings.
 
 ### Modified docker-compose file
 All the discussed modifications (including the optional ones) can be seen in this modified docker-compose.yml file
 **Modified example-voting-app docker-compose.yml**
+
 ```shell
 version: "2"
 services:
