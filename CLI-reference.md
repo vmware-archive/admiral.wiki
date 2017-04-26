@@ -1,105 +1,106 @@
 # Admiral CLI commands
-### [admiral _(basic)_] (#admiral-basic-1)   
-   [events] (#admiral-events)   
-   [login] (#admiral-login)   
-   [logout] (#admiral-logout)   
-   [wait] (#admiral-wait)   
-### [admiral _(container management)_] (#admiral-container-management-1)   
-  [exec] (#admiral-exec)   
-  [inspect] (#admiral-inspect)   
-  [logs] (#admiral-logs)   
-  [ps] (#admiral-ps)   
-  [restart] (#admiral-restart)   
-  [rm] (#admiral-rm)   
-  [run] (#admiral-run)   
-  [scale] (#admiral-scale)   
-  [search] (#admiral-search)   
-  [start] (#admiral-start)   
-  [stop] (#admiral-stop)   
+### [admiral _(basic)_](#admiral-basic)   
+   [events](#admiral-events)   
+   [login](#admiral-login)   
+   [logout](#admiral-logout)   
+   [wait](#admiral-wait)   
+### [admiral _(container management)_](#admiral-container-management)   
+  [exec](#admiral-exec)   
+  [inspect](#admiral-inspect)   
+  [logs](#admiral-logs)   
+  [ps](#admiral-ps)   
+  [restart](#admiral-restart)   
+  [rm](#admiral-rm)   
+  [run](#admiral-run)   
+  [scale](#admiral-scale)   
+  [search](#admiral-search)   
+  [start](#admiral-start)   
+  [stop](#admiral-stop)   
 
-### [admiral app] (#admiral-app-1)   
-   [inspect] (#admiral-app-inspect)   
-   [ls] (#admiral-app-ls)   
-   [restart] (#admiral-app-restart)   
-   [rm] (#admiral-app-rm)   
-   [run] (#admiral-app-run)   
-   [start] (#admiral-app-start)   
-   [stop] (#admiral-app-stop)   
-### [admiral cert] (#admiral-cert-1)   
-   [add] (#admiral-cert-add)   
-   [ls] (#admiral-cert-ls)   
-   [rm] (#admiral-cert-rm)   
-   [update] (#admiral-cert-update)   
-### [admiral closure] (#admiral-closure-1)   
-   [ls] (#admiral-closure-ls)   
-   [rm] (#admiral-closure-rm)   
-### [admiral config] (#admiral-config-1)   
-   [decrypt] (#admiral-config-decrypt)   
-   [encrypt] (#admiral-config-encrypt)   
-   [get] (#admiral-config-get)   
-   [inspect] (#admiral-config-inspect)   
-   [set] (#admiral-config-set)   
-### [admiral credentials] (#admiral-credentials-1)   
-   [add] (#admiral-credentials-add)   
-   [ls] (#admiral-credentials-ls)   
-   [rm] (#admiral-credentials-rm)   
-   [update] (#admiral-credentials-update)   
-### [admiral custom-properties] (#admiral-custom-properties-1)   
-   [ls] (#admiral-custom-properties-ls)   
-   [rm] (#admiral-custom-properties-rm)   
-   [set] (#admiral-custom-properties-set)   
-### [admiral endpoint] (#admiral-endpoint-1)   
-   [add] (#admiral-endpoint-add)   
-   [ls] (#admiral-endpoint-ls)   
-   [rm] (#admiral-endpoint-rm)   
-   [update] (#admiral-endpoint-update)   
-### [admiral host] (#admiral-host-1)   
-   [add] (#admiral-host-add)   
-   [create] (#admiral-host-create)   
-   [disable] (#admiral-host-disable)   
-   [enable] (#admiral-host-enable)   
-   [ls] (#admiral-host-ls)   
-   [rm] (#admiral-host-rm)   
-   [update] (#admiral-host-update)   
-### [admiral network] (#admiral-network-1)   
-   [create] (#admiral-network-create)   
-   [inspect] (#admiral-network-inspect)   
-   [ls] (#admiral-network-ls)   
-   [rm] (#admiral-network-rm)   
-### [admiral placement] (#admiral-placement-1)   
-   [add] (#admiral-placement-add)   
-   [ls] (#admiral-placement-ls)   
-   [rm] (#admiral-placement-rm)   
-   [update] (#admiral-placement-update)   
-### [admiral placement-zone] (#admiral-placement-zone-1)   
-   [add] (#admiral-placement-zone-add)   
-   [ls] (#admiral-placement-zone-ls)   
-   [rm] (#admiral-placement-zone-rm)   
-   [update] (#admiral-placement-zone-update)   
-### [admiral project] (#admiral-project-1)   
-   [add] (#admiral-project-add)   
-   [ls] (#admiral-project-ls)   
-   [rm] (#admiral-project-rm)   
-   [update] (#admiral-project-update)   
-### [admiral registry] (#admiral-registry-1)   
-   [add] (#admiral-registry-add)   
-   [disable] (#admiral-registry-disable)   
-   [enable] (#admiral-registry-enable)   
-   [ls] (#admiral-registry-ls)   
-   [rm] (#admiral-registry-rm)   
-   [update] (#admiral-registry-update)   
-### [admiral requests] (#admiral-requests-1)   
-   [clear] (#admiral-requests-clear)   
-   [inspect] (#admiral-requests-inspect)   
-   [ls] (#admiral-requests-ls)   
-   [rm] (#admiral-requests-rm)   
-### [admiral template] (#admiral-template-1)   
-   [closure] (#admiral-template-closure)   
-   [export] (#admiral-template-export)   
-   [import] (#admiral-template-import)   
-   [inspect] (#admiral-template-inspect)   
-   [ls] (#admiral-template-ls)   
-   [rm] (#admiral-template-rm)   
+### [admiral app](#admiral-app-1)   
+   [inspect](#admiral-app-inspect)   
+   [ls](#admiral-app-ls)   
+   [restart](#admiral-app-restart)   
+   [rm](#admiral-app-rm)   
+   [run](#admiral-app-run)   
+   [start](#admiral-app-start)   
+   [stop](#admiral-app-stop)   
+### [admiral cert](#admiral-cert-1)   
+   [add](#admiral-cert-add)   
+   [ls](#admiral-cert-ls)   
+   [rm](#admiral-cert-rm)   
+   [update](#admiral-cert-update)   
+### [admiral closure](#admiral-closure-1)   
+   [ls](#admiral-closure-ls)   
+   [rm](#admiral-closure-rm)   
+### [admiral config](#admiral-config-1)   
+   [decrypt](#admiral-config-decrypt)   
+   [encrypt](#admiral-config-encrypt)   
+   [get](#admiral-config-get)   
+   [inspect](#admiral-config-inspect)   
+   [set](#admiral-config-set)   
+### [admiral credentials](#admiral-credentials-1)   
+   [add](#admiral-credentials-add)   
+   [ls](#admiral-credentials-ls)   
+   [rm](#admiral-credentials-rm)   
+   [update](#admiral-credentials-update)   
+### [admiral custom-properties](#admiral-custom-properties-1)   
+   [ls](#admiral-custom-properties-ls)   
+   [rm](#admiral-custom-properties-rm)   
+   [set](#admiral-custom-properties-set)   
+### [admiral endpoint](#admiral-endpoint-1)   
+   [add](#admiral-endpoint-add)   
+   [ls](#admiral-endpoint-ls)   
+   [rm](#admiral-endpoint-rm)   
+   [update](#admiral-endpoint-update)   
+### [admiral host](#admiral-host-1)   
+   [add](#admiral-host-add)   
+   [create](#admiral-host-create)   
+   [disable](#admiral-host-disable)   
+   [enable](#admiral-host-enable)   
+   [ls](#admiral-host-ls)   
+   [rm](#admiral-host-rm)   
+   [update](#admiral-host-update)   
+### [admiral network](#admiral-network-1)   
+   [create](#admiral-network-create)   
+   [inspect](#admiral-network-inspect)   
+   [ls](#admiral-network-ls)   
+   [rm](#admiral-network-rm)   
+### [admiral placement](#admiral-placement-1)   
+   [add](#admiral-placement-add)   
+   [inspect](#admiral-placement-inspect)   
+   [ls](#admiral-placement-ls)   
+   [rm](#admiral-placement-rm)   
+   [update](#admiral-placement-update)   
+### [admiral placement-zone](#admiral-placement-zone-1)   
+   [add](#admiral-placement-zone-add)   
+   [ls](#admiral-placement-zone-ls)   
+   [rm](#admiral-placement-zone-rm)   
+   [update](#admiral-placement-zone-update)   
+### [admiral project](#admiral-project-1)   
+   [add](#admiral-project-add)   
+   [ls](#admiral-project-ls)   
+   [rm](#admiral-project-rm)   
+   [update](#admiral-project-update)   
+### [admiral registry](#admiral-registry-1)   
+   [add](#admiral-registry-add)   
+   [disable](#admiral-registry-disable)   
+   [enable](#admiral-registry-enable)   
+   [ls](#admiral-registry-ls)   
+   [rm](#admiral-registry-rm)   
+   [update](#admiral-registry-update)   
+### [admiral requests](#admiral-requests-1)   
+   [clear](#admiral-requests-clear)   
+   [inspect](#admiral-requests-inspect)   
+   [ls](#admiral-requests-ls)   
+   [rm](#admiral-requests-rm)   
+### [admiral template](#admiral-template-1)   
+   [closure](#admiral-template-closure)   
+   [export](#admiral-template-export)   
+   [import](#admiral-template-import)   
+   [inspect](#admiral-template-inspect)   
+   [ls](#admiral-template-ls)   
+   [rm](#admiral-template-rm)   
 
 ## admiral _(basic)_
 #### admiral events
@@ -113,9 +114,10 @@ Options:
       --clear   Clear all logged events.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral login
@@ -134,9 +136,10 @@ Options:
       --vra             *vRA* Login in Admiral instance embedded in vRA.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral logout
@@ -147,9 +150,10 @@ Usage:
   admiral logout [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral wait
@@ -160,9 +164,10 @@ Usage:
   admiral wait [TASK-ID] [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 ## admiral _(container management)_
@@ -178,9 +183,10 @@ Options:
   -i, --interactive   Interactive mode.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral inspect
@@ -191,9 +197,10 @@ Usage:
   admiral inspect [CONTAINER] [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral logs
@@ -207,9 +214,10 @@ Options:
   -s, --since int   Since when to show logs. (minutes) (default 15)
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral ps
@@ -224,9 +232,10 @@ Options:
   -q, --query string   Add query.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral restart
@@ -240,9 +249,10 @@ Options:
       --async   Wait until the task is finished.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral rm
@@ -258,9 +268,10 @@ Options:
   -q, --query string   Every container that match the query will be removed.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral run
@@ -287,13 +298,15 @@ Options:
   -p, --publish stringSlice   Publish a container's port(s) to the host. Format: hostPort:containerPort
   -P, --publish-all           Publish all exposed ports to random ports. (default true)
       --restart string        Restart policy to apply. (default "no")
+      --timeout int           Set custom task timeout (seconds).
   -v, --volume stringSlice    Bind mount volume
   -w, --workdir string        Working directory inside the container
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral scale
@@ -308,9 +321,10 @@ Options:
   -c, --count int32   *Required* Nodes count of the resource.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral search
@@ -321,9 +335,10 @@ Usage:
   admiral search [IMAGE-NAME] [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral start
@@ -337,9 +352,10 @@ Options:
       --async   Wait until the task is finished.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral stop
@@ -353,9 +369,10 @@ Options:
       --async   Wait until the task is finished.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 ## admiral app
@@ -367,9 +384,10 @@ Usage:
   admiral app inspect [APPLICATION] [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral app ls
@@ -383,9 +401,10 @@ Options:
   -q, --query string   Add query.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral app restart
@@ -399,14 +418,15 @@ Options:
       --async   Wait until the task is finished.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral app rm
 ```
-Stops existing application
+Remove existing application
 
 Usage:
   admiral app rm [APPLICATION] [OPTIONS]
@@ -415,9 +435,10 @@ Options:
       --async   Wait until the task is finished.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral app run
@@ -432,11 +453,13 @@ Options:
       --file string      Provision template from file.
       --keep             Do not remove template after provisioning.
       --project string   Project ID.
+      --timeout int      Set custom task timeout (seconds).
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral app start
@@ -450,9 +473,10 @@ Options:
       --async   Wait until the task is finished.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral app stop
@@ -466,9 +490,10 @@ Options:
       --async   Wait until the task is finished.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 ## admiral cert
@@ -484,9 +509,10 @@ Options:
   -u, --url string    Url to import certificate.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral cert ls
@@ -497,9 +523,10 @@ Usage:
   admiral cert ls
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral cert rm
@@ -510,9 +537,10 @@ Usage:
   admiral cert rm [CERTIFICATE] [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral cert update
@@ -527,9 +555,10 @@ Options:
   -u, --url string    Url to import certificate. (NOT IMPLEMENTED YET).
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 ## admiral closure
@@ -541,9 +570,10 @@ Usage:
   admiral closure ls [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral closure rm
@@ -554,9 +584,10 @@ Usage:
   admiral closure rm [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 ## admiral config
@@ -571,9 +602,10 @@ Options:
       --encryption-key string   File containing encryption key.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral config encrypt
@@ -587,14 +619,15 @@ Options:
       --encryption-key string   File containing encryption key.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral config get
 ```
-Set value from provided key key.
+Get value from provided key key.
 
 Usage:
   admiral config get [OPTIONS]
@@ -603,9 +636,10 @@ Options:
   -k, --key string   *Required* Key
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral config inspect
@@ -616,9 +650,10 @@ Usage:
   admiral config inspect [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral config set
@@ -633,9 +668,10 @@ Options:
   -v, --value string   *Required* Value
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 ## admiral credentials
@@ -655,9 +691,10 @@ Options:
       --username string   *Required if using username* Username.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral credentials ls
@@ -668,9 +705,10 @@ Usage:
   admiral credentials ls
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral credentials rm
@@ -681,9 +719,10 @@ Usage:
   admiral credentials rm [CREDENTIALS] [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral credentials update
@@ -700,9 +739,10 @@ Options:
       --username string   Username.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 ## admiral custom-properties
@@ -718,9 +758,10 @@ Options:
       --host string          ID of the host that you want to manage custom properties.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral custom-properties rm
@@ -736,9 +777,10 @@ Options:
   -k, --key stringSlice      *Required* Keys of custom properties.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral custom-properties set
@@ -755,9 +797,10 @@ Options:
   -v, --value stringSlice    *Required* Values of custom properties
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 ## admiral endpoint
@@ -774,9 +817,10 @@ Available Commands:
   vsphere     Add vSphere endpoint.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 
 Use "admiral endpoint add [command] --help" for more information about a command.
 ```
@@ -789,9 +833,10 @@ Usage:
   admiral endpoint ls [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral endpoint rm
@@ -802,9 +847,10 @@ Usage:
   admiral endpoint rm [ENDPOINT] [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral endpoint update
@@ -820,9 +866,10 @@ Available Commands:
   vsphere     Update vSphere endpoint.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 
 Use "admiral endpoint update [command] --help" for more information about a command.
 ```
@@ -845,13 +892,14 @@ Options:
       --placement-zone string      Placement zone ID.
       --private string             *Required if adding new credentials* Location to your private key.
       --public string              *Required if adding new credentials* Location to your public key.
-      --tag stringSlice            Host tags to match. Input format - key:value
+      --tag stringSlice            Tags. Input format - key:value
       --username string            *Required if adding new credentials* Username.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral host create
@@ -867,9 +915,10 @@ Available Commands:
   vsphere     Create docker host on vSphere.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 
 Use "admiral host create [command] --help" for more information about a command.
 ```
@@ -882,9 +931,10 @@ Usage:
   admiral host disable [HOST] [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral host enable
@@ -895,9 +945,10 @@ Usage:
   admiral host enable [HOST] [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral host ls
@@ -911,9 +962,10 @@ Options:
   -q, --query string   Add query.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral host rm
@@ -928,9 +980,10 @@ Options:
       --force   Force remove.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral host update
@@ -946,13 +999,14 @@ Options:
       --deployment-policy string   New DeploymentPolicy ID.
       --name string                New host name.
       --placement-zone string      New Placement zone ID.
-      --tag-add stringSlice        Host tags to match. Input format - key:value
-      --tag-rm stringSlice         Host tags to remove. Input format - key:value
+      --tag-add stringSlice        Tags. Input format - key:value
+      --tag-rm stringSlice         Tags. Input format - key:value
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 ## admiral network
@@ -974,9 +1028,10 @@ Options:
       --subnet stringSlice     Subnet in CIDR format that represents a network segment.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral network inspect
@@ -987,9 +1042,10 @@ Usage:
   admiral network inspect [NETWORK] [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral network ls
@@ -1000,9 +1056,10 @@ Usage:
   admiral network ls
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral network rm
@@ -1016,9 +1073,10 @@ Options:
       --async   Wait until the task is finished.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 ## admiral placement
@@ -1030,18 +1088,32 @@ Usage:
   admiral placement add [NAME] [OPTIONS]
 
 Options:
-      --cpu-shares string          CPU shares.
-      --deployment-policy string   DeploymentPolicy ID.
-      --instances string           Instances.
-      --memory-limit string        Memory limit. Default unit: kb. Units supported: kb/mb/gb. Example: 1024mb (default "0kb")
-      --placement-zone string      *Required* Placement zone ID.
-      --priority string            Priority.
-      --project string             Project ID.
+      --cpu-shares string       CPU shares.
+      --instances int           Instances.
+      --memory-limit string     Memory limit. Default unit: kb. Units supported: kb/mb/gb. Example: 1024mb (default "0kb")
+      --placement-zone string   *Required* Placement zone ID.
+      --priority string         Priority.
+      --project string          Project ID.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
+```
+
+#### admiral placement inspect
+```
+Inspect placement.
+
+Usage:
+  admiral placement inspect [PLACEMENT] [OPTIONS]
+
+Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
+      --quiet          The output of the commands will be only the expected entity's ID.
+      --token string   Authorization token.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral placement ls
@@ -1052,9 +1124,10 @@ Usage:
   admiral placement ls
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral placement rm
@@ -1065,9 +1138,10 @@ Usage:
   admiral placement rm [PLACEMENT] [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral placement update
@@ -1078,9 +1152,9 @@ Usage:
   admiral placement update [PLACEMENT] [OPTIONS]
 
 Options:
-      --cpu-shares int32           New CPU shares. (default -1)
+      --cpu-shares int             New CPU shares. (default -1)
       --deployment-policy string   New DeploymentPolicy ID.
-      --instances int32            New Instances. (default -1)
+      --instances int              New Instances. (default -1)
       --memory-limit string        New Memory limit. Default unit: kb. Units supported: kb/mb/gb. Example: 1024mb (default "0kb")
       --name string                New name
       --placement-zone string      New Placement zone ID.
@@ -1088,9 +1162,10 @@ Options:
       --project string             New Project ID.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 ## admiral placement-zone
@@ -1102,12 +1177,14 @@ Usage:
   admiral placement-zone add [NAME] [OPTIONS]
 
 Options:
-      --tag stringSlice   Host tags to match. Input format - key:value
+  -t, --tag stringSlice            Tags. Input format - key:value
+  -T, --tag-to-match stringSlice   Tags to match. Input format - key:value
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral placement-zone ls
@@ -1118,9 +1195,10 @@ Usage:
   admiral placement-zone ls
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral placement-zone rm
@@ -1131,9 +1209,10 @@ Usage:
   admiral placement-zone rm [PLACEMENT-ZONE] [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral placement-zone update
@@ -1144,14 +1223,17 @@ Usage:
   admiral placement-zone update [PLACEMENT-ZONE-ID] [OPTIONS]
 
 Options:
-      --name string           New name of placement zone.
-      --tag-add stringSlice   Host tags to match. Input format - key:value
-      --tag-rm stringSlice    Host tags to remove. Input format - key:value
+      --name string                    New name of placement zone.
+  -t, --tag-add stringSlice            Tags. Input format - key:value
+      --tag-rm stringSlice             Tags. Input format - key:value
+  -T, --tag-to-match-add stringSlice   Tags to match. Input format - key:value
+      --tag-to-match-rm stringSlice    Tags to match. Input format - key:value
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 ## admiral project
@@ -1163,9 +1245,10 @@ Usage:
   admiral project add [NAME] [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral project ls
@@ -1176,9 +1259,10 @@ Usage:
   admiral project ls [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral project rm
@@ -1189,9 +1273,10 @@ Usage:
   admiral project rm [GROUP] [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral project update
@@ -1205,9 +1290,10 @@ Options:
       --name string   New name.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 ## admiral registry
@@ -1220,7 +1306,7 @@ Usage:
 
 Options:
       --accept               Auto accept if certificate is not trusted.
-      --address string       *Required* Address of registry.
+      --address string       *Required* Registry address.
       --cp stringSlice       Add custom properties. Format: key=value
       --credentials string   *Required if using existing credentials* Credentials ID.
       --password string      *Required if adding new credentials* Password.
@@ -1229,9 +1315,10 @@ Options:
       --username string      *Required if adding new credentials* Username.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral registry disable
@@ -1242,9 +1329,10 @@ Usage:
   admiral registry disable [REGISTRY] [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral registry enable
@@ -1255,9 +1343,10 @@ Usage:
   admiral registry enable [REGISTRY] [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral registry ls
@@ -1268,9 +1357,10 @@ Usage:
   admiral registry ls
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral registry rm
@@ -1281,9 +1371,10 @@ Usage:
   admiral registry rm [REGISTRY] [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral registry update
@@ -1298,9 +1389,10 @@ Options:
       --name string          New registry name.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 ## admiral requests
@@ -1312,9 +1404,10 @@ Usage:
   admiral requests clear [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral requests inspect
@@ -1325,9 +1418,10 @@ Usage:
   admiral requests inspect [REQUEST-ID] [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral requests ls
@@ -1343,9 +1437,10 @@ Options:
       --started    Show started only requests.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral requests rm
@@ -1356,9 +1451,10 @@ Usage:
   admiral requests rm [REQUEST-ID] [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 ## admiral template
@@ -1374,9 +1470,10 @@ Available Commands:
   rm          Remove closure description.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 
 Use "admiral template closure [command] --help" for more information about a command.
 ```
@@ -1393,9 +1490,10 @@ Options:
       --format string   File format - vRA/Docker (default "yaml")
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral template import
@@ -1406,9 +1504,10 @@ Usage:
   admiral template import [PATH/TO/FILE] [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral template inspect
@@ -1419,9 +1518,10 @@ Usage:
   admiral template inspect [TEMPLATE] [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral template ls
@@ -1435,9 +1535,10 @@ Options:
   -q, --query string   Add query.
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
 #### admiral template rm
@@ -1448,8 +1549,9 @@ Usage:
   admiral template rm [TEMPLATE] [OPTIONS]
 
 Global Flags:
+      --insecure       Allow insecure SSL connection to Admiral server.
       --quiet          The output of the commands will be only the expected entity's ID.
       --token string   Authorization token.
-      --verbose        Showing every request/response json body.
+      --verbose        Show every request/response json body.
 ```
 
