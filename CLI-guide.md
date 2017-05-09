@@ -6,12 +6,11 @@ The Admiral CLI is tool used to manage your Admiral from the console or to creat
 
 The Admiral CLI is built on Go using Cobra library. The version of Go used while creating the CLI is 1.7.1
 - Go **1.7.1**
+- Git
 
 For Windows you will need some Terminal emulator that support usage of Makefiles (e.g Cygwin).
 
 # Building
-
-The building of the CLI relies on **prepare.sh**, **github-checkout.sh**, and **golang-checkout.sh** scripts to setup the dependencies. 
 
 ```shell
 $ cd ${path_to_admiral_project}/cli/src/
@@ -26,12 +25,7 @@ $ make windows #This will build binaries for Windows both 32 and 64 bit versions
 $ make darwin #This will build binaries for OS X both 32 and 64 bit versions.
 ```
 
-If you would like to contribute to this tool, you can use only **prepare.sh** to setup the dependencies and then build as it is your desired way to build Go applications, but then don't forget to setup properly the **GOPATH**. Using the script will get the needed dependencies and checkout to the right commit.
-```
-./prepare.sh
-```
-
-When the building is done, new directory with name **bin** will be created next to the src directory containing the binaries.
+When the building is done, new directory with name **bin** will be created next to the **src** directory containing the binaries.
 
 ```shell
 $ ls cli
@@ -40,6 +34,14 @@ $ ls cli/bin
 $ darwin-amd64/  darwin-i386/  linux-amd64/  linux-i386/  windows-amd64/  windows-i386/
 ```
 The binaries are inside the **bin** folder.
+
+Note: When you build the CLI binaries, the binary for your native OS/Architecture will not be placed in separate directory, but inside the **bin** folder.
+Example: You are using Linux amd64 machine to build the CLI. Once you run **make** command and then go to **bin** directory, if you list the containing items you will see this:
+```shell
+$ ls
+$ admiral  darwin-amd64/  darwin-i386/  linux-i386/  windows-amd64/  windows-i386/
+```
+There are a binary and 5 directories containing binaries for the different OS/Architectures, the single binary within **bin** directory is the one for Linux amd64.
 
 ### Running integration tests
 
