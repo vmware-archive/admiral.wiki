@@ -10,6 +10,13 @@ For cloud administrators, they will be able to manage container host infrastruct
 
 # Supported Docker Versions
 
+### For current Admiral version
+|                                                                |      Docker version      |  Docker Remote API version |                                            Comment                                            |
+|:---------------------------------------------------------------|:-------------------------|:---------------------------|:----------------------------------------------------------------------------------------------|
+| **Minimum supported version**                                  |            1.12+         |             1.24           | This is the API version that is used by Admiral for all calls to the docker daemon            |
+
+### Until [vic_v1.1.1 release](https://github.com/vmware/admiral/releases/tag/vic_v1.1.1)
+
 |                                                                |      Docker version      |  Docker Remote API version |                                            Comment                                            |
 |:---------------------------------------------------------------|:-------------------------|:---------------------------|:----------------------------------------------------------------------------------------------|
 | **Minimum supported version**                                  |            1.9           |             1.21           | This is the API version that is used by Admiral for all calls to the docker daemon            |
