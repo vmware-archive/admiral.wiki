@@ -249,3 +249,14 @@ You can override that internal configuration file by creating a file called `pop
 ```
 
 Next time you open Admiral you will see (only) the images specified in that file as the list of Popular Templates.
+
+## Configure Admiral to work behind proxy
+
+Using the configuration properties file Admiral could access registries through proxy by setting registry.proxy property. Exceptions could be defined by setting registry.no.proxy.list as comma separated list of registries which will be called directly.
+
+```properties
+registry.proxy=http://myproxy:80
+registry.no.proxy.list=registry1.com, registry2.com
+```
+
+**Note** Container hosts require additional configurations to enable them to work behind proxy. In the case of docker host you can follow this [docker doc](https://docs.docker.com/engine/admin/systemd/#httphttps-proxy)
