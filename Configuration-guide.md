@@ -25,6 +25,8 @@ docker run -d -p 8282:8282 --name admiral vmware/admiral
 ```
 This sample parameters added to docker run command will keep 10 files of 100KB each. Tune according your needs.
 
+See section [Configure logging](#configure-logging) for more info how to change default log level or define own handlers.
+
 # Specify a custom "working directory"
 
 By default Admiral puts all the data in some temporary directory randomly generated. If you want to specify your own working directory you can do it by adding the argument `sandbox` to the run command:
@@ -260,3 +262,20 @@ registry.no.proxy.list=registry1.com, registry2.com
 ```
 
 **Note** Container hosts require additional configurations to enable them to work behind proxy. In the case of docker host you can follow this [docker doc](https://docs.docker.com/engine/admin/systemd/#httphttps-proxy)
+
+**Tip** Easy way to deploy proxy and monitor its logs is using squid:
+```
+docker run --name squid -d --publish 3128:3128 sameersbn/squid:3.3.8-23
+docker exec -it squid tail -f /var/log/squid3/access.log
+``` 
+
+# Configure logging
+
+Admiral uses Java logging API, default log level is INFO and console handler is used. Configuration is in file `/admiral/config/logging.properties`. 
+
+Log configuration can be modified if custom logging.properties files is mounted to the container. For different formatters, handlers, log level per logger, etc. check Java Logging API.
+ 
+E.g.: to enable all logs replace `INFO` with `ALL` for level property and add mount argument to the run command:
+```shell
+-v /path-custom-config/logging.properties:/admiral/config/logging.properties
+```
