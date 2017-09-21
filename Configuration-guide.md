@@ -72,7 +72,7 @@ Then a typical SSL configuration will make use of all the parameters at once, wh
 Or when running it as a container via the `ADMIRAL_PORT` and `XENON_OPTS` environment variables:
 
 ```shell
-docker run -d -p 8383:8383 --name admiral -e ADMIRAL_PORT=-1 -e XENON_OPTS="--securePort=8383 --certificateFile=/tmp/public.key --keyFile=/tmp/private.key --port=-1" -v /path/to/admiral/public.key:/tmp/public.key -v /path/to/admiral/private.key:/tmp/private.key vmware/admiral
+docker run -d -p 8383:8383 --name admiral -e ADMIRAL_PORT=-1 -e XENON_OPTS="--securePort=8383 --certificateFile=/tmp/public.key --keyFile=/tmp/private.key" -v /path/to/admiral/public.key:/tmp/public.key -v /path/to/admiral/private.key:/tmp/private.key vmware/admiral
 ```
 
 **Note** If you disable the non-SSL access to Admiral and you are using *non trusted by default CA generated certificates* (e.g. self-signed certificates), you will have to specify a Java key store which includes it:
@@ -252,9 +252,9 @@ You can override that internal configuration file by creating a file called `pop
 
 Next time you open Admiral you will see (only) the images specified in that file as the list of Popular Templates.
 
-## Configure Admiral to work behind proxy
+# Configure access to registries behind a proxy
 
-Using the configuration properties file Admiral could access registries through proxy by setting registry.proxy property. Exceptions could be defined by setting registry.no.proxy.list as comma separated list of registries which will be called directly.
+Using the configuration properties file Admiral could access registries through proxy by setting registry.proxy property. Exceptions could be defined by setting `registry.no.proxy.list` as comma separated list of registries which will be called directly.
 
 ```properties
 registry.proxy=http://myproxy:80
@@ -264,10 +264,20 @@ registry.no.proxy.list=registry1.com, registry2.com
 **Note** Container hosts require additional configurations to enable them to work behind proxy. In the case of docker host you can follow this [docker doc](https://docs.docker.com/engine/admin/systemd/#httphttps-proxy)
 
 **Tip** Easy way to deploy proxy and monitor its logs is using squid:
-```
+```shell
 docker run --name squid -d --publish 3128:3128 sameersbn/squid:3.3.8-23
 docker exec -it squid tail -f /var/log/squid3/access.log
 ``` 
+
+# Allow access to plain HTTP registries
+
+In order to increase the security by default in Admiral, from version 1.2.2, the usage of plain HTTP registries is not allowed due to risk of [MITM attacks](https://en.wikipedia.org/wiki/Man-in-the-middle_attack) to steal the registry credentials.
+
+Nevertheless, in case you know what you are doing and want to allow the access to plain HTTP registries, you can disable the restriction by adding the following property to the Admiral's configuration properties file (see above). 
+
+```properties
+allow.registry.plain.http.connection=true
+```
 
 # Configure logging
 
@@ -278,4 +288,14 @@ Log configuration can be modified if custom logging.properties files is mounted 
 E.g.: to enable all logs replace `INFO` with `ALL` for level property and add mount argument to the run command:
 ```shell
 -v /path-custom-config/logging.properties:/admiral/config/logging.properties
+```
+
+# Allow usage of TLS v1.0
+
+In order to increase the security by default in Admiral, from version 1.2.2, the usage of TLS v1.0 (in inbound and outbound secure connections) is not allowed due to the BEAST vulnerability. See [Wikipedia](https://en.wikipedia.org/wiki/Transport_Layer_Security#BEAST_attack) for more details.
+
+Nevertheless, in case you know what you are doing and want to keep TLS v1.0 (e.g. accessing to some outdated registries which do not support TLS v1.1+), you can disable the TLS v1.0 restriction and allow it by specifying the following system property when Admiral starts.
+
+```shell
+-Dcom.vmware.admiral.enable.tlsv1=true
 ```
