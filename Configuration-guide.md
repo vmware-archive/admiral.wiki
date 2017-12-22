@@ -34,7 +34,7 @@ By default Admiral puts all the data in some temporary directory randomly genera
 ```shell
 --sandbox=/path/to/admiral/working-directory
 ```
- 
+
 # Enable SSL
 
 By default Admiral doesn't have SSL enabled, if you want to enable it you have to add the following arguments to the run command:
@@ -90,7 +90,7 @@ Or when running it as a container via the `JAVA_OPTS` environment variable:
 
 # Enable Authentication
 
-By default Admiral doesn't have any authentication mechanism enabled and anyone is able to access to Admiral's UI and REST API. If you want to enable basic authentication based on a predefined list of legitimate users (something similar to Tomcat's tomcat-users.xml file) you have to do the following: 
+By default Admiral doesn't have any authentication mechanism enabled and anyone is able to access to Admiral's UI and REST API. If you want to enable basic authentication based on a predefined list of legitimate users (something similar to Tomcat's tomcat-users.xml file) you have to do the following:
 
 * Create a file (e.g. `local-users.json`) with the following content:
 
@@ -129,7 +129,7 @@ $ curl -s -u username:password -v -X POST -d'{"requestType":"LOGIN"}' http://loc
 
 (Replace `http://localhost:8282` with the proper schema, hostname/IP and port if needed.)
 
-And then get the value of the response header `x-xenon-auth-token`. Next you have to use that value to set the same header in the requests that you want to do to the REST API. 
+And then get the value of the response header `x-xenon-auth-token`. Next you have to use that value to set the same header in the requests that you want to do to the REST API.
 
 **Notes**
 * Users emails do not necessarily need to exist, but they have to follow a valid email address format.
@@ -138,7 +138,7 @@ And then get the value of the response header `x-xenon-auth-token`. Next you hav
 
 # Enable the configuration properties file
 
-You can configure a small property file where different settings of Admiral can be tuned. Just create an empty properties file (e.g. `conf.properties`) and pass its path to the run command as: 
+You can configure a small property file where different settings of Admiral can be tuned. Just create an empty properties file (e.g. `conf.properties`) and pass its path to the run command as:
 
 ```shell
 -Dconfiguration.properties=/path/to/admiral/conf.properties
@@ -156,14 +156,14 @@ container.user.resources.path=/path/to/admiral/user-resources/
 
 ## Configure Memory Allocation
 
-The memory requirements for the Admiral management system depend on multiple aspects including the number of nodes in cluster, number of containers and host provisioned or/and under management as well as the level of concurrent usage by different users. Overall this is a very rough guideline of the required memory allocation and depends on the usage the default memory (768M) should be increased to 2GB, 3GB or more. 
- 
+The memory requirements for the Admiral management system depend on multiple aspects including the number of nodes in cluster, number of containers and host provisioned or/and under management as well as the level of concurrent usage by different users. Overall this is a very rough guideline of the required memory allocation and depends on the usage the default memory (768M) should be increased to 2GB, 3GB or more.
+
 |Containers provisioned and managed| Memory per node    |
 | ------------------------------- |:------------------:|
 |by default                       | 512MB or 768M      |
 | 1,000                           | ~1.2 GB            |
 | 2,000                           | ~2.0 GB            |
-| 5,000                           | ~3.3 GB            | 
+| 5,000                           | ~3.3 GB            |
 |10,000                           | ~3.5 GB            |
 
 
@@ -171,13 +171,13 @@ The memory allocation could be configured:
 
 *__Running in a container__
 
-The default options are:  
+The default options are:
 
 ```shell
 -Xmx768M -Xms768M -Xss256K -Xmn256M -XX:MaxMetaspaceSize=256m
 ```
 
-To override the default options: 
+To override the default options:
 
 ```shell
 >docker run -d -p 8282:8282 --name admiral vmware/admiral -e MEMORY_OPTS="-Xmx1024M -Xms1024M -Xss256K -Xmn356M”
@@ -186,8 +186,16 @@ To override the default options:
 *__Starting as a Java process__
 
 ```shell
-java -Xmx768M -Xms768M -Xss256K -Xmn256M -XX:MaxMetaspaceSize=256m -jar admiral-host-*.jar --bindAddress=0.0.0.0 --port=8282  
+java -Xmx768M -Xms768M -Xss256K -Xmn256M -XX:MaxMetaspaceSize=256m -jar admiral-host-*.jar --bindAddress=0.0.0.0 --port=8282
 ```
+
+## Enable or disable the option to overwrite the public address for a host
+
+By default, Admiral will think that published ports are accessible on the address that was used to register a given host. Since this is not always the case, it is possible to overwrite this **public address** from various screens (e.g. Add Cluster, Edit VCH/Docker host). This option is only available if the following entry exists in the configuration properties file:
+```shell
+allow.ft.hosts.public-address=true
+```
+The feature is included by default in the standalone and vRA versions of Admiral. In vRA, the public address of the host can also be set during provisioning from the catalog by setting the `Container.__publicAddress` custom property in the provisioning request form.
 
 # Customize the Containers and Images icons
 
@@ -223,7 +231,7 @@ How to change the Docker images that appear by default in the list of Popular Te
 
 ## How it works?
 
-The list of Popular Templates is loaded by default from an internal configuration file of Admiral. 
+The list of Popular Templates is loaded by default from an internal configuration file of Admiral.
 
 ## How to change the list of Images?
 
@@ -267,13 +275,13 @@ registry.no.proxy.list=registry1.com, registry2.com
 ```shell
 docker run --name squid -d --publish 3128:3128 sameersbn/squid:3.3.8-23
 docker exec -it squid tail -f /var/log/squid3/access.log
-``` 
+```
 
 # Allow access to plain HTTP registries
 
 In order to increase the security by default in Admiral, from version 1.2.2, the usage of plain HTTP registries is not allowed due to risk of [MITM attacks](https://en.wikipedia.org/wiki/Man-in-the-middle_attack) to steal the registry credentials.
 
-Nevertheless, in case you know what you are doing and want to allow the access to plain HTTP registries, you can disable the restriction by adding the following property to the Admiral's configuration properties file (see above). 
+Nevertheless, in case you know what you are doing and want to allow the access to plain HTTP registries, you can disable the restriction by adding the following property to the Admiral's configuration properties file (see above).
 
 ```properties
 allow.registry.plain.http.connection=true
@@ -281,10 +289,10 @@ allow.registry.plain.http.connection=true
 
 # Configure logging
 
-Admiral uses Java logging API, default log level is INFO and console handler is used. Configuration is in file `/admiral/config/logging.properties`. 
+Admiral uses Java logging API, default log level is INFO and console handler is used. Configuration is in file `/admiral/config/logging.properties`.
 
 Log configuration can be modified if custom logging.properties files is mounted to the container. For different formatters, handlers, log level per logger, etc. check Java Logging API.
- 
+
 E.g.: to enable all logs replace `INFO` with `ALL` for level property and add mount argument to the run command:
 ```shell
 -v /path-custom-config/logging.properties:/admiral/config/logging.properties
