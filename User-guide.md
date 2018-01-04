@@ -188,6 +188,9 @@ To have the container status updated based on a custom criteria, you can configu
 * TCP - when TCP option is set, only port will be required. The health check will try to establish TCP connection with the container on the provided port. The options Timeout, Health Threshold and Unhealthy Threshold are the same as in HTTP mode.
 * Command - when Command option is set, you will be requested to enter a command to be executed on the container. The success of the health check will be determined by the exit status of the command.
 
+Health configuration supports also options for ignoring the health check during the provisioning and automatic redeployment of containers.
+* Ignore health check on provision - uncheck this option to force health check on provision. By forcing it, a container will not be considered provisioned until one successful health check passes.
+* Autoredeploy - check this options if you want containers in ERROR state to be automatically redeployed.
 
 ### Networking
 Admiral supports native container networking which covers cross host communication, service discovery and load balancing.
