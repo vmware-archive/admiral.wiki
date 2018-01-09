@@ -1,6 +1,6 @@
 # Problems
 
-1. [Error running agent container](#error-running-agent-container)
+1. [Error running agent container](#1-error-running-agent-container)
 
 
 # 1. Error running agent container
@@ -8,7 +8,7 @@
 ##### Symptoms
 
 - Docker hosts do not have memory and cpu statistics displayed.
-- Admiral agent container is in state **ERROR** 
+- Admiral agent container is in state **ERROR**
 - Admiral agent container logs contains:
 
 ```
@@ -25,7 +25,7 @@ main.main()
     /go/src/containerproxymapper/containerproxymapper.go:21 +0x108
 ```
 
-##### Description 
+##### Description
 
 Admiral agent uses unix socket file for communication with docker daemon. The path to it should be **/var/run/docker.sock**
 
