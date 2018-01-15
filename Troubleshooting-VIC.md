@@ -13,7 +13,8 @@ For more information about vSphere Integrated Containers and instructions about 
 
 ##### Symptoms
 
-- The PSC registration process fails and the logs contain some stack traces with any of these messages:
+- The PSC registration process fails.
+- The registration logs contain some stack traces with any of these messages:
 
 ```
 Exception in thread "main" com.vmware.admiral.auth.idm.psc.saml.sso.admin.SsoAdminClientException: Can not retrieve the SSO SSL certificate chain.
@@ -29,6 +30,11 @@ Exception in thread "main" com.vmware.admiral.auth.idm.psc.saml.sso.admin.SsoAdm
 Exception in thread "main" com.vmware.xenon.common.LocalizableValidationException: 'xyz' is required
 ```
 
+PSC registration logs can be seen inside the VIC OVA with:
+```
+journalctl -u fileserver
+```
+
 ##### Description
 
 Some of the parameters provided for the PSC registration are wrong or missing.
@@ -37,15 +43,24 @@ Some of the parameters provided for the PSC registration are wrong or missing.
 
 - Review that all the required parameters are provided.
 - Review that all the provided parameters are correct.
-- Make sure that the registered PSC host is accessible from the deployed OVA.
+- Make sure that the registered PSC instance is accessible from the deployed OVA.
 - Try the registration process again.
+- After a successful registration, the list of solution users for the PSC instance should contain 3 new solution users, something like:
+  - admiral-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx (Vic Product Solution User for admiral)
+  - engine-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx (Vic Product Solution User for engine)
+  - harbor-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx (Vic Product Solution User for harbor)
+- In case of multiple successful registrations, the solution users in use (regarding those 3) will be the newest ones (the ones with longer validity) thus the elder ones can be removed from the PSC instance. But they also appear in the configuration files of the 3 components:
+  - Admiral - `/etc/vmware/psc/admiral/psc-config.properties`
+  - Engine - `/etc/vmware/psc/engine/psc-config.properties`
+  - Harbor - `/etc/vmware/psc/harbor/psc-config.properties`
 
 # 2. SsoManager has not been initialized at runtime
 
 ##### Symptoms
 
-- The PSC registration process has been completed apparently successfully.
-- The access to Admiral / the Management Portal fails and the logs contain some stack traces with any of these messages:
+- The PSC registration process completed successfully.
+- The access to Admiral / the Management Portal fails.
+- The Admiral logs contain some stack traces with any of these messages:
 
 ```
 PscSettings : java.net.UnknownHostException: xyz
@@ -60,6 +75,11 @@ java.lang.IllegalArgumentException: PscSettings : connect timed out
    ...
 ```
 
+Admiral logs can be found inside the VIC OVA in:
+```
+/storage/log/admiral/
+```
+
 ##### Description
 
 Some of the parameters provided for the PSC registration are wrong, or they are/were valid during the PSC registration process or from the OVA but not now or from any of the containers running within the OVA (e.g. Admiral or Harbor). 
@@ -67,4 +87,5 @@ Some of the parameters provided for the PSC registration are wrong, or they are/
 ##### Solution
 
 - Review that all the PSC registration was completed actually successfully, i.e. no error messages in the logs. Or try the registration process again otherwise.
-- Make sure that the registered PSC host is accessible from the deployed OVA and from all the containers running within the OVA (e.g. Admiral or Harbor).
+- Make sure that the registered PSC instance is accessible from the deployed OVA and from all the containers running within the OVA (e.g. Admiral or Harbor).
+- If Admiral was running while the PSC registration was completed again, Admiral has to be restarted. And the same for Harbor.
