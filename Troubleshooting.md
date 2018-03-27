@@ -1,6 +1,7 @@
 # Problems
 
 1. [Error running agent container](#1-error-running-agent-container)
+2. [Enable sending stacktrace to clients](#2-enable-sending-stacktrace-to-clients)
 
 
 # 1. Error running agent container
