@@ -1,8 +1,15 @@
-# Getting Started
+﻿# Getting Started
 
-Admiral™ container image is available on Docker Hub. To get the latest run:
+Admiral™ container image is available on Docker Hub.
+
+To get the latest stable release run:
 ```
 docker run -d -p 8282:8282 --name admiral vmware/admiral
+```
+
+To get the latest development release with all beta features run:
+```
+docker run -d -p 8282:8282 --name admiral vmware/admiral:dev
 ```
 
 To access the UI point your browser to:
