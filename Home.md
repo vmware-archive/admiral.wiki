@@ -1,3 +1,17 @@
+# Getting Started
+
+Admiral™ container image is available on Docker Hub. To get the latest run:
+```
+docker run -d -p 8282:8282 --name admiral vmware/admiral
+```
+
+To access the UI point your browser to:
+```
+http://<docker_host_ip>:8282
+```
+
+Note that authentication is disabled by default. To enable it, please refer to the [Configuration Guide](https://github.com/vmware/admiral/wiki/Configuration-guide).
+
 # Overview
 
 Admiral is Highly scalable and very lightweight Container Management platform deploying and managing container based applications. Admiral is built based on [Xenon](https://vmware.github.io/xenon/) framework and represents a set of services and management UI that can compose, provision and manage the lifecycle of the containers.
