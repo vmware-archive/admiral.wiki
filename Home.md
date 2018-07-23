@@ -1,6 +1,6 @@
 ﻿# Getting Started
 
-Admiral™ container image is available on Docker Hub.
+The Admiral container image is available on Docker Hub.
 
 To get the latest stable release run:
 ```
@@ -12,9 +12,14 @@ To get the latest development release with all beta features run:
 docker run -d -p 8282:8282 --name admiral vmware/admiral:dev
 ```
 
-To access the UI point your browser to:
+Admiral can be also be started as a standalone Java application. Download the latest development release [admiral-host-1.4.2-20180723.130833-1-uber-jar-with-agent.jar](https://bintray.com/vmware/admiral/download_file?file_path=com%2Fvmware%2Fadmiral%2Fadmiral-host%2F1.4.2-SNAPSHOT%2Fadmiral-host-1.4.2-20180723.130833-1-uber-jar-with-agent.jar) and run it with:
 ```
-http://<docker_host_ip>:8282
+java -jar admiral-host-1.4.2-20180723.130833-1-uber-jar-with-agent.jar --bindAddress=127.0.0.1 --port=8282
+```
+
+To access the UI when deployed on docker or as a standalone process, point your browser respectively to:
+```
+http://<docker_host_ip>:8282 or http://localhost:8282
 ```
 
 Note that authentication is disabled by default. To enable it, please refer to the [Configuration Guide](https://github.com/vmware/admiral/wiki/Configuration-guide).
