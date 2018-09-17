@@ -1,4 +1,4 @@
-##WARNING: Admiral CLI is deprecated and no longer actively maintained by VMware.
+## WARNING: Admiral CLI is deprecated and no longer actively maintained by VMware.
 # Overview
 
 The Admiral CLI is tool used to manage your Admiral from the console or to create scripts which will automate some processes. This guide describes what prerequisites you need in order to build it, how to build it and how to use it.

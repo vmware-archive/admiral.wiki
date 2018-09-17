@@ -1,5 +1,5 @@
 # Admiral CLI commands
-##WARNING: Admiral CLI is deprecated and no longer actively maintained by VMware.
+## WARNING: Admiral CLI is deprecated and no longer actively maintained by VMware.
 ### [admiral _(basic)_](#admiral-basic)   
    [events](#admiral-events)   
    [login](#admiral-login)   
